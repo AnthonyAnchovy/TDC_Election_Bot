@@ -252,7 +252,7 @@
   const GLOSSARY = {
     runoff: "If no one gets more than half the vote on Feb. 23, the top two finishers face each other again on April 6.",
     simulation: "One made-up version of election night, drawn at random from what the model thinks could happen. The forecast runs 10,000 of them and counts who wins.",
-    "x-in-100": "\"68 in 100\" means that if this election could be run 100 times under today's conditions, this candidate would win about 68 of them. It is not a vote share.",
+    "x-in-100": "\"X in 100\" means that if this election could be run 100 times under today's conditions, this candidate would win about X of them. It is not a vote share.",
     poll: "A survey of a sample of likely voters. Polls this far out miss often, so the model treats each one as a rough reading, not the answer.",
     undecided: "Voters who told the pollster they haven't picked anyone. The model splits them up differently in every simulation.",
     fundamentals: "What we know besides polls: offices a candidate has held, how they did before, the money they've raised and who has endorsed them.",

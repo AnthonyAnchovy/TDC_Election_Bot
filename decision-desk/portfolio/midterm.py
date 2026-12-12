@@ -167,7 +167,7 @@ def calls(results: dict) -> dict:
         rows.append({"race": race, "party": d["party"], "time_et": datetime.fromtimestamp(d["t"], ET).strftime("%-I:%M %p"),
                      "override": "override" in d["how"], "retracted": race in retracted,
                      "winner": winner, "correct": right, "margin": res["margin"] if res else None,
-                     "lead_vs_nyt_min": round((nyt["t"] - d["t"]) / 60, 1) if nyt else None,
+                     "lead_vs_nyt_min": round((nyt["t"] - d["t"]) / 60, 1) if nyt and nyt["party"] == d["party"] else None,
                      "nyt_party": nyt["party"] if nyt else None,
                      "lead_vs_ddhq_min": round((ddhq["t"] - d["t"]) / 60, 1) if ddhq else None})
     timed = [r["lead_vs_nyt_min"] for r in rows if r["lead_vs_nyt_min"] is not None]

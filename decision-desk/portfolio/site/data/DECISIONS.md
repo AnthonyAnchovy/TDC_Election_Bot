@@ -505,8 +505,9 @@ Page: `site/learn.html`, script `site/assets/learn.js`.
   plain descriptions of the work. No client, utility or counterparty names, no deal counts or dollar figures and no
   internal tools, since those may be confidential to his employers. No phone number, address or email.
 - A career timeline (bars by date, hover or tab for each), role summaries, projects, education, tools and languages.
-  Two visible yellow placeholders mark what isn't confirmed (degree, major and year; LinkedIn URL), and the headshot is
-  a placeholder like the candidates'. "About" replaces "Projects" in the navigation; the projects page is linked from it.
+  What isn't confirmed (degree, major and year; LinkedIn URL) was first shown as yellow placeholders; the final check
+  (section 22) moved them into HTML comments so readers never see them. The headshot is a placeholder like the
+  candidates'. "About" replaces "Projects" in the navigation; the projects page is linked from it.
 
 ## 19. Election-night replay and the Senate seat chart (2026-12-12, round 4)
 
@@ -550,3 +551,49 @@ Page: `site/learn.html`, script `site/assets/learn.js`.
   and the native tooltip only inside embeds, which don't load the site script.
 - The data center heading names what it compares against ("Against Virginia's electricity use") instead of always
   saying "the utility".
+
+## 22. Final independent check (2026-12-12, step 20)
+
+Two fresh agents that had not seen the build checked the finished site: one rebuilt every JSON file from scratch
+(byte-identical to what is committed) and rechecked the numbers against the data and the code; the other loaded all
+12 pages at desktop and phone width in light, dark and toggled themes (no console errors, no failed requests),
+exercised every control and tested the embeds inside iframes. What they found and what changed:
+
+- **The replay said 7 wrong calls; the page says 3.** The replay counted calls never checked against a result
+  (`correct` is null for 4 of 111) as wrong, and its ticker labelled them "wrong, later retracted". Both now count only
+  `correct === false`. The same null-as-wrong slip sat in a tooltip on the speed chart; fixed too.
+- **A wrong call was plotted as a "lead".** MT-02's lead over NYT was measured from the desk's (wrong) Democratic call
+  to NYT's Republican call, which is not a lead at all. `midterm.py` now measures lead only when the desk and NYT called
+  the same party. The chart caption had also said the wrong calls were where the long leads were; none of the three is
+  on that chart (NYT never called MN-01 or MS-SEN and called MT-02 the other way), and the caption now says so.
+- **The backtest was worded like a live forecast** on the home and learn cards. Both now say "backtested".
+- **Claims trimmed to what is true.** "Consensus of 12 raters" is "up to 12" (8 rated every race; 4 rated the Senate
+  only). The About card no longer lists Datawrapper as running: the pipeline is built but publishes nothing until the
+  `DATAWRAPPER_TOKEN` secret exists. The AI note said "nothing ships if the bot's tests fail", which no workflow
+  enforced; it now says every push waited for the full suite, and the daily data rebuild now runs the full suite
+  (bot included) instead of only the Chicago tests before committing anything. *Rejected:* gating every Pages deploy
+  on the test workflow, because the github.io copy also pulls on its own schedule, so the claim still would not hold.
+- **Numbers typed into pages now come from the data:** "68 in 100" on the home and learn pages and the candidate
+  count, so they follow the daily rebuild and the Dec 17 ballot certification. The glossary uses "X in 100".
+- **About page placeholders** (LinkedIn, degree) moved into HTML comments for Anthony to fill; readers see nothing
+  missing. The About intro names Invenergy, as the home page and the approved role summaries already did.
+- **Embeds.** Heights are measured from the content, not `documentElement.scrollHeight` (which can never shrink
+  below the iframe's own height), and the data center embed now re-measures on any size change and when its "size it
+  from the IT load" panel opens. Links in embeds open a new tab instead of navigating the iframe. Embeds default to
+  light so they don't go black inside a white host page on a dark-mode phone; `?theme=dark` or `?theme=auto` opts
+  out. Open question for Anthony, not verified here: Substack's editor is believed to embed only from providers it
+  supports (Datawrapper among them), not arbitrary iframes. If so, a Substack post would carry a Datawrapper chart
+  or a link to the tool, and the iframe is for sites that take raw embeds.
+- **Theme toggle and phone fixes.** The runoff matrix and the learn page's range chart redraw when the theme changes.
+  The learn page's falling-elections canvas shrinks or shortens pile labels to fit each column and wraps its caption.
+  About timeline labels wrap under their bars on phones instead of being cut off. The histogram's median label moves
+  to the other side of its line when the 50% line is close. The speed chart's y scale is clamped so long leads can't
+  be drawn over the legend.
+- **"The forecast over time"** is hidden until the daily rebuild has a second point; a one-point line is not a chart.
+- **Methods page** drops the log's opening paragraph (it repeated the page's dek), strips build dates and "round"
+  tags from section titles and adds a contents list. The log itself is unchanged.
+- **Accessibility.** Every focusable dot, bar and seat on the scorecard has an accessible name, the replay slider
+  reads out the clock time, and the World Cup calibration chart is labelled. The data center MW field snaps back to
+  the value actually used when it is left empty, zero or over 10 GW.
+- **Left as is, on purpose:** the public repo holds the plan and private notes (Anthony's call, flagged to him), the
+  phone navigation stays a sideways-scrolling strip, and there is still no skip link.

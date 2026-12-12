@@ -23,5 +23,7 @@
   .about-head { grid-template-columns: minmax(0, 1fr); }
   .headshot { width: 110px; height: 110px; }
   .about-grid { grid-template-columns: minmax(0, 1fr); }
-  .tl-lab { font-size: 11px; }
+  /* labels go under the bar, full width, and wrap instead of running off the screen */
+  .tl-row { height: auto; min-height: 48px; padding-bottom: 6px; box-sizing: border-box; }
+  .tl-lab { position: static; display: block; padding-top: 28px; white-space: normal; line-height: 1.3; font-size: 11px; }
 }

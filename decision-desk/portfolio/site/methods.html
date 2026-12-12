@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/common.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<style>.toc ol { columns: 2 260px; column-gap: 32px; padding-left: 1.4em; margin: 8px 0 24px; font: 500 15px/1.5 var(--sans); } .toc li { break-inside: avoid; margin: 2px 0; }</style>
 </head>
 <body>
 <main class="wrap narrow">
@@ -36,6 +37,21 @@
     };
     render(ai, document.getElementById("ai-note"));
     render(md, document.getElementById("log"));
+    const log = document.getElementById("log");
+    // the log's own opening paragraph repeats this page's dek
+    const first = log.firstElementChild; if (first && first.tagName === "P") first.remove();
+    // section titles: drop the build-date and build-round tags, which are notes for the builders
+    const heads = [...log.querySelectorAll("h2")];
+    heads.forEach(h => {
+      h.textContent = h.textContent.replace(/\s*\(\d{4}-\d{2}-\d{2}[^)]*\)\s*$/, "").replace(/^(\d+\.\s*)Round \d+:\s*/, "$1");
+      h.id = slug(h.textContent);
+    });
+    const nav = document.createElement("nav"); nav.className = "toc"; nav.setAttribute("aria-label", "Sections of the decision log");
+    const t = document.createElement("h2"); t.textContent = "The decision log, section by section"; t.id = "log-contents";
+    const note = document.createElement("p"); note.className = "meta"; note.textContent = "In the order the pieces were built.";
+    const ol = document.createElement("ol");
+    heads.forEach(h => { const li = document.createElement("li"); const a = document.createElement("a"); a.href = "#" + h.id; a.textContent = h.textContent.replace(/^\d+\.\s*/, ""); li.appendChild(a); ol.appendChild(li); });
+    nav.append(t, note, ol); log.before(nav);
     if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
   } catch (e) { P.fail(document.getElementById("log"), e); }
 })();

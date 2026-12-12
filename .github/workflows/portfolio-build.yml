@@ -21,8 +21,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install numpy pandas pytest
-      - run: python -m pytest -q -p no:cacheprovider tests/test_portfolio_chicago.py
+          cache: pip
+          cache-dependency-path: decision-desk/requirements*.txt
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      # the whole suite, the Discord bot's tests included: no data is committed if any of them fail
+      - run: python -m pytest -q -p no:cacheprovider
       - run: python -m portfolio.build --today "$(TZ=America/Chicago date +%F)"
       - name: Commit if the data changed
         run: |

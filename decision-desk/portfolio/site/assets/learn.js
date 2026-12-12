@@ -9,6 +9,7 @@
   try { [F, M] = await Promise.all([P.data("chicago_forecast.json"), P.data("chicago_sim.json")]); }
   catch (e) { P.fail(document.querySelector("main"), e); return; }
   const C = F.candidates;
+  document.querySelectorAll("[data-n-cand]").forEach(e => { e.textContent = C.length; });
 
   // --- 100 elections: largest-remainder rounding of the real odds to whole elections out of 100
   const named = C.filter(c => SLOT[c.key]).slice(0, 5);
@@ -23,6 +24,7 @@
   const lg = document.getElementById("grid-legend");
   groups.forEach(g => { const s = document.createElement("span"); const i = document.createElement("i"); i.style.background = g.key === "OTHER" ? P.css("--other") : color(g.key); s.append(i, `${g.name} ${g.n}`); lg.appendChild(s); });
   const lead = groups[0];
+  document.querySelectorAll("[data-lead-n]").forEach(e => { e.textContent = lead.n; });
   document.getElementById("hundred-text").textContent =
     `If Chicago could hold this election 100 times under today's conditions, ${C[0].name} would win about ${lead.n} of them. ` +
     `${groups[1].name} would win about ${groups[1].n}, and everyone else the rest. That is what "${lead.n} in 100" means.`;
@@ -63,19 +65,33 @@
       ctx.fillStyle = P.css("--mid"); ctx.fillRect(x - bw / 2, pileBottom() - 1, bw, 1);
       ctx.fillStyle = c === "OTHER" ? P.css("--other") : color(c);
       ctx.fillRect(x - bw / 2, pileBottom() - h, bw, h);
-      ctx.fillStyle = P.css("--ink"); ctx.font = "700 13px " + P.css("--sans");
+      const colW = W / cols.length - 4;
+      ctx.fillStyle = P.css("--ink");
       const nm = c === "OTHER" ? "Others" : C.find(x => x.key === c).short;
-      ctx.fillText(nm, x, pileBottom() + 18);
-      ctx.font = "12px " + P.css("--sans"); ctx.fillStyle = P.css("--ink-2");
-      const cnt = state.counts[c];
-      ctx.fillText(cnt.toLocaleString() + (state.n ? ` · ${(100 * cnt / state.n).toFixed(0)}%` : ""), x, pileBottom() + 34);
+      ctx.fillText(fit(nm, colW, 700, 13), x, pileBottom() + 18);
+      ctx.fillStyle = P.css("--ink-2");
+      const cnt = state.counts[c], pct = state.n ? `${(100 * cnt / state.n).toFixed(0)}%` : "";
+      const full = cnt.toLocaleString() + (pct ? " · " + pct : "");
+      ctx.font = "12px " + P.css("--sans");
+      ctx.fillText(ctx.measureText(full).width <= colW ? full : fit(pct || cnt.toLocaleString(), colW, 400, 12), x, pileBottom() + 34);
     });
     state.dots.forEach(d => {
       ctx.beginPath(); ctx.arc(d.x, d.y, 4, 0, 2 * Math.PI);
       ctx.fillStyle = d.c === "OTHER" ? P.css("--other") : color(d.c); ctx.fill();
     });
     ctx.fillStyle = P.css("--ink-2"); ctx.textAlign = "left"; ctx.font = "12px " + P.css("--sans");
-    ctx.fillText("Each dot is one simulated election. It falls into the pile of the eventual winner.", 4, 20);
+    wrap("Each dot is one simulated election. It falls into the pile of the eventual winner.", 4, 16, W - 8, 15);
+  }
+  // shrink a label (down to 10px), then shorten it with an ellipsis, so it fits its column
+  function fit(text, maxW, weight, px) {
+    for (let f = px; f >= 10; f--) { ctx.font = `${weight} ${f}px ` + P.css("--sans"); if (ctx.measureText(text).width <= maxW) return text; }
+    let t = text; while (t.length > 1 && ctx.measureText(t + "…").width > maxW) t = t.slice(0, -1);
+    return t + "…";
+  }
+  function wrap(text, x, y, maxW, lh) {
+    let line = "";
+    text.split(" ").forEach(w => { const t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line) { ctx.fillText(line, x, y); y += lh; line = w; } else line = t; });
+    if (line) ctx.fillText(line, x, y);
   }
 
   function runSims(k) {
@@ -126,8 +142,10 @@
   size();
 
   // --- why the ranges are wide: the calibrated miss for a 35% candidate in the September poll
-  (function band() {
-    const el = document.getElementById("band");
+  const bandEl = document.getElementById("band");
+  let bandNoted = false;
+  P.responsive(function band() {
+    const el = bandEl;
     const cal = M.calibration, days = SIM.daysBetween(M.poll.end, M.election_day), u = M.poll.undecided / 100;
     const sd = Math.sqrt(cal.A * cal.A + cal.B * cal.B * days / 30 + cal.C * cal.C * u);
     const p = 0.35, lo = 1 / (1 + Math.exp(-(Math.log(p / (1 - p)) - 1.2816 * sd))), hi = 1 / (1 + Math.exp(-(Math.log(p / (1 - p)) + 1.2816 * sd)));
@@ -142,10 +160,12 @@
     add("text", { x: x(p), y: 18, "text-anchor": "middle", "font-weight": 700, fill: P.css("--ink"), "font-size": 13 }, "Polling 35%");
     add("text", { x: x(lo), y: 74, "text-anchor": "middle", fill: P.css("--ink-2"), "font-size": 12 }, Math.round(lo * 100) + "%");
     add("text", { x: x(hi), y: 74, "text-anchor": "middle", fill: P.css("--ink-2"), "font-size": 12 }, Math.round(hi * 100) + "%");
-    [0, 0.2, 0.4, 0.6, 0.8].forEach(v => add("text", { x: x(v), y: 88, "text-anchor": "middle", fill: P.css("--axis"), "font-size": 11 }, (v * 100) + "%"));
+    [0, 0.2, 0.4, 0.6, 0.8].forEach(v => add("text", { x: x(v), y: 88, "text-anchor": v === 0 ? "start" : v === 0.8 ? "end" : "middle", fill: P.css("--ink-2"), "font-size": 11 }, (v * 100) + "%"));
     el.appendChild(s);
+    if (bandNoted) return;
+    bandNoted = true;
     const note = document.createElement("p"); note.className = "note";
     note.textContent = `The shaded band is where 80% of outcomes fall, using the error rate the model fitted on 41 polls of Chicago's 2019 and 2023 races: a poll ${days} days out with ${Math.round(u * 100)}% undecided.`;
     el.after(note);
-  })();
+  });
 })();

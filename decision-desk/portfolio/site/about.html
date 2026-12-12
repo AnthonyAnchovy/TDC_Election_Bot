@@ -17,8 +17,8 @@
     <div>
       <div class="kicker">About</div>
       <h1>Anthony Oliveira</h1>
-      <p class="dek">I work where power markets meet data. By day I'm an origination analyst at a renewable energy developer in Chicago, bidding wind, solar and storage projects into utility procurements. On the side I build election models, the tools to run them on election night, and interactives that let anyone run them too.</p>
-      <p class="links"><a href="https://github.com/AnthonyAnchovy">GitHub</a> <span class="todo" title="Anthony: add your LinkedIn URL here and in assets/common.js">LinkedIn link to add</span></p>
+      <p class="dek">I work where power markets meet data. By day I'm a Senior Analyst in origination at Invenergy in Chicago, bidding wind, solar and storage projects into utility procurements. On the side I build election models, the tools to run them on election night, and interactives that let anyone run them too.</p>
+      <p class="links"><a href="https://github.com/AnthonyAnchovy">GitHub</a><!-- Anthony: add your LinkedIn link here and in assets/common.js (LINKS.linkedin) --></p>
     </div>
   </div>
 
@@ -57,7 +57,7 @@
   <section>
     <h2>Things I've built</h2>
     <div class="cards">
-      <a class="card" href="simulator.html"><div class="kicker">2026–27</div><h3>This site</h3><p>A live Chicago mayoral forecast, a simulator that reruns it in your browser, a data center power tool, a scorecard of my 2026 midterm calls and a World Cup replay. Python, D3, a daily pipeline and Datawrapper.</p></a>
+      <a class="card" href="simulator.html"><div class="kicker">2026–27</div><h3>This site</h3><p>A live Chicago mayoral forecast, a simulator that reruns it in your browser, a data center power tool, a scorecard of my 2026 midterm calls and a World Cup replay. Python, D3 and a daily rebuild pipeline, with Datawrapper charts wired up and ready to publish.</p></a>
       <a class="card" href="projects.html"><div class="kicker">2026</div><h3>Decision Desk</h3><p>A Discord bot my friends and I used to call the 2026 midterms: prediction maps, group race calls, a live county-by-county model and call graphics.</p></a>
       <div class="card"><div class="kicker">Ongoing</div><h3>Kaiserreich</h3><p>Research-heavy political writing and event design for an alternate-history mod of Hearts of Iron IV.</p></div>
     </div>
@@ -66,7 +66,7 @@
   <section class="about-grid">
     <div>
       <h2>Education</h2>
-      <p><b>University of Chicago</b> · <span class="todo" title="Anthony: add your degree, major and year">degree, major and year to add</span></p>
+      <p><b>University of Chicago</b><!-- Anthony: add " · degree, major, year" here --></p>
       <p>Hispanic Scholarship Fund Scholar.</p>
     </div>
     <div>
@@ -105,7 +105,7 @@
     row.append(bar, lab); el.appendChild(row);
   });
   const axis = document.createElement("div"); axis.className = "tl-axis";
-  for (let y = 2022; y <= 2027; y++) { const s = document.createElement("span"); s.style.left = pos(y + "-01") + "%"; s.textContent = y; axis.appendChild(s); }
+  for (let y = 2022; y <= 2027; y++) { const s = document.createElement("span"); s.style.left = pos(y + "-01") + "%"; s.textContent = y; if (y === 2022) s.style.transform = "none"; if (y === 2027) s.style.transform = "translateX(-100%)"; axis.appendChild(s); }  // end labels stay inside the chart
   el.appendChild(axis);
 }
 </script>

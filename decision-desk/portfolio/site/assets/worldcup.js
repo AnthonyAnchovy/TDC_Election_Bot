@@ -71,7 +71,8 @@
     const bins = D.calibration;
     const W = Math.max(el.clientWidth, 300), H = 280, m = { t: 12, r: 16, b: 40, l: 48 };
     const x = d3.scaleLinear([0, 1], [m.l, W - m.r]), y = d3.scaleLinear([0, 1], [H - m.b, m.t]);
-    const svg = d3.select(el).html("").append("svg").attr("width", W).attr("height", H);
+    const svg = d3.select(el).html("").append("svg").attr("width", W).attr("height", H).attr("role", "img")
+      .attr("aria-label", "Calibration: how often outcomes happened against the probability the model gave them");
     const t = [0, .25, .5, .75, 1];
     svg.append("g").attr("class", "grid").selectAll("line").data(t).join("line").attr("y1", d => y(d)).attr("y2", d => y(d)).attr("x1", m.l).attr("x2", W - m.r);
     svg.append("g").selectAll("text").data(t).join("text").attr("x", d => x(d)).attr("y", H - m.b + 18).attr("text-anchor", "middle").text(d => Math.round(d * 100) + "%");

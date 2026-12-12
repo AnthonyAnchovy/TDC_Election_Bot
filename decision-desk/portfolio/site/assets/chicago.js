@@ -58,7 +58,7 @@
   { const d = document.createElement("div"); d.className = "who";
     const nm = document.createElement("div"); nm.className = "nm"; nm.textContent = "A runoff on April 6";
     const pc = document.createElement("div"); pc.className = "pct"; pc.textContent = P.chance(F.p_runoff);
-    const inn = document.createElement("div"); inn.className = "in"; inn.textContent = `nobody passes 50% in ${in100(F.p_runoff)} simulations`;
+    const inn = document.createElement("div"); inn.className = "in"; inn.textContent = `nobody passes 50% in ${Math.round(F.p_runoff)} of every 100 simulations`;
     d.append(nm, pc, inn); top.appendChild(d); }
   P.chartFoot(document.getElementById("topline-foot"), { id: "topline-sec", sources: [SRC_MODEL, SRC_POLL],
     csv: () => [["candidate", "p_win", "p_top2", "p_first", "median_share"]].concat(C.map(c => [c.name, c.p_win, c.p_top2, c.p_first, c.share.median])) });
@@ -291,6 +291,8 @@
   // --- timeline
   function timelineChart() {
     const el = document.getElementById("timeline");
+    const sec = document.getElementById("over-time");
+    if (sec) sec.hidden = timeline.length < 2;          // a one-point line is not a chart: show it once there is a second daily run
     if (timeline.length < 2) {
       legend("time-legend", []);
       el.innerHTML = '<p class="note">The model reruns every day. This chart fills in as the race moves; the first run was on ' + fmtDate(timeline[0].date) + ".</p>";
@@ -340,7 +342,8 @@
     svg.append("line").attr("class", "ref").attr("x1", x(50)).attr("x2", x(50)).attr("y1", m.t - 10).attr("y2", H - m.b);
     svg.append("text").attr("x", x(50) + 4).attr("y", m.t - 4).attr("class", "label-strong").text("50%: wins outright");
     svg.append("line").attr("x1", x(c.share.median)).attr("x2", x(c.share.median)).attr("y1", m.t).attr("y2", H - m.b).attr("stroke", P.css("--ink")).attr("stroke-width", 1.5);
-    svg.append("text").attr("x", x(c.share.median) + 4).attr("y", m.t + 10).text(`median ${c.share.median}%`);
+    const medRoom = x(50) - x(c.share.median) > 92 || x(c.share.median) > x(50);   // room to the right of the median line, clear of the 50% line?
+    svg.append("text").attr("x", x(c.share.median) + (medRoom ? 4 : -4)).attr("y", m.t + 10).attr("text-anchor", medRoom ? "start" : "end").text(`median ${c.share.median}%`);
     const off = 100 - c.p_on_ballot * 100;
     const note = el.parentElement.querySelector(".hist-note") || el.parentElement.appendChild(Object.assign(document.createElement("p"), { className: "note hist-note" }));
     note.textContent = `${c.name} passes 50% outright in ${P.chance(c.p_win_outright)} of simulations` + (off >= 1 ? `, and is off the ballot in ${Math.round(off)}% (not shown).` : ".");
@@ -429,7 +432,9 @@
     csv: () => [["date"].concat(C.map(c => c.name))].concat(timeline.map(r => [r.date].concat(C.map(c => r.p_win[c.key] ?? "")))) });
 
   document.getElementById("sources").innerHTML = "Sources: ";
-  field.sources.forEach((u, i) => { const a = document.createElement("a"); a.href = u; a.textContent = new URL(u).hostname.replace("www.", ""); document.getElementById("sources").append(i ? ", " : "", a); });
+  { const seen = {};                                   // several articles from one outlet: "suntimes.com", "suntimes.com (2)"
+    field.sources.forEach((u, i) => { const h = new URL(u).hostname.replace("www.", ""); seen[h] = (seen[h] || 0) + 1;
+      const a = document.createElement("a"); a.href = u; a.textContent = seen[h] > 1 ? `${h} (${seen[h]})` : h; document.getElementById("sources").append(i ? ", " : "", a); }); }
   document.getElementById("sources").append(". 2023 ward and precinct results: NBC Chicago election-night data (about 90% of the final count), moved to the new ward map by precinct. Ward boundaries: City of Chicago data portal.");
 
   // Datawrapper embeds, once the pipeline has created the charts (portfolio/datawrapper.py)
@@ -454,6 +459,6 @@
     }
   } catch (e) { /* no charts yet */ }
 
-  johnsonTable(); inputs(); matrix(); polls();
-  P.responsive(() => { shareChart(); map(); timelineChart(); winTable(); hist(); dots(); });
+  johnsonTable(); inputs(); polls();
+  P.responsive(() => { shareChart(); map(); timelineChart(); winTable(); hist(); dots(); matrix(); });
 })();

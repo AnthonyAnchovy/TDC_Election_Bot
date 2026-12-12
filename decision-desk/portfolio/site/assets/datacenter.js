@@ -5,7 +5,10 @@
   const BASE = EMBED ? "../" : "";
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
-  const resize = () => { if (EMBED && window.parent !== window) window.parent.postMessage({ type: "datacenter-height", height: document.documentElement.scrollHeight }, "*"); };
+  // Height of the content itself (not documentElement.scrollHeight, which never drops below the iframe's current height).
+  const contentHeight = () => { const main = document.querySelector("main"); return main ? Math.ceil(main.getBoundingClientRect().bottom + window.scrollY) : document.documentElement.scrollHeight; };
+  let lastH = 0;
+  const resize = () => { if (!EMBED || window.parent === window) return; const h = contentHeight(); if (h === lastH) return; lastH = h; window.parent.postMessage({ type: "datacenter-height", height: h }, "*"); };
 
   let D;
   try {
@@ -55,6 +58,8 @@
   const mwIn = $("mw"), mwRange = $("mw-range"), itIn = $("it"), lf = $("lf");
   mwIn.addEventListener("input", () => { const v = +mwIn.value; if (v > 0) { state.mw = Math.min(v, 10000); mwRange.value = toSlider(Math.max(MIN, Math.min(state.mw, MAX))); itIn.value = Math.round(state.mw / state.pue); render(); } });
   mwRange.addEventListener("input", () => { state.mw = fromSlider(+mwRange.value); mwIn.value = state.mw; itIn.value = Math.round(state.mw / state.pue); render(); });
+  // on leaving the field, show the value actually used: capped at 10 GW, and the last good value if it was emptied or zero
+  mwIn.addEventListener("change", () => { const v = +mwIn.value; if (!(v > 0) || v > 10000) mwIn.value = state.mw; });
   itIn.addEventListener("input", () => { const v = +itIn.value; if (v > 0) { state.mw = Math.round(v * state.pue); mwIn.value = state.mw; mwRange.value = toSlider(Math.max(MIN, Math.min(state.mw, MAX))); render(); } });
   lf.addEventListener("input", () => { state.lf = +lf.value; $("lf-out").textContent = state.lf + "%"; render(); });
   const pueSeg = $("pue");
@@ -169,4 +174,6 @@
       csv: () => [["technology", "capacity_factor", "mw_needed_for_this_data_center"]].concat(D.tech.map(t => [t.label, t.cf, Math.round(state.mw * state.lf / 100 / t.cf)])) });
   }
   window.addEventListener("load", resize);
+  if (window.ResizeObserver && document.querySelector("main")) new ResizeObserver(resize).observe(document.querySelector("main"));
+  document.addEventListener("toggle", resize, true);
 })();

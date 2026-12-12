@@ -35,20 +35,20 @@
     </div>
   </div>
 
-  <p class="newbie"><b>New to election forecasts?</b> <span>What "68 in 100" means, with 10,000 elections you can watch fall into place.</span> <a href="learn.html">How it works, in pictures →</a></p>
+  <p class="newbie"><b>New to election forecasts?</b> <span>What "<span data-lead-n>68</span> in 100" means, with 10,000 elections you can watch fall into place.</span> <a href="learn.html">How it works, in pictures →</a></p>
 
   <div class="cards">
     <a class="card" href="chicago.html">
       <div class="kicker">Forecast · updated daily</div>
       <h3 id="c-head">Who will be Chicago's next mayor?</h3>
       <p class="big" id="c-num">&nbsp;</p>
-      <p id="c-sub">Polls, fundamentals and 10,000 simulations of a 14-candidate race, down to the ward.</p>
+      <p id="c-sub">Polls, fundamentals and 10,000 simulations of a <span data-n-cand>14</span>-candidate race, down to the ward.</p>
     </a>
     <a class="card" href="midterm.html">
       <div class="kicker">Scorecard · 2026 midterms</div>
       <h3>How my election-night desk did, misses first</h3>
       <p class="big" id="m-num">&nbsp;</p>
-      <p id="m-sub">The forecast and the calls my friends and I made on election night, checked against the results.</p>
+      <p id="m-sub">A backtested forecast and the calls my friends and I made on election night, checked against the results.</p>
     </a>
     <a class="card" href="worldcup.html">
       <img class="art" src="img/pitch.svg" alt="" width="1200" height="300" style="height:90px;object-position:center">
@@ -79,6 +79,8 @@
   try {
     const [c, m, w, d] = await Promise.all([P.data("chicago_forecast.json"), P.data("midterm_scorecard.json"), P.data("worldcup.json"), P.data("datacenter.json")]);
     const lead = c.candidates[0];
+    document.querySelectorAll("[data-lead-n]").forEach(e => { e.textContent = Math.round(lead.p_win); });
+    document.querySelectorAll("[data-n-cand]").forEach(e => { e.textContent = c.candidates.length; });
     const box = document.getElementById("c-odds");
     c.candidates.slice(0, 5).forEach(k => {
       const row = document.createElement("div"); row.className = "row";
@@ -89,7 +91,7 @@
       const n = document.createElement("span"); n.className = "n"; n.textContent = P.chance(k.p_win);
       row.append(name, bar, n); box.appendChild(row);
     });
-    set("c-meta", `Chance of winning in the forecast, including the runoff. As of ${c.as_of}.`);
+    set("c-meta", `Chance of winning in the forecast, including the runoff. As of ${new Date(c.as_of + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}.`);
     set("c-head", `${lead.short} is the favorite, and a runoff is likely`);
     set("c-num", `${lead.short} ${P.chance(lead.p_win)}`);
     set("c-sub", `to win. The chance nobody passes 50% in February and the race goes to an April runoff: ${P.chance(c.p_runoff)}.`);

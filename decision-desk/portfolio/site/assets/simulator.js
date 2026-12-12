@@ -13,7 +13,10 @@
   const one = v => (v * 100).toFixed(1) + "%";
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
   const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
-  const resize = () => { if (EMBED && window.parent !== window) window.parent.postMessage({ type: "chicago-sim-height", height: document.documentElement.scrollHeight }, "*"); };
+  // Height of the content itself (not documentElement.scrollHeight, which never drops below the iframe's current height).
+  const contentHeight = () => { const main = document.querySelector("main"); return main ? Math.ceil(main.getBoundingClientRect().bottom + window.scrollY) : document.documentElement.scrollHeight; };
+  let lastH = 0;
+  const resize = () => { if (!EMBED || window.parent === window) return; const h = contentHeight(); if (h === lastH) return; lastH = h; window.parent.postMessage({ type: "chicago-sim-height", height: h }, "*"); };
 
   let M, F, geo, PLACES = null;
   try {
@@ -325,5 +328,5 @@
   }
 
   window.addEventListener("load", resize);
-  if (window.ResizeObserver) new ResizeObserver(resize).observe(document.body);
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(document.querySelector("main") || document.body);
 })();

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How the forecast works, in pictures</title>
-<meta name="description" content="What a 68% chance means, 10,000 simulated Chicago mayoral elections dropping into piles as you watch, and the forecast's steps in pictures. For people new to election forecasts.">
+<meta name="description" content="What a forecast's "X in 100" chance means, 10,000 simulated Chicago mayoral elections dropping into piles as you watch, and the forecast's steps in pictures. For people new to election forecasts.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/sim.css">
@@ -15,7 +15,7 @@
 <figure class="hero-art"><img src="img/chicago-skyline.svg" alt="" width="1200" height="300"></figure>
 <main class="wrap">
   <div class="kicker">Explainer · for anyone new to forecasts</div>
-  <h1>What does "68 in 100" mean?</h1>
+  <h1>What does "<span data-lead-n>68</span> in 100" mean?</h1>
   <p class="dek">Election forecasts don't say who will win. They say how often each candidate wins when you play the election out many times. Here is what that means for Chicago's mayoral race, in pictures, using the forecast's real numbers.</p>
   <p class="byline">By Anthony Oliveira</p>
 
@@ -24,7 +24,7 @@
     <div class="learn-two">
       <div>
         <p id="hundred-text">Loading the forecast…</p>
-        <p>That's not a prediction of the vote. A candidate can be the clear favorite and still get only a third of the votes in February, because the field is split 14 ways.</p>
+        <p>That's not a prediction of the vote. A candidate can be the clear favorite and still get only a third of the votes in February, because the field is split <span data-n-cand>14</span> ways.</p>
         <div class="analogy">
           <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><path d="M8 30 A24 22 0 0 1 56 30 Z" fill="var(--s1)"/><path d="M8 30 q6 -6 12 0 q6 -6 12 0 q6 -6 12 0 q6 -6 12 0" fill="none" stroke="var(--page)" stroke-width="2"/><path d="M32 30 v20 q0 6 -6 6 q-5 0 -5 -5" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></svg>
           <p><b>Think of a weather forecast.</b> On a day with a 70% chance of rain, you bring an umbrella, and you aren't shocked when it stays dry. A forecast is right if things it calls 70% likely happen about 70% of the time, not every time.</p>
@@ -93,7 +93,7 @@
     <div class="cards">
       <a class="card" href="simulator.html"><div class="kicker">Interactive</div><h3>Run one election yourself</h3><p>Pull a simulated election, ward map and runoff included, or tell the model about a new poll.</p></a>
       <a class="card" href="chicago.html"><div class="kicker">Forecast</div><h3>The full forecast</h3><p>Every candidate's odds, the vote-share ranges, the ward map and the polls.</p></a>
-      <a class="card" href="midterm.html"><div class="kicker">Scorecard</div><h3>Was the last forecast any good?</h3><p>How my 2026 midterm forecast and election-night calls held up, misses first.</p></a>
+      <a class="card" href="midterm.html"><div class="kicker">Scorecard</div><h3>Was the last forecast any good?</h3><p>How my backtested 2026 midterm forecast and election-night calls held up, misses first.</p></a>
     </div>
   </section>
 </main>

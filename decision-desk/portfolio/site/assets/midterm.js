@@ -64,6 +64,7 @@
     lg.selectAll("text").data(lab).join("text").attr("x", colX).attr("y", l => l.ly).attr("dy", "0.32em").attr("text-anchor", "end")
       .attr("class", "label-strong").text(l => l.r.race);
     dots.append("circle").attr("r", 12).attr("fill", "transparent").attr("tabindex", 0)
+      .attr("aria-label", r => `${name(r.race)}: model forecast ${P.marginTxt(r.model.m)}, result ${P.marginTxt(r.actual)}` + (misses.has(r.race) ? ". The model favored the other side." : ""))
       .on("pointermove focus", (ev, r) => P.showTip(ev, name(r.race), [
         { label: "Model forecast", value: `${P.marginTxt(r.model.m)} (${P.chance(r.model.p * 100)} D)`, color: P.css(OFFICE[r.office][1]) },
         { label: "Result", value: P.marginTxt(r.actual) },
@@ -93,6 +94,7 @@
     d.append("text").attr("x", b => (x(b.forecast) > W - 90 ? -1 : 1) * (8 + Math.sqrt(b.n) * 1.6)).attr("dy", b => b.observed > 0.9 ? "1.4em" : "0.32em")
       .attr("text-anchor", b => x(b.forecast) > W - 90 ? "end" : "start").text(b => `${b.n} races`);
     d.append("circle").attr("r", 16).attr("fill", "transparent").attr("tabindex", 0)
+      .attr("aria-label", b => `Forecast ${b.bin}: ${b.n} races, average forecast ${Math.round(b.forecast * 100)}%, happened ${Math.round(b.observed * 100)}%`)
       .on("pointermove focus", (ev, b) => P.showTip(ev, `Forecast ${b.bin}`, [{ label: "Average forecast", value: Math.round(b.forecast * 100) + "%" }, { label: "Happened", value: Math.round(b.observed * 100) + "%" }, { label: "Races", value: String(b.n) }]))
       .on("pointerleave blur", P.hideTip);
     if (!el.parentElement.querySelector("details")) P.tableView(el.parentElement, ["Forecast bin", "Races", "Average forecast", "Happened"], bins.map(b => [b.bin, b.n, Math.round(b.forecast * 100) + "%", Math.round(b.observed * 100) + "%"]));
@@ -101,7 +103,7 @@
   // --- score table
   function scores() {
     const order = [["model", "The desk's model (polls + ratings)"], ["Silver", "Silver Bulletin ratings"], ["Sabato", "Sabato's Crystal Ball ratings"],
-      ["ratings", "Consensus of 12 raters"], ["Cook", "Cook Political Report ratings"], ["baseline", "6 PM field: 2024 margins (Senate only)"], ["polls", "Polling average alone (14 polled races)"]];
+      ["ratings", "Consensus of up to 12 raters"], ["Cook", "Cook Political Report ratings"], ["baseline", "6 PM field: 2024 margins (Senate only)"], ["polls", "Polling average alone (14 polled races)"]];
     const t = document.createElement("table"); t.className = "data";
     t.innerHTML = "<thead><tr><th>Forecast</th><th>Races</th><th>Brier</th><th>Log loss</th><th>Winners right</th><th>Average miss</th><th>Bias</th></tr></thead>";
     const tb = document.createElement("tbody");
@@ -136,6 +138,7 @@
     svg.append("g").selectAll("path").data(data).join("path")
       .attr("d", d => { const x0 = x(d.s) + (x.bandwidth() - bw) / 2, y0 = y(d.p), h = H - m.b - y0, r = Math.min(4, h); return `M${x0},${H - m.b}V${y0 + r}Q${x0},${y0} ${x0 + r},${y0}H${x0 + bw - r}Q${x0 + bw},${y0} ${x0 + bw},${y0 + r}V${H - m.b}Z`; })
       .attr("fill", d => d.s >= 51 ? P.css("--s1") : P.css("--other")).attr("tabindex", 0)
+      .attr("aria-label", d => `${d.s} Democratic seats: ${(d.p * 100).toFixed(1)}% forecast chance` + (d.s === seats.actual ? ". What happened." : ""))
       .on("pointermove focus", (ev, d) => P.showTip(ev, `${d.s} seats`, [{ label: "Forecast chance", value: (d.p * 100).toFixed(1) + "%" }], d.s === seats.actual ? "What happened" : null))
       .on("pointerleave blur", P.hideTip);
     svg.append("g").selectAll("text").data(data.filter(d => d.s % 2 === 0)).join("text").attr("x", d => x(d.s) + x.bandwidth() / 2).attr("y", H - m.b + 16).attr("text-anchor", "middle").text(d => d.s);
@@ -150,11 +153,12 @@
   // --- calls: margin vs lead
   function callsChart() {
     const el = document.getElementById("calls");
-    legend("calls-legend", [["dot", P.css("--s1"), "statewide race"], ["dot", P.css("--s3"), "House race"], ["ring", null, "wrong call, retracted"]]);
     const rows = calls.rows.filter(r => r.lead_vs_nyt_min !== null && r.margin !== null);
+    const wrongSet = new Set(calls.wrong.map(w => w.race));
+    legend("calls-legend", [["dot", P.css("--s1"), "statewide race"], ["dot", P.css("--s3"), "House race"]].concat(rows.some(r => wrongSet.has(r.race)) ? [["ring", null, "wrong call, retracted"]] : []));
     const W = Math.max(el.clientWidth, 300), H = 320, m = { t: 12, r: 24, b: 40, l: 56 };
     const x = d3.scaleLinear([0, 50], [m.l, W - m.r]).clamp(true);
-    const y = d3.scaleSymlog().constant(10).domain([0, 2400]).range([H - m.b, m.t]);
+    const y = d3.scaleSymlog().constant(10).domain([0, 2400]).range([H - m.b, m.t]).clamp(true);
     const svg = d3.select(el).html("").append("svg").attr("width", W).attr("height", H).attr("role", "img").attr("aria-label", "Minutes ahead of NYT by final margin");
     const yt = [0, 10, 60, 240, 1440];
     svg.append("g").attr("class", "grid").selectAll("line").data(yt).join("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", d => y(d)).attr("y2", d => y(d));
@@ -162,17 +166,17 @@
     const xt = [0, 10, 20, 30, 40, 50];
     axisText(svg.append("g"), x, xt, d => d + (d === 50 ? "+" : ""), true, H - m.b + 18);
     svg.append("text").attr("x", (m.l + W - m.r) / 2).attr("y", H - 4).attr("text-anchor", "middle").text("Final margin, points (either party)");
-    const wrongSet = new Set(calls.wrong.map(w => w.race));
     const g = svg.append("g").selectAll("g").data(rows).join("g").attr("transform", r => `translate(${x(Math.abs(r.margin))},${y(Math.max(0, r.lead_vs_nyt_min))})`);
     const statewide = r => /-(SEN|GOV)$/.test(r.race);
     g.append("circle").attr("r", 5).attr("fill", r => P.css(statewide(r) ? "--s1" : "--s3")).attr("stroke", P.css("--surface")).attr("stroke-width", 2);
     g.filter(r => wrongSet.has(r.race)).append("circle").attr("r", 9).attr("fill", "none").attr("stroke", P.css("--ink")).attr("stroke-width", 1.5);
     g.filter(r => wrongSet.has(r.race)).append("text").attr("x", 12).attr("dy", "0.32em").attr("class", "label-strong").text(r => r.race);
     g.append("circle").attr("r", 12).attr("fill", "transparent").attr("tabindex", 0)
+      .attr("aria-label", r => `${r.race}: desk called ${r.party} at ${r.time_et}, ${Math.round(r.lead_vs_nyt_min)} minutes ahead of NYT; final margin ${P.marginTxt(r.margin)}`)
       .on("pointermove focus", (ev, r) => P.showTip(ev, r.race, [
         { label: "Desk called", value: `${r.party} at ${r.time_et}` },
         { label: "Ahead of NYT by", value: r.lead_vs_nyt_min >= 60 ? (r.lead_vs_nyt_min / 60).toFixed(1) + " hr" : Math.round(r.lead_vs_nyt_min) + " min" },
-        { label: "Final margin", value: P.marginTxt(r.margin) }], r.correct ? null : "Wrong, and retracted that night."))
+        { label: "Final margin", value: P.marginTxt(r.margin) }], r.correct === false ? "Wrong, and retracted that night." : null))
       .on("pointerleave blur", P.hideTip);
     const close = rows.filter(r => Math.abs(r.margin) < 5).map(r => r.lead_vs_nyt_min).sort(d3.ascending);
     const safe = rows.filter(r => Math.abs(r.margin) >= 20).map(r => r.lead_vs_nyt_min).sort(d3.ascending);
@@ -235,7 +239,7 @@
     document.getElementById("race-search").addEventListener("input", apply);
     P.segmented(document.getElementById("race-filter"), [["all", "All 71"], ["SEN", "Senate"], ["GOV", "Governor"], ["miss", "Forecast missed"]], "all",
       k => { raceFilter = k; apply(); }, "Filter races");
-    document.getElementById("source").textContent = `Results: ${D.results_source}. Ratings: 12 raters' final ratings as listed on Wikipedia's 2026 pages. Margins are the leading Democrat, or an independent who outpolled every Democrat, minus the leading Republican; ranked-choice races use the final round.`;
+    document.getElementById("source").textContent = `Results: ${D.results_source}. Ratings: final ratings from up to 12 raters (8 rated every race; 4 rated the Senate only) as listed on Wikipedia's 2026 pages. Margins are the leading Democrat, or an independent who outpolled every Democrat, minus the leading Republican; ranked-choice races use the final round.`;
   }
 
   // --- the Senate snake, 538 style
@@ -250,7 +254,8 @@
     legend2([["box", blue, "forecast favored the non-Republican"], ["box", red, "forecast favored the Republican"], ["dot", P.css("--ink"), "actual winner (above)"], ["ring", null, "forecast missed"]]);
     const svg = d3.select(el).html("").append("svg").attr("width", n * bw + (n - 1) * gap).attr("height", H).attr("role", "img")
       .attr("aria-label", "Senate races ordered by forecast margin, with actual winners");
-    const g = svg.selectAll("g").data(sen).join("g").attr("transform", (d, i) => `translate(${i * (bw + gap)},0)`).attr("tabindex", 0);
+    const g = svg.selectAll("g").data(sen).join("g").attr("transform", (d, i) => `translate(${i * (bw + gap)},0)`).attr("tabindex", 0)
+      .attr("aria-label", d => `${name(d.race)}: ${P.chance(d.model.p * 100)} Democratic in the forecast; won by the ${d.winner === "R" ? "Republican" : d.winner === "I" ? "independent" : "Democrat"}` + (misses.has(d.race) ? ". A miss." : ""));
     g.append("rect").attr("y", top).attr("width", bw).attr("height", bh).attr("fill", d => col(d.model.p))
       .attr("stroke", d => misses.has(d.race) ? P.css("--ink") : "none").attr("stroke-width", 2);
     g.append("circle").attr("cx", bw / 2).attr("cy", top - 9).attr("r", Math.min(5, bw / 2 - 1))
@@ -296,7 +301,8 @@
       .attr("fill", d => d.side === "D" ? blue : red).attr("opacity", d => d.held ? 0.32 : 1)
       .attr("stroke", d => d.r && misses.has(d.r.race) ? P.css("--ink") : "none").attr("stroke-width", 2.5)
       .attr("tabindex", d => d.r ? 0 : null)
-      .on("pointermove focus", (ev, d) => d.r ? P.showTip(ev, name(d.r.race), [
+      .attr("aria-label", d => d.r ? `${name(d.r.race)}: result ${P.marginTxt(d.r.actual)}` + (misses.has(d.r.race) ? ". The forecast got this winner wrong." : "") : null)
+      .on("pointermove focus", (ev, d) => d.r ?P.showTip(ev, name(d.r.race), [
         { label: "Result", value: P.marginTxt(d.r.actual) },
         { label: "Forecast chance (non-R)", value: d.r.model ? P.chance(d.r.model.p * 100) : "—" }], misses.has(d.r.race) ? "The forecast got this winner wrong." : "")
         : P.showTip(ev, d.side === "D" ? "Democratic seat, not up in 2026" : "Republican seat, not up in 2026", []))
@@ -336,6 +342,7 @@
   });
   function replayDraw() {
     document.getElementById("rp-time").textContent = fmtMin(rp.t);
+    slider.setAttribute("aria-valuetext", fmtMin(rp.t));
     const done = CALLS.filter(c => c.t <= rp.t);
     const el = document.getElementById("rp-map");
     if (GEO && !el.dataset.ready) {
@@ -364,11 +371,11 @@
       const w = document.createElement("span");
       const party = c.party === "R" ? "Republican" : c.party === "I" ? "independent" : "Democrat";
       w.textContent = `${name(c.race)} called for the ${party}`;
-      if (!c.correct) { const b = document.createElement("span"); b.className = "bad"; b.textContent = " · wrong, later retracted"; w.appendChild(b); }
+      if (c.correct === false) { const b = document.createElement("span"); b.className = "bad"; b.textContent = " · wrong, later retracted"; w.appendChild(b); }
       else if (c.retracted) { const b = document.createElement("span"); b.textContent = " · retracted, then right"; w.appendChild(b); }
       li.append(t, w); tk.appendChild(li);
     });
-    const wrong = done.filter(c => !c.correct).length, ahead = done.filter(c => c.lead_vs_nyt_min !== null && c.lead_vs_nyt_min > 0).length;
+    const wrong = done.filter(c => c.correct === false).length, ahead = done.filter(c => c.lead_vs_nyt_min !== null && c.lead_vs_nyt_min > 0).length;
     document.getElementById("rp-caption").textContent = done.length
       ? `By ${fmtMin(rp.t)}, the desk had called ${done.length} race${done.length > 1 ? "s" : ""}` + (ahead ? `, ${ahead} of them before the New York Times feed did` : "") + (wrong ? `. ${wrong} of those calls ${wrong > 1 ? "were" : "was"} wrong.` : ", none of them wrong so far.")
       : "The first polls close at 6 PM ET, in parts of Indiana and Kentucky. Press play.";
