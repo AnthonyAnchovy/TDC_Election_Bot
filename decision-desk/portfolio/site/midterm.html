@@ -33,6 +33,13 @@
   <div class="panel"><div id="scores" class="table-wrap"></div></div>
   <p class="note" id="polled-note"></p>
 
+  <section id="snake">
+    <h2>The Senate snake</h2>
+    <p class="chart-dek">All 35 Senate races in a line, ordered from the forecast's most Democratic to its most Republican, and shaded by the chance it gave the non-Republican side. The mark above each race is who actually won; outlined races are the ones the forecast got wrong. The tipping point is where Democrats, holding 34 seats not up this year, would reach 51.</p>
+    <div class="legend" id="snake-legend"></div>
+    <div id="snake-chart" class="chart"></div>
+  </section>
+
   <h2>The Senate</h2>
   <p class="chart-dek" id="senate-dek"></p>
   <div class="panel"><div id="seats" class="chart"></div></div>
@@ -43,8 +50,12 @@
   <div class="panel"><div id="wrong" class="table-wrap"></div></div>
   <p class="note" id="calls-note"></p>
 
+  <section id="every-race">
   <h2>Every race</h2>
+  <p class="chart-dek">The forecast next to two raters' final calls. Search for a state, filter, or click a column to sort. Races the forecast got wrong are in red.</p>
+  <div class="controls"><input type="search" class="search" id="race-search" placeholder="Search a state or race" aria-label="Search races"><span id="race-filter"></span></div>
   <div class="panel"><div id="races" class="table-wrap"></div></div>
+  </section>
   <p class="note" id="source"></p>
 </main>
 <script src="assets/midterm.js"></script>

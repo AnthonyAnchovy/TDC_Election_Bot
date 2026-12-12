@@ -429,3 +429,16 @@ Test: `tests/test_portfolio_pages_repo.py`.
   Giannoulias, 14% against Wilson). That follows from the transfer rule (eliminated candidates' voters split by
   ideological closeness and bloc strength, and most of the field sits closer to his opponents) and from his 22-23%
   job approval. It is a strong claim from a judgment-set rule, and it is the first place a skeptic should push.
+
+## 14. Scorecard: the Senate snake and a Split Ticket-style race table (2026-12-12, round 3)
+
+- **Snake.** The 35 Senate races in one line from the forecast's most Democratic to most Republican, shaded by the
+  forecast's chance, with the actual winner marked above each and misses outlined. A dashed line marks the tipping
+  point: with 34 Democratic seats not up, the 17th race in forecast order is the one that delivers 51. Every seat is
+  one block (538's version sizes states by electoral votes; Senate seats are equal). The chart makes the year's
+  story visible at a glance: the forecast's order was right, and the misses sit just past the tipping point
+  (Kansas, South Carolina, Mississippi), the seats a uniform shift toward Democrats would flip first.
+- **Race table.** Cook's and Silver Bulletin's final ratings as colour-coded chips next to the forecast, sortable by
+  any column (ratings sort by the chance they imply), with a search box and filters (Senate, governor, the
+  forecast's misses). It was a collapsed list before.
+- **Source lines** under every chart, with the backtest caveat in the source itself.

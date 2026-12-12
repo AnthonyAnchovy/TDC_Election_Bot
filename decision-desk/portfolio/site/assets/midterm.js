@@ -194,24 +194,93 @@
     t.appendChild(tb); document.getElementById("wrong").replaceChildren(t);
   }
 
+  const CHIP = { Solid: "s", Likely: "l", Lean: "t", Tilt: "t" };
+  function chip(rating) {
+    const sp = document.createElement("span");
+    if (!rating) { sp.textContent = "—"; return sp; }
+    const m = /^(Solid|Likely|Lean|Tilt)\s+([DRI])/.exec(rating);
+    sp.className = "chip " + (m ? CHIP[m[1]] + (m[2] === "R" ? "r" : "d") : "tu");
+    sp.textContent = rating.replace(" (flip)", "") + (/\(flip\)/.test(rating) ? " · flip" : "");
+    return sp;
+  }
+  let raceFilter = "all";
   function racesTable() {
     const t = document.createElement("table"); t.className = "data";
-    t.innerHTML = "<thead><tr><th>Race</th><th>Model chance (D)</th><th>Model margin</th><th>Result</th><th>Miss</th><th class='l'>Cook</th><th class='l'>Silver Bulletin</th></tr></thead>";
+    t.innerHTML = "<thead><tr><th>Race</th><th>Forecast chance (non-R)</th><th>Forecast margin</th><th>Result</th><th>Miss</th><th class='l'>Cook</th><th class='l'>Silver Bulletin</th></tr></thead>";
     const tb = document.createElement("tbody");
     D.races.forEach(r => {
       const tr = document.createElement("tr");
+      tr.dataset.office = r.office; tr.dataset.miss = misses.has(r.race) ? "1" : "0"; tr.dataset.name = name(r.race).toLowerCase() + " " + r.race.toLowerCase();
       const cells = [name(r.race), r.model ? P.chance(r.model.p * 100) : "—", r.model ? P.marginTxt(r.model.m) : "—", P.marginTxt(r.actual),
-        r.model ? P.signed(r.actual - r.model.m) : "—", r.Cook ? r.Cook.rating : "—", r.Silver ? r.Silver.rating : "—"];
-      cells.forEach((v, i) => { const td = document.createElement("td"); td.textContent = v; if (i >= 5) td.className = "l"; if (i === 0 && misses.has(r.race)) td.className = "miss"; tr.appendChild(td); });
+        r.model ? P.signed(r.actual - r.model.m) : "—"];
+      cells.forEach((v, i) => {
+        const td = document.createElement("td"); td.textContent = v;
+        if (i === 0 && misses.has(r.race)) td.className = "miss";
+        if (i === 2 && r.model) td.dataset.sort = r.model.m;
+        if (i === 3) td.dataset.sort = r.actual;
+        tr.appendChild(td);
+      });
+      ["Cook", "Silver"].forEach(k => { const td = document.createElement("td"); td.className = "l"; td.dataset.sort = r[k] ? r[k].p : ""; td.appendChild(chip(r[k] && r[k].rating)); tr.appendChild(td); });
       tb.appendChild(tr);
     });
     t.appendChild(tb);
-    const d = document.createElement("details"); d.className = "tableview";
-    const s = document.createElement("summary"); s.textContent = "Show all 71 races (wrong winners in red)"; d.append(s, t);
-    document.getElementById("races").replaceChildren(d);
+    document.getElementById("races").replaceChildren(P.sortable(t));
+    const apply = () => {
+      const q = document.getElementById("race-search").value.trim().toLowerCase();
+      Array.from(tb.rows).forEach(tr => {
+        const ok = (raceFilter === "all" || (raceFilter === "miss" ? tr.dataset.miss === "1" : tr.dataset.office === raceFilter)) && (!q || tr.dataset.name.includes(q));
+        tr.hidden = !ok;
+      });
+    };
+    document.getElementById("race-search").addEventListener("input", apply);
+    P.segmented(document.getElementById("race-filter"), [["all", "All 71"], ["SEN", "Senate"], ["GOV", "Governor"], ["miss", "Forecast missed"]], "all",
+      k => { raceFilter = k; apply(); }, "Filter races");
     document.getElementById("source").textContent = `Results: ${D.results_source}. Ratings: 12 raters' final ratings as listed on Wikipedia's 2026 pages. Margins are the leading Democrat, or an independent who outpolled every Democrat, minus the leading Republican; ranked-choice races use the final round.`;
   }
 
+  // --- the Senate snake, 538 style
+  function snake() {
+    const el = document.getElementById("snake-chart");
+    const sen = D.races.filter(r => r.office === "SEN" && r.model).sort((a, b) => b.model.m - a.model.m);
+    const need = 51 - (seats.held_not_up || 34);
+    const W = el.clientWidth, n = sen.length, gap = 2;
+    const bw = Math.max(8, (W - gap * (n - 1)) / n), H = 96, top = 30, bh = 34;
+    const red = P.css("--s8"), blue = P.css("--s1"), mid = P.css("--mid");
+    const col = p => p >= 0.5 ? d3.interpolateRgb(mid, blue)(Math.min(1, (p - 0.5) * 2.2)) : d3.interpolateRgb(mid, red)(Math.min(1, (0.5 - p) * 2.2));
+    legend2([["box", blue, "forecast favored the non-Republican"], ["box", red, "forecast favored the Republican"], ["dot", P.css("--ink"), "actual winner (above)"], ["ring", null, "forecast missed"]]);
+    const svg = d3.select(el).html("").append("svg").attr("width", n * bw + (n - 1) * gap).attr("height", H).attr("role", "img")
+      .attr("aria-label", "Senate races ordered by forecast margin, with actual winners");
+    const g = svg.selectAll("g").data(sen).join("g").attr("transform", (d, i) => `translate(${i * (bw + gap)},0)`).attr("tabindex", 0);
+    g.append("rect").attr("y", top).attr("width", bw).attr("height", bh).attr("fill", d => col(d.model.p))
+      .attr("stroke", d => misses.has(d.race) ? P.css("--ink") : "none").attr("stroke-width", 2);
+    g.append("circle").attr("cx", bw / 2).attr("cy", top - 9).attr("r", Math.min(5, bw / 2 - 1))
+      .attr("fill", d => d.winner === "R" ? red : d.winner === "I" ? P.css("--s3") : blue);
+    if (bw >= 22) g.append("text").attr("x", bw / 2).attr("y", top + bh + 14).attr("text-anchor", "middle").text(d => d.race.slice(0, 2));
+    const tipX = need * (bw + gap) - gap / 2;
+    svg.append("line").attr("x1", tipX).attr("x2", tipX).attr("y1", 6).attr("y2", top + bh + 4).attr("stroke", P.css("--ink")).attr("stroke-width", 1.5).attr("stroke-dasharray", "3 2");
+    svg.append("text").attr("x", tipX + 4).attr("y", 10).attr("class", "label-strong").text(`tipping point: seat ${need} of this class`);
+    g.on("pointermove focus", (ev, d) => P.showTip(ev, name(d.race), [
+      { label: "Forecast chance (non-R)", value: P.chance(d.model.p * 100) },
+      { label: "Forecast margin", value: P.marginTxt(d.model.m) },
+      { label: "Result", value: P.marginTxt(d.actual) },
+      { label: "Cook", value: d.Cook ? d.Cook.rating : "—" }], misses.has(d.race) ? "The forecast got this winner wrong." : "")).on("pointerleave blur", P.hideTip);
+  }
+  function legend2(items) {
+    const el = document.getElementById("snake-legend"); el.replaceChildren();
+    items.forEach(([cls, c, text]) => { const s = document.createElement("span"); const i = document.createElement("i"); i.className = cls === "box" ? "" : cls; if (c) i.style.background = c; s.append(i, text); el.appendChild(s); });
+  }
+
+  const SRC = [{ label: "Decision Desk forecast (backtest, finished Nov. 17)", url: "methods.html" }, { label: D.results_source }];
+  [["scatter", "Forecast vs. result"], ["calib", ""], ["scores", ""], ["seats", ""], ["calls", ""]].forEach(([id]) => {
+    const host = document.getElementById(id); if (!host) return;
+    const panel = host.closest(".panel"); const wrap = document.createElement("div"); panel.after(wrap);
+    P.chartFoot(wrap, { sources: SRC });
+  });
+  P.chartFoot(document.getElementById("snake"), { id: "snake", sources: SRC.concat([{ label: "Cook Political Report final ratings" }]),
+    csv: () => [["race", "forecast_p_nonR", "forecast_margin", "actual_margin", "winner"]].concat(D.races.filter(r => r.office === "SEN" && r.model).map(r => [r.race, r.model.p, r.model.m, r.actual, r.winner])) });
+  P.chartFoot(document.getElementById("every-race"), { id: "every-race", sources: SRC.concat([{ label: "Cook Political Report and Silver Bulletin final ratings via Wikipedia" }]),
+    csv: () => [["race", "forecast_p_nonR", "forecast_margin", "actual_margin", "cook", "silver_bulletin"]].concat(D.races.map(r => [r.race, r.model ? r.model.p : "", r.model ? r.model.m : "", r.actual, r.Cook ? r.Cook.rating : "", r.Silver ? r.Silver.rating : ""])) });
+
   scores(); wrongTable(); racesTable();
-  P.responsive(() => { scatter(); calib(); seatsChart(); callsChart(); });
+  P.responsive(() => { scatter(); calib(); seatsChart(); callsChart(); snake(); });
 })();
