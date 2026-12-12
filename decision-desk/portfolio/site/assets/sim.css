@@ -11,7 +11,7 @@
 
 .sim-result { border-top: 1px solid var(--rule); padding-top: 14px; min-height: 120px; }
 .sim-empty { color: var(--ink-2); font: 400 15px var(--sans); }
-.sim-head { font: 700 clamp(22px, 3vw, 30px)/1.15 var(--serif); margin: 0 0 6px; max-width: 30em; }
+.sim-head { font: 800 clamp(21px, 2.8vw, 28px)/1.15 var(--sans); letter-spacing: -0.02em; margin: 0 0 6px; max-width: 30em; }
 .sim-sub { font: 400 15px/1.5 var(--sans); color: var(--ink-2); margin: 0 0 14px; max-width: 46em; }
 .sim-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 8px 36px; align-items: start; }
 .sim-grid h3 { font: 700 14px var(--sans); margin: 0 0 8px; }
@@ -51,7 +51,7 @@
 .progress i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--red); }
 .cmp td.up { color: var(--good); font-weight: 600; }
 .cmp td.down { color: var(--red); font-weight: 600; }
-.scn-head { font: 700 22px/1.2 var(--serif); margin: 18px 0 8px; }
+.scn-head { font: 800 20px/1.25 var(--sans); letter-spacing: -0.02em; margin: 18px 0 8px; }
 
 @media (max-width: 760px) {
   .sim-grid { grid-template-columns: minmax(0, 1fr); }

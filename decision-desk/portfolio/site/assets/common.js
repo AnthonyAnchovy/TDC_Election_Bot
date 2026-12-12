@@ -180,6 +180,73 @@
     return seg;
   }
 
-  window.P = { header, showTip, hideTip, css, pct, chance, signed, marginTxt, data, fail, responsive, tableView, segmented };
+
+  // --- sortable tables: click a header to sort by that column (numbers by value, text alphabetically)
+  function cellValue(td) {
+    const raw = (td.dataset.sort !== undefined ? td.dataset.sort : td.textContent).trim();
+    const t = raw.replace(/−/g, "-").replace(/[<>%,+×]/g, "").replace(/\s*(pts?|min|hr|GW|MW|TWh)$/i, "");
+    return /^-?\d+(\.\d+)?$/.test(t) ? parseFloat(t) : raw.toLowerCase();
+  }
+  function sortable(table) {
+    const ths = table.querySelectorAll("thead th");
+    ths.forEach((th, i) => {
+      if (!th.textContent.trim()) return;           // unlabeled columns (inline bars) don't sort
+      th.classList.add("sortable"); th.tabIndex = 0; th.setAttribute("aria-sort", "none");
+      const go = () => {
+        const dir = th.getAttribute("aria-sort") === "descending" ? "ascending" : "descending";
+        ths.forEach(x => x.setAttribute("aria-sort", "none")); th.setAttribute("aria-sort", dir);
+        const tb = table.tBodies[0];
+        const rows = Array.from(tb.rows);
+        rows.sort((a, b) => {
+          const x = cellValue(a.cells[i]), y = cellValue(b.cells[i]);
+          const c = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y));
+          return dir === "ascending" ? c : -c;
+        });
+        rows.forEach(r => tb.appendChild(r));
+      };
+      th.addEventListener("click", go);
+      th.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    });
+    return table;
+  }
+
+  // --- the line under a chart: source on the left; copy link and download on the right
+  function chartFoot(parent, opts) {
+    const f = document.createElement("div"); f.className = "chart-foot";
+    const src = document.createElement("span");
+    src.appendChild(document.createTextNode("Source: "));
+    (opts.sources || []).forEach((s, i) => {
+      if (i) src.appendChild(document.createTextNode("; "));
+      if (s.url) { const a = document.createElement("a"); a.href = s.url; a.textContent = s.label; src.appendChild(a); }
+      else src.appendChild(document.createTextNode(s.label));
+    });
+    src.appendChild(document.createTextNode(". Chart: Anthony Oliveira"));
+    const tools = document.createElement("span"); tools.className = "tools";
+    if (opts.id) {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = "Copy link";
+      b.addEventListener("click", async () => {
+        const url = location.href.split("#")[0] + "#" + opts.id;
+        try { await navigator.clipboard.writeText(url); b.textContent = "Copied"; } catch (e) { location.hash = opts.id; b.textContent = "Link in address bar"; }
+        setTimeout(() => { b.textContent = "Copy link"; }, 1800);
+      });
+      tools.appendChild(b);
+    }
+    if (opts.csv) {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = "Get the data";
+      b.addEventListener("click", () => {
+        const rows = opts.csv();
+        const text = rows.map(r => r.map(v => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v).join(",")).join("\n");
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([text], { type: "text/csv" })); a.download = (opts.id || "data") + ".csv";
+        document.body.appendChild(a); a.click(); a.remove();
+      });
+      tools.appendChild(b);
+    }
+    f.append(src, tools);
+    parent.appendChild(f);
+    return f;
+  }
+
+  window.P = { sortable, chartFoot, header, showTip, hideTip, css, pct, chance, signed, marginTxt, data, fail, responsive, tableView, segmented };
   document.addEventListener("DOMContentLoaded", header);
 })();

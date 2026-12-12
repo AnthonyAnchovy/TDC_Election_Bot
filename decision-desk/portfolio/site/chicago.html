@@ -16,44 +16,83 @@
   <h1>Who will be Chicago's next mayor?</h1>
   <p class="dek" id="dek">Loading the forecast…</p>
   <p class="byline">By Anthony Oliveira</p>
-  <p class="meta" id="meta"></p>
+  <div class="banner" id="banner"></div>
   <div class="callout" id="status"></div>
 
-  <div class="tiles" id="tiles"></div>
-  <p class="chart-dek"><b><a href="simulator.html">Run it yourself:</a></b> pull one of these 10,000 simulated elections, ward map and runoff included, or enter a new poll and rerun the forecast in your browser.</p>
+  <section id="topline-sec">
+    <h2 style="border-top:0;margin-top:8px;padding-top:0">Who's favored to win</h2>
+    <p class="chart-dek">Chance of winning the office, counting the April 6 runoff when nobody passes 50% on Feb. 23.</p>
+    <div class="topline" id="topline"></div>
+    <div id="topline-foot"></div>
+  </section>
 
-  <h2>Chance of winning</h2>
-  <p class="chart-dek">Out of 10,000 simulated elections, including an April 6 runoff whenever nobody passes 50% in February. The second bar is the chance of finishing in the top two, which is what it takes to reach a runoff.</p>
-  <div class="panel"><div id="win" class="table-wrap"></div></div>
+  <section id="sims">
+    <h2>100 of the forecast's simulated elections</h2>
+    <p class="chart-dek">Each dot is one simulated election, colored by who wins it in the end. Hover to see how it went; click to open it, ward map and all, in the <a href="simulator.html">simulator</a>. A sample of 100 is noisy: the 10,000-run totals above are the forecast.</p>
+    <div class="legend" id="dots-legend"></div>
+    <div id="dots" class="chart"></div>
+  </section>
 
-  <h2>First-round vote share</h2>
-  <p class="chart-dek">The middle 80% of simulated outcomes for each candidate, with the median marked. The hollow diamond is the candidate's share of decided voters in the only public poll of this field (Mansueto Institute / NORC, Sept. 13–23, 2026). The ranges are wide because Chicago polls this far out have missed by this much before.</p>
-  <div class="panel"><div class="legend" id="share-legend"></div><div id="share" class="chart"></div></div>
+  <section id="chance">
+    <h2>Chance of winning, every candidate</h2>
+    <p class="chart-dek">Out of 10,000 simulated elections. The second number is the chance of finishing in the top two, which is what it takes to reach a runoff. Click a column to sort.</p>
+    <div class="panel"><div id="win" class="table-wrap"></div></div>
+  </section>
 
-  <h2>The map: where each candidate is strongest</h2>
-  <p class="chart-dek">The 50 wards of the new ward map. Each candidate's citywide share is spread across wards using where similar coalitions voted in 2023. Choose what to show.</p>
-  <div class="controls" id="map-controls"></div>
-  <div class="panel"><div class="legend" id="map-legend"></div><div id="map" class="chart"></div></div>
+  <section id="distribution">
+    <h2>How much of the vote each candidate gets in February</h2>
+    <p class="chart-dek">The spread of first-round vote shares across the simulations for one candidate at a time. The dashed line is 50%, which wins outright.</p>
+    <div class="controls" id="hist-controls"></div>
+    <div class="panel"><div id="hist" class="chart"></div></div>
+  </section>
 
-  <h2>Likely runoffs</h2>
-  <p class="chart-dek">The most common pairs to reach the April runoff, how often each happens, and who wins it when it does.</p>
-  <div class="panel"><div id="pairs" class="table-wrap"></div></div>
+  <section id="ranges">
+    <h2>Everyone's likely range</h2>
+    <p class="chart-dek">The middle 80% of simulated first-round shares for each candidate, with the median marked. The hollow diamond is the candidate's share of decided voters in the only public poll of this field (Mansueto Institute / NORC, Sept. 13–23, 2026).</p>
+    <div class="panel"><div class="legend" id="share-legend"></div><div id="share" class="chart"></div></div>
+  </section>
 
-  <h2>If the mayor is knocked off the ballot</h2>
-  <p class="chart-dek" id="johnson-dek"></p>
-  <div class="panel"><div id="johnson" class="table-wrap"></div></div>
+  <section id="wards">
+    <h2>The map: where each candidate is strongest</h2>
+    <p class="chart-dek">The 50 wards of the new ward map. Each candidate's citywide share is spread across wards using where similar coalitions voted in 2023. Choose what to show.</p>
+    <div class="controls" id="map-controls"></div>
+    <div class="panel"><div class="legend" id="map-legend"></div><div id="map" class="chart"></div></div>
+  </section>
 
-  <h2>What goes in</h2>
-  <p class="chart-dek">Each candidate's starting point blends the poll with a fundamentals score (offices held, past citywide vote, cash on hand, endorsements). The poll gets more weight as the election nears and more polls arrive. Candidates the poll didn't report rest on fundamentals alone.</p>
-  <div class="panel"><div id="inputs" class="table-wrap"></div></div>
+  <section id="runoffs">
+    <h2>Runoff matchups</h2>
+    <p class="chart-dek">How often each pair meets on April 6 (shade), and how often the candidate on the left wins when they do. Read across a row.</p>
+    <div class="panel"><div id="matrix" class="table-wrap"></div></div>
+  </section>
 
-  <h2>The forecast over time</h2>
-  <div class="panel"><div class="legend" id="time-legend"></div><div id="timeline" class="chart"></div></div>
+  <section id="johnson-sec">
+    <h2>If the mayor is knocked off the ballot</h2>
+    <p class="chart-dek" id="johnson-dek"></p>
+    <div class="panel"><div id="johnson" class="table-wrap"></div></div>
+  </section>
+
+  <section id="polls">
+    <h2>The polls</h2>
+    <p class="chart-dek">Every public poll of the race. Only a first-round ballot test of the current field goes into the average; the rest are listed with the reason they're left out.</p>
+    <div class="panel"><div id="polls-table" class="table-wrap"></div></div>
+  </section>
+
+  <section id="inputs-sec">
+    <h2>What goes in</h2>
+    <p class="chart-dek">Each candidate's starting point blends the poll with a fundamentals score (offices held, past citywide vote, cash on hand, endorsements). The poll gets more weight as the election nears and more polls arrive. Candidates the poll didn't report rest on fundamentals alone.</p>
+    <div class="panel"><div id="inputs" class="table-wrap"></div></div>
+  </section>
+
+  <section id="over-time">
+    <h2>The forecast over time</h2>
+    <div class="panel"><div class="legend" id="time-legend"></div><div id="timeline" class="chart"></div></div>
+  </section>
 
   <h2>How it works, in four sentences</h2>
   <p>A recency- and quality-weighted poll average is blended with a fundamentals prior on the log-share scale, each weighted by how wrong it is likely to be, using an error rate fitted on 41 polls of Chicago's 2019 and 2023 races. Undecided voters are split in every simulation, leaning on name recognition and money, and candidates' errors move together in blocs (a progressive surge, Black voters consolidating, Latino voters consolidating, a conservative white vote, the labor-backed establishment). Candidates facing petition challenges are dropped from simulations at stated odds. When nobody passes 50%, other candidates' voters transfer to the finalists ward by ward according to ideology and bloc strength. <a href="methods.html#2-chicago-model-2026-12-12">Every choice, and what was rejected, is in the decision log.</a></p>
   <p class="note" id="sources"></p>
 </main>
+<script src="assets/sim.js"></script>
 <script src="assets/chicago.js"></script>
 </body>
 </html>

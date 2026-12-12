@@ -7,6 +7,7 @@ Writes to portfolio/site/data/:
   chicago_timeline.json   one topline row per build date, so the site can draw the forecast over time
   chicago_wards.geojson   the 50 wards of the 2023- map, from the data pack's outlines
   chicago_field.json      the field file, with sources, for the candidate table
+  chicago_polls.json      every poll of the race, used or excluded, for the poll table
   chicago_sim.json        the inputs the in-browser simulator (simulator.html) reruns the model from
   midterm_scorecard.json  the 2026 retrospective: forecast scores, race table, Senate seats, the desk's calls
   worldcup.json           the 2026 World Cup as if live: every match's forecast, scores, title odds by round
@@ -51,11 +52,28 @@ def timeline_row(out: dict) -> dict:
             "median_share": {c["key"]: c["share"]["median"] for c in out["candidates"]}}
 
 
+def polls_table() -> list[dict]:
+    """Every poll in portfolio/chicago/polls.csv, used or not, for the forecast page's poll table."""
+    import csv
+    from portfolio import chicago_model
+    rows = []
+    with open(chicago_model.CHI / "polls.csv", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            num = lambda v: float(v) if v not in (None, "") else None
+            rows.append({"pollster": r["pollster"], "sponsor": r["sponsor"], "start": r["start"], "end": r["end"],
+                         "n": num(r["n"]), "population": r["population"], "partisan": r["partisan"],
+                         "used": r["include"].strip() == "1", "note": r["note"],
+                         "shares": {k: num(r[k]) for k in ("GIANNOULIAS", "JOHNSON", "MENDOZA", "WILSON", "QUIGLEY", "PAPPAS")},
+                         "undecided": num(r["undecided"]), "source": r["source"].split(";")[0].strip()})
+    return rows
+
+
 def build_chicago(n_sims: int, today: date | None) -> dict:
     from portfolio import chicago_model
     field = chicago_model.load_field()
     out = chicago_model.run(field=field, today=today, n_sims=n_sims)
     write("chicago_forecast.json", out)
+    write("chicago_polls.json", polls_table())
     from portfolio import chicago_sim
     write("chicago_sim.json", chicago_sim.export(field=field, today=today))
     write("chicago_field.json", field)

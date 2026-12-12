@@ -411,7 +411,7 @@ def summarize(field, keys, prior, scores, avg, center, sd_c, poll_weight, undeci
     top2 = np.zeros((N, C), bool)
     top2[np.arange(N), first] = True
     top2[np.arange(N), second] = True
-    bins = np.arange(0, 61, 1)
+    bins = np.arange(0, 101, 1)
     out_c = []
     for i, k in enumerate(keys):
         sh = city[:, i] * 100
@@ -443,7 +443,7 @@ def summarize(field, keys, prior, scores, avg, center, sd_c, poll_weight, undeci
         d[0] += 1
         d[1] += (ra > 0.5) == (keys[a_] == key[0])
     pair_list = [{"a": k[0], "b": k[1], "p": pct(v[0] / N), "p_a_wins": pct(v[1] / v[0])}
-                 for k, v in sorted(pairs.items(), key=lambda kv: -kv[1][0])][:10]
+                 for k, v in sorted(pairs.items(), key=lambda kv: -kv[1][0]) if v[0] >= 5]   # every pairing seen 5+ times
     # Johnson's ballot status, conditional
     cond = {}
     if "JOHNSON" in keys:

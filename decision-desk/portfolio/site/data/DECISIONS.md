@@ -407,3 +407,25 @@ Test: `tests/test_portfolio_pages_repo.py`.
   the push workflow from section 10 still works if a `PAGES_REPO_TOKEN` is ever added (it publishes immediately on
   each change instead of daily); without the secret it skips, as designed. Either one alone is enough.
 - The live session copied the finished site there by hand as well, so it was current immediately.
+
+## 13. Round 3: the look and conventions of FiveThirtyEight, Silver Bulletin and Split Ticket (2026-12-12)
+
+- **Conventions, not branding.** The pages borrow how those sites present forecasts, not their logos, colours or
+  names: a forecast reviewer would read a copy as a knockoff, and the conventions are what make those pages work.
+- **Type.** Headlines, numbers and interface moved to a heavy sans (Libre Franklin 800) with tabular figures, the
+  data-site register; the news serif survives only in the long-form methods prose.
+- **Forecast page as a dashboard.** In order: a Silver Bulletin-style update banner (date, simulations, how many the
+  leader won, how many went to a runoff); a 538-style topline in "X in 100" terms; 100 simulated elections as dots
+  coloured by the eventual winner, each a link that opens the same draw in the simulator (simulation N on the page
+  is `#sim-N` in the simulator, so the two always agree); every candidate's odds in a sortable table; a first-round
+  share histogram with a candidate picker and the 50% line; the share ranges; the ward map; a runoff matchup matrix
+  (how often each pair meets, and who wins when it does); the Johnson ballot scenarios; every public poll, used or
+  not, with the reason; the inputs table; the forecast over time. Each chart ends with a source line, a "Copy link"
+  to that section, and "Get the data" as CSV, which is how Datawrapper charts on Silver Bulletin read.
+- **Model output widened for the charts, not changed.** The share histogram now covers 0-100% (it stopped at 60%,
+  which cut off the top of Giannoulias's distribution), and the forecast file lists every runoff pairing seen 5 or
+  more times instead of the top ten, so the matrix doesn't show common pairs as missing. Odds are unchanged.
+- **The most debatable thing the new matrix makes visible.** Johnson loses almost every runoff (7% against
+  Giannoulias, 14% against Wilson). That follows from the transfer rule (eliminated candidates' voters split by
+  ideological closeness and bloc strength, and most of the field sits closer to his opponents) and from his 22-23%
+  job approval. It is a strong claim from a judgment-set rule, and it is the first place a skeptic should push.

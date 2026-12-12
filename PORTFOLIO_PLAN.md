@@ -117,10 +117,10 @@ under each, pollster tables; Split Ticket's colour-coded rating chips and sortab
 Parallel rules as in round 2. Step 15 owns `site.css` and `common.js`; 16 owns `chicago.html`/`chicago.js`; 17 owns
 `midterm.html`/`midterm.js`; 18 adds only new files (Python module, workflow, tests); 19 starts after 15-17.
 
-- [~] 15 (claimed 2026-12-12 12:52 CT by the live chat session) Data-desk restyle: sans headlines (Libre Franklin
+- [x] 15 (done 2026-12-12 by the live chat session; DECISIONS.md section 13) Data-desk restyle: sans headlines (Libre Franklin
       800), tabular numbers, tighter chart grid, chart source/credit line style (`.chart-foot`), rating chip styles,
       sortable-table helper in common.js (`P.sortable(table)`), "copy link to this chart" anchors.
-- [~] 16 (claimed 2026-12-12 12:52 CT by the live chat session) Chicago forecast page as a forecast dashboard:
+- [x] 16 (done 2026-12-12 by the live chat session; DECISIONS.md section 13) Chicago forecast page as a forecast dashboard:
       update banner with simulation counts; "X in 100" topline for the leading candidates; 100 simulated elections as
       dots coloured by winner, each linking to that simulation in the simulator; first-round share histogram with a
       candidate picker and the 50% line; runoff matchup matrix; polls table (used and excluded, with weights and
