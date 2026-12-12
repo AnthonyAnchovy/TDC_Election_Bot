@@ -174,6 +174,6 @@ round 3 still stand, and step 20 (verification) runs last, after this round.
       flagged when they happened and when they were retracted. Plain-language captions.
 - [ ] 25 A Senate seat chart (hemicycle) on the scorecard: 100 seats, held seats and the 35 contested ones, coloured
       by result, hover for each seat; and a forecast seat-distribution chart beside it.
-- [~] 26 (claimed 2026-12-12 13:22 CT by the live chat session) About page (`site/about.html`) from Anthony's
+- [ ] 26 (ON HOLD: waiting for Anthony to approve what personal and employer details go on a public page; do not build until PORTFOLIO_PLAN.md says approved) About page (`site/about.html`) from Anthony's
       resume: a career timeline (Zephyr, Acciona development, Acciona M&A, Invenergy), what he works on, projects,
       education; no phone number or street address; placeholders where facts aren't confirmed. Link in nav.
