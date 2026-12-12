@@ -397,3 +397,13 @@ Test: `tests/test_portfolio_pages_repo.py`.
   tool beside it, with a worked figure), and the forecast, scorecard and World Cup sit in a row below. The navigation
   puts the tools first. The forecast page links to the simulator under its headline numbers.
 - The AI note now names the tools among the things Anthony chose to build.
+
+## 12. The github.io side of the mirror (2026-12-12, step 13)
+
+- **The Pages repo pulls; it doesn't need to be pushed to.** `AnthonyAnchovy.github.io` now has its own workflow
+  (`.github/workflows/sync.yml` there) that checks out this public repo every day at 12:23 UTC, an hour after the
+  forecast rebuild, copies `decision-desk/portfolio/site/` over its root and commits if anything changed. Reading a
+  public repo needs no token, so the site stays current with no secret to create or rotate. *Kept, not removed:*
+  the push workflow from section 10 still works if a `PAGES_REPO_TOKEN` is ever added (it publishes immediately on
+  each change instead of daily); without the secret it skips, as designed. Either one alone is enough.
+- The live session copied the finished site there by hand as well, so it was current immediately.
