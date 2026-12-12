@@ -9,7 +9,8 @@ Steps (each is explained in plain English in portfolio/DECISIONS.md):
     by recency (half-life HALF_LIFE days), sample size (square root, capped), pollster quality, and down-weighted when
     a campaign paid for them or one pollster has several in the window. House effects are estimated as a
     pollster's average gap from everyone else, shrunk toward zero, and removed. Candidates a poll lumped into
-    "other" get that share split by the prior.
+    "other" get that share split by the prior; candidates a poll didn't report at all are left to the prior (the
+    poll says nothing about them), and shares a poll gave to people who aren't running are dropped.
  2. Fundamentals prior. A score from stature (offices held, past citywide vote), money (cash on hand, loans counted
     at half) and endorsements, turned into shares with a softmax. Hand-set weights, not fitted: there is no dataset
     of Chicago races with these inputs to fit them on.
@@ -198,8 +199,12 @@ def poll_average(polls: list[dict], keys: list[str], prior: np.ndarray, today: d
             v[idx[k]] = s
             named[idx[k]] = True
         rest = [i for i, k in enumerate(keys) if k not in p["shares"]]
-        if rest and p["other"] > 0:              # split the poll's "other" by the prior
+        if rest and p["other"] > 0:              # split the poll's "other" (running candidates only) by the prior
             v[rest] = p["other"] * prior[rest] / prior[rest].sum()
+        elif rest:                               # not reported at all: give them their prior share of the field,
+            named_total = v.sum()                # so the poll neither raises nor lowers them
+            pu = prior[rest].sum()
+            v[rest] = named_total * pu / (1 - pu) * prior[rest] / pu
         v = np.maximum(v, 0.05)                   # a candidate under 0.05% is treated as 0.05%: logs need a floor
         rows.append(np.log(v / v.sum()))
         mid = p["start"] + (p["end"] - p["start"]) / 2
@@ -319,7 +324,7 @@ def run(field: dict | None = None, polls: list[dict] | None = None, today: date 
     if avg["shares"] is not None:
         days = max((eday - avg["end"]).days, 0)
         sd_poll = np.sqrt(cal["A"] ** 2 + cal["B"] ** 2 * days / 30)        # undecided part handled in step 4
-        sd_poll_c = np.where(avg["named"], sd_poll, sd_poll * 1.5)         # lumped into "other": less known
+        sd_poll_c = np.where(avg["named"], sd_poll, sd_poll * 10)          # not in the poll: the prior decides
         lp = np.log(avg["shares"])
         prec_p, prec_0 = 1 / sd_poll_c ** 2, 1 / PRIOR_SD ** 2
         center = softmax((lp * prec_p + l0 * prec_0) / (prec_p + prec_0))

@@ -93,7 +93,7 @@
   function matches() {
     const rows = stage === "upsets" ? D.upsets : D.matches.filter(m => m.stage === stage);
     const t = document.createElement("table"); t.className = "data";
-    t.innerHTML = "<thead><tr><th>Match</th><th>Score</th><th class='l'>Forecast: win · draw · win</th><th>Chance of what happened</th></tr></thead>";
+    t.innerHTML = "<thead><tr><th>Match</th><th>Score</th><th class='l bar-cell'>Forecast: win · draw · win</th><th>Chance of what happened</th></tr></thead>";
     const tb = document.createElement("tbody");
     const ns = "http://www.w3.org/2000/svg";
     const cols = [P.css("--s1"), P.css("--mid"), P.css("--s2")];

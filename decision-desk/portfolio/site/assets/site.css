@@ -163,3 +163,11 @@ details.tableview summary { cursor: pointer; font-size: 13px; color: var(--ink-2
   .nav { order: 3; flex: 0 0 100%; flex-wrap: nowrap; overflow-x: auto; gap: 18px; padding-bottom: 2px; scrollbar-width: none; }
   .nav a { white-space: nowrap; }
 }
+/* tables: let headers and text cells wrap so values stay on screen; drop inline bars on phones (the number is in the next cell) */
+table.data th { white-space: normal; vertical-align: bottom; }
+table.data td.l { white-space: normal; }
+@media (max-width: 600px) {
+  .bar-cell { display: none; }
+  table.data th, table.data td { padding: 6px 6px; }
+  table.data td:first-child { white-space: normal; }
+}

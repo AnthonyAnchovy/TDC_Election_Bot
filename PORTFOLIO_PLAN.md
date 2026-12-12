@@ -44,5 +44,5 @@ before every push.
 - [x] 3 World Cup piece (2026-12-12: portfolio/worldcup.py -> site/data/worldcup.json)
 - [x] 4 Site (2026-12-12: decision-desk/portfolio/site/, six pages; Pages workflow needs Settings -> Pages -> Source: GitHub Actions)
 - [x] 5 Decision log (portfolio/DECISIONS.md, kept current through each step; shown on methods.html)
-- [x] 6 Email draft (2026-12-12: portfolio/application/EMAIL_DRAFT.md, with resume line; bracketed bits for Anthony)
-- [ ] 7 Verification
+- [x] 6 Email draft (2026-12-12: sent to Anthony directly, kept out of the public repo; with resume line; bracketed bits for Anthony)
+- [x] 7 Verification (2026-12-12: independent agent pass; findings fixed, see DECISIONS.md section 6. Open: enable Pages; update field after Dec 17 certification)

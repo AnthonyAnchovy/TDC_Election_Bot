@@ -81,8 +81,11 @@ def build_worldcup() -> dict:
 
 def copy_docs():
     """The methods page shows the decision log and the AI-use note as written, so they are copied in beside the data."""
+    import re
     for name in ("DECISIONS.md", "ai_note.md"):
-        write(name, None, text=(HERE / name).read_text(encoding="utf-8"))
+        text = (HERE / name).read_text(encoding="utf-8")
+        text = re.sub(r"<!-- private -->.*?<!-- /private -->\n*", "", text, flags=re.S)   # notes for Anthony only
+        write(name, None, text=text)
 
 
 def main():

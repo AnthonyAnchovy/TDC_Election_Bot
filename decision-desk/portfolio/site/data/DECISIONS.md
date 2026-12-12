@@ -1,13 +1,8 @@
 # Decision log
 
 Every choice made while building the portfolio, in plain English: what was chosen, what was rejected, and why.
-Newest entries go at the bottom of each section. Where a choice was a judgment call made without asking Anthony, it
-says so.
-
-## Process
-
-- **Questions are not asked; readings are noted here.** The build runs as unattended sessions. When the plan is
-  ambiguous, the session takes the most reasonable reading and records it below so it can be reversed.
+This log was written by Claude, the AI agent that built most of this portfolio, as it went; "I" below is that
+builder. It exists so that every judgment call can be checked, challenged and defended.
 
 ## 1. Chicago field and pack (2026-12-12)
 
@@ -54,7 +49,7 @@ says so.
   flagged where reported (Kelly, Holberg) because borrowed money is a weaker signal of support than donations.
   Pappas, Brewer, Ma and Carter-Walters have no confirmed Q3 figure; they are left null rather than guessed.
 
-## 1. Chicago model (2026-12-12)
+## 2. Chicago model (2026-12-12)
 
 Code: `portfolio/chicago_model.py`, calibration in `portfolio/chicago_calibrate.py`, historical inputs fetched once
 by `portfolio/tools/fetch_chicago_history.py`. `python -m portfolio.build` writes everything the site reads.
@@ -75,8 +70,12 @@ two-week half-life throws away most of the information), square-root sample-size
 pollster quality (unrated pollsters 0.8), campaign polls at half weight, one pollster's several polls sharing one
 weight, and house effects estimated as a pollster's mean gap from the rest, shrunk toward zero. With one usable poll
 right now, most of this machinery is idle; it is there so the model improves as polls arrive without a rewrite.
-Candidates the poll lumped into "other" (Kelly, Nee, Quinlan, Carter-Walters, Ma: 2.9% combined) share that
-figure in proportion to the prior, and get 1.5× the poll error because their individual numbers are inferred.
+Five running candidates (Kelly, Nee, Quinlan, Carter-Walters, Ma) were not reported in the poll at all, so the poll
+says nothing about them: they keep their prior share and get essentially no poll weight. The poll's "others" figure
+(5.2%) was Holberg 1.7, Brian Hopkins 1.6, Bill Conway 1.3, Cardenas 0.5 and Brewer 0.1 (Wikipedia's footnote);
+Hopkins and Conway are not running, so their 2.9% is dropped. *Correction:* the first version gave that 2.9% to the
+five unreported candidates. An independent check of the sources caught it; the fix moved the topline by about two
+points (runoff 76% to 80%, Giannoulias 70% to 68%).
 
 **Fundamentals prior.** Score = stature + money + endorsements + past citywide vote:
 - stature: statewide officeholders 2.0 (Giannoulias, Mendoza); the mayor 1.6, not 2.0, because his job approval is
@@ -138,19 +137,31 @@ progressive-to-conservative scale (judgment), and the stronger the finalist in t
 gets; 12% skip the runoff. A runoff-campaign shock of 0.35 on the log-odds scale (roughly ±8 points) is added:
 the 2023 runoff polls had Vallas ahead and Johnson won by 4.4, and this forecast is four months earlier. The model's
 weakest link: the transfer matrix is assumed, not estimated, and it drives the Johnson-vs-Giannoulias result (the
-mayor wins about 9% of those runoffs here). *Rejected:* "top two by poll, then a coin flip" (ignores who the
+mayor wins about 7% of those runoffs here). *Rejected:* "top two by poll, then a coin flip" (ignores who the
 other 60% of first-round voters are).
 
-**First output (2026-12-12, 10,000 simulations):** runoff 76%; Giannoulias wins 70% (first place 65%, top two 86%),
-Mendoza 13%, Johnson 5%, Wilson 4%. The likeliest runoffs are Giannoulias-Johnson (21%) and Giannoulias-Mendoza
-(19%). Giannoulias leads every ward at the median, with lead probabilities from about 47% in Latino wards, where
-Mendoza is close, to 75% on the Northwest and Southwest sides.
+**First output (2026-12-12, 10,000 simulations, after the correction above):** runoff 80%; Giannoulias wins 68%
+(first place 63%, top two 85%), Mendoza 12%, Johnson 4%, Wilson 4%. The likeliest runoffs are Giannoulias-Johnson
+(20%) and Giannoulias-Mendoza (19%). Giannoulias leads every ward at the median, with lead probabilities from about
+46% in Latino wards, where Mendoza is close, to 72% on the Northwest and Southwest sides.
+
+**Results I'd expect to be challenged on, and the honest answers:**
+- *Johnson wins only about 7% of runoffs against Giannoulias, and loses a Johnson-Wilson runoff 86% of the time even
+  though Wilson polls 6%.* Both come from the transfer rule: on the progressive-to-conservative scale Johnson sits at
+  -0.9 and nearly everyone else between 0 and 0.4, so eliminated candidates' voters flow away from him. That is
+  defensible against Giannoulias (22% approval, NORC; a Pappas-commissioned two-way poll had him losing 56-23) and
+  weak against Wilson, who has a ceiling the scale doesn't know about. A candidate-specific ceiling or a fitted
+  transfer matrix (from 2019 and 2023 runoff precincts) is the next improvement.
+- *Giannoulias wins outright (over 50% in February) 17% of the time.* That follows from 35% of decided voters in the
+  only poll, a third undecided, and the wide Chicago error; whether a 14-candidate field allows it is a fair question.
+- *The undecided split is very spread out* (Dirichlet concentration 3.3 across 14 candidates), because it is set to
+  reproduce how much undecided voters moved results in 2019 and 2023. A smaller field would warrant a tighter split.
 
 **Pipeline.** `python -m portfolio.build` is deterministic (fixed seed) and writes only files that changed. A daily
 GitHub Action (`.github/workflows/portfolio-build.yml`) reruns it with today's date and commits the data. numpy and
 pandas went into `requirements-dev.txt`, not `requirements.txt`: the bot itself doesn't need them.
 
-## 2. Midterm retrospective (2026-12-12)
+## 3. Midterm retrospective (2026-12-12)
 
 Code: `portfolio/midterm.py`; results fetched once by `portfolio/tools/fetch_midterm_results.py` into
 `portfolio/midterm/data/results_2026.csv`. Output: `site/data/midterm_scorecard.json`.
@@ -183,8 +194,10 @@ own summary (54 D + 2 I = 56). Eight House districts are missing from the parsed
 **What it found (the honest version):**
 - The model: Brier 0.058, 65 of 71 winners right (92%). All six misses (KS-GOV, KS-SEN, MS-SEN, NV-GOV, SC-SEN,
   TX-GOV) were Republican-favored races that Democrats won, and the average error was 5.8 points toward Republicans.
-  Every race the model gave Democrats 30-90% went Democratic: it was not overconfident, it was *underconfident in
-  one direction*, the signature of a shared polling and ratings miss in a wave, not of bad race-level widths.
+  Of the 22 races the model gave Democrats 30-90%, they won 21 (the exception: Nebraska's Senate race, 31%, which the
+  Republican won). That is not overconfidence but a *one-directional miss*, the signature of a polling and ratings
+  error shared across races in a wave, not of bad race-level widths. *Correction:* an earlier version of this line said
+  all 22 went Democratic.
 - The Senate: the model expected 52.8 Democratic and independent seats and gave 56 or more a 7.6% chance. The
   result was 56.
 - Polls alone beat the blend on the 14 polled races (Brier 0.114 vs 0.125; ratings alone 0.181). Ratings pulled the
@@ -195,8 +208,8 @@ own summary (54 D + 2 I = 56). Eight House districts are missing from the parsed
 - *Rejected framing:* "the model was 92% accurate." Most races are not close; accuracy flatters any forecast.
   The scorecard leads with Brier and the direction of the misses.
 
-**The night's calls.** 111 races the desk called itself (by majority vote or override), checked against the results:
-3 were wrong (MN-01 called R, won by the Democrat by 0.1; MS-SEN called R, won by the Democrat by 0.9; MT-02 called D
+**The night's calls.** The desk called 111 races itself (by majority vote or override); 107 of them have a result
+to check against (the rest are House control and districts missing from the results table). 3 were wrong (MN-01 called R, won by the Democrat by 0.1; MS-SEN called R, won by the Democrat by 0.9; MT-02 called D
 by apparent mistake) and all three were retracted that night; MT-01 was retracted and then called correctly.
 On the 74 races both the desk and the NYT feed called (NYT shows AP's calls), the desk was first every time, by a
 median 105 minutes. **That headline number is misleading, and the site doesn't use it.** Split by how close the race
@@ -209,7 +222,7 @@ margin. I first wrote here that feed lag was "minutes, not hours" across the boa
 House races, because NYT's statewide calls weren't read from the feed; Decision Desk HQ's calls were typed in by hand,
 so they are left out of the timing entirely.
 
-## 3. World Cup piece (2026-12-12)
+## 4. World Cup piece (2026-12-12)
 
 Code: `portfolio/worldcup.py`; inputs fetched once by `portfolio/tools/fetch_worldcup.py`. Output:
 `site/data/worldcup.json`. Kept small on purpose: the election work is the main piece.
@@ -243,14 +256,14 @@ draw goes to penalties, scored as a coin flip.
 - Updating ratings during the tournament made the forecast slightly *worse* (RPS 0.161 live vs 0.158 frozen at
   June 10). Over 104 matches, World Cup results moved ratings by more than they told us. Reported as found.
 - Favorites around 55% won 76% of the time (21 matches): the model was a little timid with mid-sized favorites.
-- Spain went in as the Elo favorite at 22% to win the title and won it, beating Argentina 1-0 in the final, which
+- Spain went in as the Elo favorite at 22% to win the title and won it, beating Argentina 1-0 after extra time in the final, which
   the model had at 53-47. The biggest upsets by the model's odds were group-stage draws: Spain 0-0 Cape Verde
   (6%), England 0-0 Ghana (10%).
 - *Rejected framing:* "the model picked the champion." A 22% favorite winning is about as surprising as it not
   winning would have been; the page says the forecast was right about the shape of the tournament, not that it
   "called" it.
 
-## 4. Site (2026-12-12)
+## 5. Site (2026-12-12)
 
 - **Static, no build step:** plain HTML, one stylesheet, one small shared script, D3 7.9.0 and marked 12.0.2 from
   jsDelivr. Pages read the JSON that `python -m portfolio.build` writes into `site/data/`, so the numbers on the site
@@ -270,21 +283,13 @@ draw goes to penalties, scored as a coin flip.
   and no horizontal scroll. Fixed from that review: overlapping miss labels on the midterm scatter, a clipped
   calibration label, a phone header that took a third of the screen, and two pieces of page copy that overstated the
   data (a calibration sentence and the call-timing claim above).
-- **The "Final Life model" is not on the Projects page.** The plan lists it, but nothing in the repository or my notes
-  describes it, and inventing a description would be worse than leaving it out. `projects.html` has a commented-out
-  card ready for a one-line description.
-- **The AI-use note** (`portfolio/ai_note.md`, shown on the methods page) is written in Anthony's voice and says plainly
-  that Claude wrote most of the code. It describes the plan and rules he set; he should check it matches his own
-  account before the site goes out.
+## 6. Independent check (2026-12-12)
 
-## 6. Application email (2026-12-12)
-
-- Draft in `portfolio/application/EMAIL_DRAFT.md`, with a resume line. It links the Chicago forecast as "the working
-  interactive" the posting asks for, because it is the live, updating piece and the most like the job.
-- **The AI paragraph says plainly that Claude wrote most of the code.** The posting says they are "not just looking
-  for a vibecoder"; the answer to that is not to understate the AI's part but to show the judgment around it (the plan,
-  the rules, the decision log) and be ready to defend every choice. The draft does not credit Anthony with catches made
-  during the build; it leaves a bracket for him to add, in his own words, what he chose or changed himself.
-- Bracketed placeholders are left for things only Anthony knows (contact details, why Silver Bulletin, his own
-  account of his review). The draft lives in the public repository with the rest of the work; move it out before
-  sending if that's not wanted.
+Before calling the work done, a separate agent that had not seen the build checked it from scratch: 15+ facts
+against primary sources (the Chicago field, poll and cash figures; a dozen Senate and governor results and the
+Senate total; the World Cup knockout scores), every number quoted in prose against the data, all six pages at
+desktop and phone widths in light and dark mode, and the folder for secrets or personal data. It found no wrong data
+and nothing leaked. It did find: the poll's "others" belonged mostly to two people who aren't running (fixed, see
+section 2); a false calibration sentence in this log (fixed, section 3); tables whose key columns sat off-screen on a
+phone (fixed); internal notes showing on the public methods page (now hidden); and several model results worth
+defending, now listed in section 2.

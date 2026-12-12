@@ -49,7 +49,7 @@
   function winTable() {
     const el = document.getElementById("win");
     const t = document.createElement("table"); t.className = "data";
-    t.innerHTML = '<thead><tr><th>Candidate</th><th class="l">Wins</th><th></th><th class="l">Makes the runoff or wins outright</th><th></th></tr></thead>';
+    t.innerHTML = '<thead><tr><th>Candidate</th><th class="l">Wins</th><th class="bar-cell"></th><th class="l">Makes the runoff or wins outright</th><th class="bar-cell"></th></tr></thead>';
     const tb = document.createElement("tbody");
     C.forEach(c => {
       const tr = document.createElement("tr");
@@ -210,13 +210,13 @@
       const cash = f.cash_on_hand ? "$" + (f.cash_on_hand >= 1e6 ? (f.cash_on_hand / 1e6).toFixed(1) + "M" : Math.round(f.cash_on_hand / 1e3) + "K") : "not reported";
       const status = f.objection === "pending" ? `objection pending (${Math.round(c.p_on_ballot * 100)}% on)` : "no objection";
       const tr = document.createElement("tr");
-      [c.name, c.inputs.named_in_poll ? c.inputs.poll + "%" : `${c.inputs.poll}%*`, c.inputs.prior + "%", c.inputs.center + "%",
+      [c.name, c.inputs.named_in_poll ? c.inputs.poll + "%" : "not in poll", c.inputs.prior + "%", c.inputs.center + "%",
        Math.round(c.inputs.poll_weight * 100) + "%", cash, status].forEach((v, i) => { const td = document.createElement("td"); td.textContent = v; if (i === 6) td.className = "l"; tr.appendChild(td); });
       tb.appendChild(tr);
     });
     t.appendChild(tb);
     const note = document.createElement("p"); note.className = "note";
-    note.textContent = "Shares are of decided voters. * Not named in the poll: their share of its 2.9% \"other\" is split by the fundamentals score. Cash from Illinois D-2 reports via NBC Chicago and the Sun-Times; loans count half in the score.";
+    note.textContent = "Shares are of decided voters among candidates who are running (the poll's 2.9% for two people who aren't, Brian Hopkins and Bill Conway, is dropped). Candidates the poll didn't report keep their fundamentals share. Cash from Illinois D-2 reports via NBC Chicago and the Sun-Times; loans count half in the score.";
     document.getElementById("inputs").replaceChildren(t, note);
   }
 
