@@ -1,0 +1,38 @@
+# Push the Chicago forecast into live Datawrapper charts after each daily build.
+# Needs the repository secret DATAWRAPPER_TOKEN (a Datawrapper API token with chart read and write scopes).
+# Without it the job says so and passes. The first run creates the charts and commits their IDs.
+name: portfolio datawrapper
+
+on:
+  workflow_run:
+    workflows: ["portfolio build"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  push:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: decision-desk
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Update the Datawrapper charts
+        env:
+          DATAWRAPPER_TOKEN: ${{ secrets.DATAWRAPPER_TOKEN }}
+        run: python -m portfolio.datawrapper
+      - name: Commit chart IDs if new
+        run: |
+          git config user.name "portfolio-datawrapper"
+          git config user.email "actions@users.noreply.github.com"
+          git add portfolio/datawrapper_charts.json portfolio/site/data/datawrapper_charts.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Datawrapper chart IDs" && git push)

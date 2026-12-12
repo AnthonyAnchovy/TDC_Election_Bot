@@ -421,6 +421,28 @@
   field.sources.forEach((u, i) => { const a = document.createElement("a"); a.href = u; a.textContent = new URL(u).hostname.replace("www.", ""); document.getElementById("sources").append(i ? ", " : "", a); });
   document.getElementById("sources").append(". 2023 ward and precinct results: NBC Chicago election-night data (about 90% of the final count), moved to the new ward map by precinct. Ward boundaries: City of Chicago data portal.");
 
+  // Datawrapper embeds, once the pipeline has created the charts (portfolio/datawrapper.py)
+  try {
+    const dw = await P.data("datawrapper_charts.json");
+    const ids = ["win", "over_time", "ranges"].filter(k => dw[k] && /^[A-Za-z0-9]+$/.test(dw[k].id));
+    if (ids.length) {
+      const box = document.getElementById("dw-embeds");
+      ids.forEach(k => {
+        const f = document.createElement("iframe");
+        f.title = dw[k].title || "Datawrapper chart"; f.id = "datawrapper-chart-" + dw[k].id;
+        f.src = "https://datawrapper.dwcdn.net/" + dw[k].id + "/"; f.loading = "lazy"; f.setAttribute("scrolling", "no");
+        f.style.cssText = "width:0;min-width:100%;border:none;height:400px;margin:12px 0";
+        box.appendChild(f);
+      });
+      window.addEventListener("message", e => {
+        const h = e.data && e.data["datawrapper-height"];
+        if (!h) return;
+        for (const id in h) { const f = document.getElementById("datawrapper-chart-" + id); if (f) f.style.height = h[id] + "px"; }
+      });
+      document.getElementById("datawrapper").hidden = false;
+    }
+  } catch (e) { /* no charts yet */ }
+
   johnsonTable(); inputs(); matrix(); polls();
   P.responsive(() => { shareChart(); map(); timelineChart(); winTable(); hist(); dots(); });
 })();

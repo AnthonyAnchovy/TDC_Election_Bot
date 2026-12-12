@@ -442,3 +442,26 @@ Test: `tests/test_portfolio_pages_repo.py`.
   any column (ratings sort by the chance they imply), with a search box and filters (Senate, governor, the
   forecast's misses). It was a collapsed list before.
 - **Source lines** under every chart, with the backtest caveat in the source itself.
+
+## 15. Datawrapper pipeline (2026-12-12, round 3)
+
+Code: `portfolio/datawrapper.py`; workflow `.github/workflows/portfolio-datawrapper.yml`; setup in
+`portfolio/DATAWRAPPER.md`; tests `tests/test_portfolio_datawrapper.py`.
+
+- **Why.** Silver Bulletin builds its charts in Datawrapper inside Substack, and the listing asks for pipelines that
+  update interactives when a model runs. So the forecast also lives as three Datawrapper charts (chance of winning as
+  split bars, the forecast over time as lines, first-round share ranges as a range plot) that the daily build
+  updates and republishes. They embed anywhere Datawrapper does, which my own D3 pages can't promise inside Substack.
+- **How.** Datawrapper API v3: create the chart on the first run (`POST /charts`), then every run uploads the CSV
+  (`PUT /charts/{id}/data`), sets the title, description, byline, source line and notes (`PATCH /charts/{id}`)
+  and publishes (`POST /charts/{id}/publish`). Chart IDs are committed to `portfolio/datawrapper_charts.json`, so
+  later runs update the same charts and their embed codes never change. Standard library only (urllib), so the
+  workflow needs no extra packages.
+- **Safe without a token.** Anthony is creating the account; until the `DATAWRAPPER_TOKEN` secret exists the job
+  prints one line and passes. The forecast page shows the embeds only once IDs exist.
+- **Tested without the network.** A fake API records every call: three charts are created on the first run and
+  reused after, each gets data, metadata and a publish in that order, and the metadata carries the source line.
+  The chart type IDs are Datawrapper's documented ones (d3-bars-split, d3-lines, d3-range-plot). Not yet tested
+  against the live API; the first real run will show any field Datawrapper rejects, with the HTTP error in the log.
+- **Rejected.** Hand-made Datawrapper charts updated by pasting (stale by the next morning); Datawrapper's "live
+  data" feature pointed at a raw GitHub CSV (needs a paid plan, and the CSV still has to be built somewhere).

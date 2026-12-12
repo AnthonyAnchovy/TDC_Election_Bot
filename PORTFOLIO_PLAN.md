@@ -129,7 +129,7 @@ Parallel rules as in round 2. Step 15 owns `site.css` and `common.js`; 16 owns `
       margin, coloured by forecast probability, each marked with the actual winner and whether the model missed), a
       sortable, searchable race table with colour-coded rating chips (Safe/Likely/Lean/Tossup from the raters' data
       already in midterm_scorecard.json), source lines under every chart.
-- [~] 18 (claimed 2026-12-12 13:05 CT by the live chat session) Datawrapper pipeline: `portfolio/datawrapper.py` creates (first run) or updates (later runs) three charts
+- [x] 18 (done 2026-12-12 by the live chat session; DECISIONS.md section 15; goes live when Anthony adds DATAWRAPPER_TOKEN) Datawrapper pipeline: `portfolio/datawrapper.py` creates (first run) or updates (later runs) three charts
       from the Chicago forecast via the Datawrapper API v3 (win probability bars, forecast over time, first-round
       share ranges), uploads the data, sets titles/notes/source lines, and publishes; chart IDs are stored in
       `portfolio/datawrapper_charts.json` and committed by the workflow. Workflow
