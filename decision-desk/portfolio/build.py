@@ -10,6 +10,7 @@ Writes to portfolio/site/data/:
   chicago_sim.json        the inputs the in-browser simulator (simulator.html) reruns the model from
   midterm_scorecard.json  the 2026 retrospective: forecast scores, race table, Senate seats, the desk's calls
   worldcup.json           the 2026 World Cup as if live: every match's forecast, scores, title odds by round
+  datacenter.json         the data center power tool's inputs: EIA 2025 sales, capacity factors, presets, sources
 
 The build is deterministic for a given date and inputs (fixed seeds), so a daily run that changes nothing writes
 nothing new.
@@ -75,6 +76,13 @@ def build_midterm() -> dict:
     return out
 
 
+def build_datacenter() -> dict:
+    from portfolio import datacenter
+    out = datacenter.build()
+    write("datacenter.json", out)
+    return out
+
+
 def build_worldcup() -> dict:
     from portfolio import worldcup
     out = worldcup.run()
@@ -108,6 +116,8 @@ def main():
     wc = build_worldcup()
     print(f"world cup: RPS {wc['scores']['live']['rps']} live vs {wc['scores']['base']['rps']} base rate; "
           f"{wc['champion']} {wc['champion_odds_path'][0]['p']}% before kickoff")
+    dc = build_datacenter()
+    print(f"data center tool: {len(dc['regions'])} utilities and states, EIA {dc['year']}")
 
 
 if __name__ == "__main__":

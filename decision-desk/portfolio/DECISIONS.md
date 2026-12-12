@@ -376,3 +376,29 @@ Page: `site/simulator.html` (embed: `site/embed/chicago-sim.html`). Engine: `sit
   That is the runoff-transfer assumption doing visible work, and it is the first thing to defend or question.
 - **Map projection.** The ward outlines are drawn on a flat projection (longitude scaled by cos 41.84°), as on the
   forecast page; a spherical projection read the rings' winding as "everything except the ward".
+
+## 9. AI data center power tool (2026-12-12, round 2)
+
+Page: `site/datacenter.html` (embed: `site/embed/datacenter.html`). Inputs: `portfolio/datacenter.py` ->
+`site/data/datacenter.json`, from EIA extracts fetched once by `portfolio/tools/fetch_datacenter.py`.
+
+- **Why this tool.** It is the listing's "turn a spreadsheet into a tool" example in the domain I work in, and it
+  touches Silver Bulletin's AI beat. The questions it answers (how big is a gigawatt campus next to a utility? how
+  much solar would match it?) are ones readers ask and that are easy to get wrong.
+- **Energy versus capacity is the point.** Most coverage converts gigawatts to "homes powered" and stops. The tool
+  shows the energy comparisons, then explains why they understate the problem: a utility has to meet the peak every
+  hour, and solar and wind earn only part of their nameplate toward it. That is the distinction I deal with daily
+  in origination (accredited capacity versus energy), and it is why the largest campuses are getting gas plants.
+- **Data.** EIA-861 for 2025 (published Oct 2026), the latest year: state sales sum the bundled and energy-only rows
+  so retail-choice states aren't double counted; a utility's figure sums its bundled and delivery-only rows, i.e.
+  everything over its wires. Households use the state's 2025 residential kWh per customer (U.S.: 10,491).
+  Capacity factors are EIA's 2025 U.S. fleet averages (solar 24.0%, wind 33.8%, nuclear 91.1%, gas combined cycle
+  58.7%). Context: LBNL's 176 TWh for all U.S. data centers in 2023; Uptime's 2026 industry-average PUE of 1.52.
+- **Assumptions, labelled as such.** An 80% load factor (adjustable); company-stated campus sizes read as peak demand
+  at the meter (they may mean IT load; the IT-load option and PUE cover that case). The gas row says that a fleet
+  average understates a plant dedicated to a flat load.
+- **Rejected.** A bill-impact number: it depends entirely on rate design and the contract, so the tool explains
+  that instead of inventing a figure. Hourly matching (an 8,760-hour solar profile against the load): better, but
+  needs a solar resource model per location; a good next version.
+- **Utility list.** Twelve utilities with data center growth, weighted toward MISO, PJM and the Southeast, plus every
+  state.

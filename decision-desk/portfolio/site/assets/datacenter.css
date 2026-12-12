@@ -1,0 +1,37 @@
+/* Data center power tool: page-specific pieces on top of site.css and sim.css */
+.dc-controls { border-top: 1px solid var(--rule); padding-top: 14px; margin-top: 18px; }
+.dc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 36px; }
+.dc-field { padding: 10px 0; }
+.dc-field > label { display: block; font: 700 14px var(--sans); margin-bottom: 6px; }
+.dc-num { display: flex; align-items: baseline; gap: 6px; font: 700 30px/1.1 var(--serif); }
+.dc-num input { font: inherit; width: 5.2em; border: 0; border-bottom: 2px solid var(--ink); background: transparent; color: var(--ink);
+  padding: 2px 0; font-variant-numeric: tabular-nums; }
+.dc-num span { font: 500 15px var(--sans); color: var(--ink-2); }
+.dc-num output { font: inherit; }
+.dc-field input[type=range] { width: 100%; accent-color: var(--red); height: 32px; margin-top: 4px; }
+.dc-field select { font: 500 16px var(--sans); width: 100%; min-height: 44px; padding: 0 8px; border: 1px solid var(--ink);
+  background: var(--page); color: var(--ink); }
+.dc-field .note { margin: 6px 0 0; }
+.dc-it { margin-top: 10px; }
+.dc-it summary { cursor: pointer; font: 500 13px var(--sans); color: var(--link); }
+.dc-it-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 16px; margin-top: 8px; }
+.dc-it-row label { font: 600 13px var(--sans); width: 100%; }
+.dc-it-row .dc-num { font-size: 24px; }
+.dc-headline { font: 700 clamp(22px, 3vw, 30px)/1.2 var(--serif); margin: 28px 0 0; max-width: 32em; }
+.dc-share .track { position: relative; height: 34px; background: var(--mid); }
+.dc-share .track i { position: absolute; top: 0; bottom: 0; left: 0; background: var(--red); min-width: 2px; }
+.dc-share .lab { display: flex; justify-content: space-between; gap: 12px; font: 400 13px var(--sans); color: var(--ink-2); margin-top: 6px; }
+.dc-share .lab b { color: var(--ink); }
+.dc-supply .row { display: grid; grid-template-columns: 15em minmax(0, 1fr) 7.5em; gap: 12px; align-items: center; padding: 8px 0;
+  border-bottom: 1px solid var(--grid); font: 500 14px var(--sans); }
+.dc-supply .row .bar { height: 16px; background: var(--mid); }
+.dc-supply .row .bar i { display: block; height: 100%; background: var(--ink); }
+.dc-supply .row .n { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.dc-supply .row small { display: block; font-weight: 400; color: var(--ink-2); font-size: 12px; }
+.dc-prose { max-width: 44em; }
+.dc-prose p { font-size: 17px; }
+.dc-sources { font: 400 13px/1.5 var(--sans); color: var(--ink-2); padding-left: 18px; }
+.dc-sources li { margin: 4px 0; }
+@media (max-width: 600px) {
+  .dc-supply .row { grid-template-columns: 7.5em minmax(0, 1fr) 6.5em; }
+}

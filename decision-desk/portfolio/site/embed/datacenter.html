@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much power does an AI data center need? (embed)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/sim.css">
+<link rel="stylesheet" href="../assets/datacenter.css">
+<!-- Embed: no masthead. Posts its height to the parent ({type: "datacenter-height", height}). Full page: ../datacenter.html -->
+</head>
+<body class="embed">
+<main class="wrap">
+  <h2 style="margin-top:0;border-top:0;padding-top:0">How much power does an AI data center need?</h2>
+  <div id="dc-app">
+    <section class="dc-controls" aria-label="Inputs">
+      <div class="presets" id="dc-presets" role="group" aria-label="Example data centers"></div>
+      <div class="dc-grid">
+        <div class="dc-field">
+          <label for="mw">Peak demand at the meter</label>
+          <div class="dc-num"><input type="number" id="mw" min="1" max="10000" step="1" inputmode="numeric"><span>MW</span></div>
+          <input type="range" id="mw-range" min="0" max="1000" step="1" aria-label="Peak demand, log scale">
+          <details class="dc-it"><summary>Size it from the IT load instead</summary>
+            <div class="dc-it-row">
+              <label for="it">IT load</label>
+              <div class="dc-num"><input type="number" id="it" min="1" max="10000" step="1" inputmode="numeric"><span>MW</span></div>
+              <span class="seg" role="group" aria-label="Power usage effectiveness" id="pue"></span>
+            </div>
+            <p class="note">Power usage effectiveness (PUE) is total facility power over IT power: the overhead of cooling and power conversion. The industry average is about 1.5; the newest hyperscale sites report about 1.1.</p>
+          </details>
+        </div>
+        <div class="dc-field">
+          <label for="lf">Load factor: average demand as a share of peak</label>
+          <div class="dc-num"><output id="lf-out"></output></div>
+          <input type="range" id="lf" min="40" max="98" step="1">
+          <p class="note">AI training clusters run close to flat out; a mixed cloud campus runs lower. 80% is a middle assumption, not a measured figure.</p>
+        </div>
+        <div class="dc-field">
+          <label for="region">Compare with</label>
+          <select id="region"></select>
+          <p class="note">Utilities: energy delivered over their wires in 2025. States: all retail sales in 2025.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-live="polite">
+      <p class="dc-headline" id="headline"></p>
+      <div class="tiles" id="dc-tiles"></div>
+
+      <h2>Against the utility's sales</h2>
+      <p class="chart-dek" id="share-dek"></p>
+      <div class="dc-share" id="share"></div>
+
+      <h2>What it takes to make that much energy</h2>
+      <p class="chart-dek">Nameplate capacity needed to produce the data center's annual energy, at each technology's 2025 U.S. average capacity factor. This matches energy over a year, not demand at every hour (see below).</p>
+      <div class="dc-supply" id="supply"></div>
+
+      <h2>Energy is not capacity</h2>
+      <div class="dc-prose" id="capacity-note"></div>
+    </section>
+  </div>
+
+  <p class="note">From <a href="../datacenter.html" target="_blank" rel="noopener">Anthony Oliveira</a>. Data: EIA-861 (2025), EIA Electric Power Monthly, LBNL. Method and sources on the full page.</p>
+</main>
+<script src="../assets/datacenter.js"></script>
+</body>
+</html>
