@@ -498,3 +498,12 @@ Page: `site/learn.html`, script `site/assets/learn.js`.
 - **Why the ranges are wide** draws the model's own calibrated error for the September poll (153 days out, 34%
   undecided) around a 35% candidate: an 80% band of roughly 12% to 69%.
 - The home page links to it in a "New to election forecasts?" strip, and the Chicago topline links to it.
+
+## 18. About page (2026-12-12, round 4)
+
+- Built from the resume details on record, in the **generic version Anthony chose**: employers, titles, dates and
+  plain descriptions of the work. No client, utility or counterparty names, no deal counts or dollar figures and no
+  internal tools, since those may be confidential to his employers. No phone number, address or email.
+- A career timeline (bars by date, hover or tab for each), role summaries, projects, education, tools and languages.
+  Two visible yellow placeholders mark what isn't confirmed (degree, major and year; LinkedIn URL), and the headshot is
+  a placeholder like the candidates'. "About" replaces "Projects" in the navigation; the projects page is linked from it.

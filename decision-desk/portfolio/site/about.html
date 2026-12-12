@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Anthony Oliveira</title>
+<meta name="description" content="Anthony Oliveira: energy origination analyst in Chicago who builds election models, interactive graphics and the tools that run them.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/about.css">
+<script src="assets/common.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <div class="about-head">
+    <img class="headshot" src="img/anthony.svg" alt="Anthony Oliveira" width="160" height="160">
+    <div>
+      <div class="kicker">About</div>
+      <h1>Anthony Oliveira</h1>
+      <p class="dek">I work where power markets meet data. By day I'm an origination analyst at a renewable energy developer in Chicago, bidding wind, solar and storage projects into utility procurements. On the side I build election models, the tools to run them on election night, and interactives that let anyone run them too.</p>
+      <p class="links"><a href="https://github.com/AnthonyAnchovy">GitHub</a> <span class="todo" title="Anthony: add your LinkedIn URL here and in assets/common.js">LinkedIn link to add</span></p>
+    </div>
+  </div>
+
+  <section id="timeline-sec">
+    <h2>Where I've worked</h2>
+    <p class="chart-dek">From state government strategy to renewable project development, deals and origination. Hover or tap a bar for the dates.</p>
+    <div id="timeline" class="tl" role="list"></div>
+  </section>
+
+  <section>
+    <h2>What the work involves</h2>
+    <div class="roles">
+      <article class="role">
+        <div class="when">April 2026–present · Chicago</div>
+        <h3>Invenergy <span>Senior Analyst, Origination</span></h3>
+        <p>Responding to utility and commercial-and-industrial requests for proposals across the Midwest and Southeast, pricing projects, screening interconnection-queue competition, and following utility plans and earnings for the origination team.</p>
+      </article>
+      <article class="role">
+        <div class="when">April 2025–March 2026 · Chicago</div>
+        <h3>Acciona Energy <span>M&amp;A Analyst</span></h3>
+        <p>Buy- and sell-side transactions for renewable projects and portfolios: valuation, diligence and investment committee materials.</p>
+      </article>
+      <article class="role">
+        <div class="when">July 2024–April 2025 · Chicago</div>
+        <h3>Acciona Energy <span>Project Developer</span></h3>
+        <p>Early-stage development of renewable projects in the MISO and PJM markets, including land and site work.</p>
+      </article>
+      <article class="role">
+        <div class="when">January 2022–June 2023 · Chicago</div>
+        <h3>Zephyr Government Strategies <span>State Government Strategies Intern</span></h3>
+        <p>Support for state government-affairs work.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Things I've built</h2>
+    <div class="cards">
+      <a class="card" href="simulator.html"><div class="kicker">2026–27</div><h3>This site</h3><p>A live Chicago mayoral forecast, a simulator that reruns it in your browser, a data center power tool, a scorecard of my 2026 midterm calls and a World Cup replay. Python, D3, a daily pipeline and Datawrapper.</p></a>
+      <a class="card" href="projects.html"><div class="kicker">2026</div><h3>Decision Desk</h3><p>A Discord bot my friends and I used to call the 2026 midterms: prediction maps, group race calls, a live county-by-county model and call graphics.</p></a>
+      <div class="card"><div class="kicker">Ongoing</div><h3>Kaiserreich</h3><p>Research-heavy political writing and event design for an alternate-history mod of Hearts of Iron IV.</p></div>
+    </div>
+  </section>
+
+  <section class="about-grid">
+    <div>
+      <h2>Education</h2>
+      <p><b>University of Chicago</b> · <span class="todo" title="Anthony: add your degree, major and year">degree, major and year to add</span></p>
+      <p>Hispanic Scholarship Fund Scholar.</p>
+    </div>
+    <div>
+      <h2>Tools</h2>
+      <p class="chips"><span>Python</span><span>JavaScript and D3</span><span>SQL</span><span>Git and GitHub Actions</span><span>Datawrapper</span><span>Excel and VBA</span><span>QGIS and ArcGIS</span></p>
+      <h2>Languages</h2>
+      <p>English; Portuguese (proficient); French (intermediate).</p>
+    </div>
+  </section>
+</main>
+<script>
+{
+  const ROLES = [
+    { org: "Zephyr Government Strategies", role: "State government strategies intern", from: "2022-01", to: "2023-06", c: "--s6" },
+    { org: "Acciona Energy", role: "Project developer", from: "2024-07", to: "2025-04", c: "--s3" },
+    { org: "Acciona Energy", role: "M&A analyst", from: "2025-04", to: "2026-03", c: "--s1" },
+    { org: "Invenergy", role: "Senior analyst, origination", from: "2026-04", to: null, c: "--red" },
+    { org: "Decision Desk", role: "Election-night bot and model (side project)", from: "2026-08", to: null, c: "--s4", side: true },
+  ];
+  const t0 = Date.parse("2022-01-01"), now = Date.now(), t1 = Date.parse("2027-03-01");
+  const pos = d => 100 * (Date.parse(d + "-01") - t0) / (t1 - t0);
+  const fmt = d => d ? new Date(d + "-15").toLocaleDateString("en-US", { month: "short", year: "numeric" }) : "now";
+  const el = document.getElementById("timeline");
+  ROLES.forEach(r => {
+    const row = document.createElement("div"); row.className = "tl-row" + (r.side ? " side" : ""); row.setAttribute("role", "listitem");
+    const bar = document.createElement("div"); bar.className = "tl-bar"; bar.tabIndex = 0;
+    const end = r.to ? pos(r.to) : 100 * (now - t0) / (t1 - t0);
+    bar.style.left = pos(r.from) + "%"; bar.style.width = Math.max(1.5, end - pos(r.from)) + "%";
+    bar.style.background = getComputedStyle(document.documentElement).getPropertyValue(r.c);
+    bar.setAttribute("aria-label", `${r.org}, ${r.role}, ${fmt(r.from)} to ${fmt(r.to)}`);
+    const lab = document.createElement("span"); lab.className = "tl-lab"; lab.textContent = `${r.org} · ${r.role}`;
+    lab.style.left = Math.min(pos(r.from), 62) + "%";
+    const show = ev => P.showTip(ev, r.org, [{ label: r.role, value: "" }], `${fmt(r.from)} – ${fmt(r.to)}`);
+    bar.addEventListener("pointermove", show); bar.addEventListener("focus", show);
+    bar.addEventListener("pointerleave", P.hideTip); bar.addEventListener("blur", P.hideTip);
+    row.append(bar, lab); el.appendChild(row);
+  });
+  const axis = document.createElement("div"); axis.className = "tl-axis";
+  for (let y = 2022; y <= 2027; y++) { const s = document.createElement("span"); s.style.left = pos(y + "-01") + "%"; s.textContent = y; axis.appendChild(s); }
+  el.appendChild(axis);
+}
+</script>
+</body>
+</html>
