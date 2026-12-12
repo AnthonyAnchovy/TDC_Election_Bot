@@ -270,6 +270,111 @@
     items.forEach(([cls, c, text]) => { const s = document.createElement("span"); const i = document.createElement("i"); i.className = cls === "box" ? "" : cls; if (c) i.style.background = c; s.append(i, text); el.appendChild(s); });
   }
 
+  // --- the Senate as 100 seats in a hemicycle
+  function hemicycle() {
+    const el = document.getElementById("hemicycle");
+    const sen = D.races.filter(r => r.office === "SEN");
+    const heldD = seats.held_not_up || 34, heldR = 100 - sen.length - heldD;
+    const wonD = sen.filter(r => r.winner !== "R").sort((a, b) => b.actual - a.actual);
+    const wonR = sen.filter(r => r.winner === "R").sort((a, b) => b.actual - a.actual);
+    const list = [].concat(Array.from({ length: heldD }, () => ({ side: "D", held: true })), wonD.map(r => ({ side: "D", r })),
+      wonR.map(r => ({ side: "R", r })), Array.from({ length: heldR }, () => ({ side: "R", held: true })));
+    const W = Math.min(el.clientWidth, 640), H = W * 0.56, cx = W / 2, cy = H - 10;
+    const R1 = W * 0.47, R0 = W * 0.2, rows = 6;
+    const radii = d3.range(rows).map(i => R0 + (R1 - R0) * i / (rows - 1));
+    const tot = d3.sum(radii);
+    const per = radii.map(r => Math.round(100 * r / tot)); per[rows - 1] += 100 - d3.sum(per);
+    const pts = [];
+    radii.forEach((r, i) => { for (let j = 0; j < per[i]; j++) { const a = Math.PI * (1 - j / (per[i] - 1)); pts.push({ a, x: cx + r * Math.cos(a), y: cy - r * Math.sin(a) }); } });
+    pts.sort((p, q) => q.a - p.a);
+    const sr = Math.min(11, (R1 - R0) / (rows - 1) * 0.42);
+    const blue = P.css("--s1"), red = P.css("--s8");
+    const svg = d3.select(el).html("").append("svg").attr("width", W).attr("height", H).attr("role", "img")
+      .attr("aria-label", `The Senate after 2026: ${heldD + wonD.length} Democrats and independents who caucus with them, ${heldR + wonR.length} Republicans`);
+    svg.selectAll("circle").data(list).join("circle")
+      .attr("cx", (d, i) => pts[i].x).attr("cy", (d, i) => pts[i].y).attr("r", sr)
+      .attr("fill", d => d.side === "D" ? blue : red).attr("opacity", d => d.held ? 0.32 : 1)
+      .attr("stroke", d => d.r && misses.has(d.r.race) ? P.css("--ink") : "none").attr("stroke-width", 2.5)
+      .attr("tabindex", d => d.r ? 0 : null)
+      .on("pointermove focus", (ev, d) => d.r ? P.showTip(ev, name(d.r.race), [
+        { label: "Result", value: P.marginTxt(d.r.actual) },
+        { label: "Forecast chance (non-R)", value: d.r.model ? P.chance(d.r.model.p * 100) : "—" }], misses.has(d.r.race) ? "The forecast got this winner wrong." : "")
+        : P.showTip(ev, d.side === "D" ? "Democratic seat, not up in 2026" : "Republican seat, not up in 2026", []))
+      .on("pointerleave blur", P.hideTip);
+    svg.append("text").attr("x", cx).attr("y", cy - 26).attr("text-anchor", "middle").attr("class", "label-strong")
+      .style("font-size", "34px").style("font-weight", 800).style("fill", P.css("--ink")).text(`${heldD + wonD.length}–${heldR + wonR.length}`);
+    svg.append("text").attr("x", cx).attr("y", cy - 6).attr("text-anchor", "middle").text("Democrats and allies – Republicans");
+    const lg = document.getElementById("chamber-legend"); lg.replaceChildren();
+    [["dot", blue, `Won by Democrats or an allied independent (${wonD.length})`], ["dot", red, `Won by Republicans (${wonR.length})`], ["ring", null, "Forecast missed"]]
+      .forEach(([c, col, t]) => { const s = document.createElement("span"); const i = document.createElement("i"); i.className = c; if (col) i.style.background = col; s.append(i, t); lg.appendChild(s); });
+  }
+
+  // --- replay election night
+  let GEO = null;
+  try { GEO = await P.data("us_states.geojson"); } catch (e) { GEO = null; }
+  const toMin = t => { const m = /^(\d{1,2}):(\d{2}) (AM|PM)$/.exec(t); if (!m) return null; let h = +m[1] % 12 + (m[3] === "PM" ? 12 : 0); if (h < 12) h += 24; return (h - 18) * 60 + +m[2]; };
+  const fmtMin = v => { const h = 18 + Math.floor(v / 60), mm = String(Math.round(v % 60)).padStart(2, "0"); const hh = h % 12 || 12; return `${hh}:${mm} ${h % 24 < 12 ? "AM" : "PM"} ET`; };
+  const CALLS = calls.rows.map(r => ({ ...r, t: toMin(r.time_et) })).filter(r => r.t !== null).sort((a, b) => a.t - b.t);
+  const rp = { t: 0, office: "SEN", playing: false };
+  const tMin = 0, tMax = Math.max(...CALLS.map(c => c.t)) + 5;
+  const slider = document.getElementById("rp-slider");
+  slider.min = tMin; slider.max = tMax; slider.step = 1; slider.value = tMin;
+  slider.addEventListener("input", () => { rp.t = +slider.value; replayDraw(); });
+  P.segmented(document.getElementById("rp-office"), [["SEN", "Senate"], ["GOV", "Governor"]], "SEN", k => { rp.office = k; replayDraw(); }, "Races on the map");
+  document.getElementById("rp-play").addEventListener("click", () => {
+    rp.playing = !rp.playing; document.getElementById("rp-play").textContent = rp.playing ? "Pause" : "Play";
+    if (rp.t >= tMax) rp.t = tMin;
+    let last = performance.now();
+    const tick = now => {
+      if (!rp.playing) return;
+      rp.t = Math.min(tMax, rp.t + (now - last) / 1000 * 18); last = now;   // 18 minutes of the night per second
+      slider.value = rp.t; replayDraw();
+      if (rp.t >= tMax) { rp.playing = false; document.getElementById("rp-play").textContent = "Play again"; return; }
+      requestAnimationFrame(tick);
+    };
+    if (rp.playing) requestAnimationFrame(tick);
+  });
+  function replayDraw() {
+    document.getElementById("rp-time").textContent = fmtMin(rp.t);
+    const done = CALLS.filter(c => c.t <= rp.t);
+    const el = document.getElementById("rp-map");
+    if (GEO && !el.dataset.ready) {
+      const feats = GEO.features.map(f => { const g = JSON.parse(JSON.stringify(f)); g.geometry.coordinates.forEach(p => { if (d3.geoArea({ type: "Polygon", coordinates: p }) > 2 * Math.PI) p.forEach(r => r.reverse()); }); return g; });
+      el._feats = feats; el.dataset.ready = "1";
+    }
+    if (GEO) {
+      const W = el.clientWidth, H = W * 0.62;
+      const proj = d3.geoAlbersUsa().fitSize([W, H], { type: "FeatureCollection", features: el._feats });
+      const path = d3.geoPath(proj);
+      const byState = {};
+      done.filter(c => c.race.endsWith("-" + rp.office)).forEach(c => { byState[c.race.slice(0, 2)] = c; });
+      const contested = new Set(D.races.filter(r => r.office === rp.office).map(r => r.race.slice(0, 2)));
+      const col = c => c.party === "R" ? P.css("--s8") : c.party === "I" ? P.css("--s3") : P.css("--s1");
+      const svg = d3.select(el).selectAll("svg").data([0]).join("svg").attr("width", W).attr("height", H).attr("role", "img")
+        .attr("aria-label", `Map of ${rp.office === "SEN" ? "Senate" : "governor"} races the desk had called by ${fmtMin(rp.t)}`);
+      svg.selectAll("path").data(el._feats, f => f.properties.state).join("path").attr("d", path)
+        .attr("fill", f => { const c = byState[f.properties.state]; return c ? col(c) : contested.has(f.properties.state) ? P.css("--axis") : P.css("--mid"); })
+        .attr("stroke", f => { const c = byState[f.properties.state]; return c && !c.correct ? P.css("--ink") : P.css("--page"); })
+        .attr("stroke-width", f => { const c = byState[f.properties.state]; return c && !c.correct ? 2.5 : 0.8; });
+    }
+    const tk = document.getElementById("rp-ticker"); tk.replaceChildren();
+    done.slice(-14).reverse().forEach(c => {
+      const li = document.createElement("li");
+      const t = document.createElement("span"); t.className = "t"; t.textContent = c.time_et;
+      const w = document.createElement("span");
+      const party = c.party === "R" ? "Republican" : c.party === "I" ? "independent" : "Democrat";
+      w.textContent = `${name(c.race)} called for the ${party}`;
+      if (!c.correct) { const b = document.createElement("span"); b.className = "bad"; b.textContent = " · wrong, later retracted"; w.appendChild(b); }
+      else if (c.retracted) { const b = document.createElement("span"); b.textContent = " · retracted, then right"; w.appendChild(b); }
+      li.append(t, w); tk.appendChild(li);
+    });
+    const wrong = done.filter(c => !c.correct).length, ahead = done.filter(c => c.lead_vs_nyt_min !== null && c.lead_vs_nyt_min > 0).length;
+    document.getElementById("rp-caption").textContent = done.length
+      ? `By ${fmtMin(rp.t)}, the desk had called ${done.length} race${done.length > 1 ? "s" : ""}` + (ahead ? `, ${ahead} of them before the New York Times feed did` : "") + (wrong ? `. ${wrong} of those calls ${wrong > 1 ? "were" : "was"} wrong.` : ", none of them wrong so far.")
+      : "The first polls close at 6 PM ET, in parts of Indiana and Kentucky. Press play.";
+  }
+  replayDraw();
+
   const SRC = [{ label: "Decision Desk forecast (backtest, finished Nov. 17)", url: "methods.html" }, { label: D.results_source }];
   [["scatter", "Forecast vs. result"], ["calib", ""], ["scores", ""], ["seats", ""], ["calls", ""]].forEach(([id]) => {
     const host = document.getElementById(id); if (!host) return;
@@ -282,5 +387,5 @@
     csv: () => [["race", "forecast_p_nonR", "forecast_margin", "actual_margin", "cook", "silver_bulletin"]].concat(D.races.map(r => [r.race, r.model ? r.model.p : "", r.model ? r.model.m : "", r.actual, r.Cook ? r.Cook.rating : "", r.Silver ? r.Silver.rating : ""])) });
 
   scores(); wrongTable(); racesTable();
-  P.responsive(() => { scatter(); calib(); seatsChart(); callsChart(); snake(); });
+  P.responsive(() => { scatter(); calib(); seatsChart(); callsChart(); snake(); hemicycle(); const m = document.getElementById("rp-map"); if (m) { m.innerHTML = ""; replayDraw(); } });
 })();

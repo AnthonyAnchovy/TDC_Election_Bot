@@ -7,6 +7,8 @@
 <meta name="description" content="How the Decision Desk's 2026 forecast and election-night calls held up against the results, misses included.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/sim.css">
+<link rel="stylesheet" href="assets/replay.css">
 <script src="assets/common.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 </head>
@@ -40,9 +42,31 @@
     <div id="snake-chart" class="chart"></div>
   </section>
 
+  <section id="chamber">
+    <h2>The new Senate, seat by seat</h2>
+    <p class="chart-dek">All 100 seats after the election. The faded seats weren't up this year; the solid ones are the 35 races on the snake above. Outlined seats are races the forecast called wrong. Hover or tab to a seat.</p>
+    <div class="legend" id="chamber-legend"></div>
+    <div id="hemicycle" class="chart"></div>
+  </section>
+
   <h2>The Senate</h2>
   <p class="chart-dek" id="senate-dek"></p>
   <div class="panel"><div id="seats" class="chart"></div></div>
+
+  <section id="replay">
+    <h2>Replay election night</h2>
+    <p class="chart-dek">Every call the desk made on Nov. 3, in order. Press play or drag the clock. States fill in as the desk called their Senate or governor races; the ticker shows every call, House seats included, and flags the ones that were wrong.</p>
+    <div class="sim-actions">
+      <button type="button" class="btn primary" id="rp-play">Play</button>
+      <span class="seg" role="group" aria-label="Which races to map" id="rp-office"></span>
+      <label class="rp-clock"><span id="rp-time">6:00 PM ET</span><input type="range" id="rp-slider" min="0" max="100" value="0" aria-label="Time on election night"></label>
+    </div>
+    <p class="rp-caption" id="rp-caption" aria-live="polite"></p>
+    <div class="rp-grid">
+      <div id="rp-map" class="chart"></div>
+      <ol class="rp-ticker" id="rp-ticker" aria-label="Most recent calls"></ol>
+    </div>
+  </section>
 
   <h2>Election night: speed vs. accuracy</h2>
   <p class="chart-dek">Each dot is a race the desk called itself and the New York Times feed also called (NYT shows the Associated Press's race calls). Across is how close the race finished; up is how many minutes before NYT the desk called it, on a log scale. In lopsided races the desk's "lead" is mostly the few minutes it took the bot to read NYT's feed. In close races the desk called hours ahead of AP, and that is where its wrong calls were.</p>

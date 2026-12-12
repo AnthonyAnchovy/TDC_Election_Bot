@@ -85,12 +85,24 @@ def build_chicago(n_sims: int, today: date | None) -> dict:
     return out
 
 
+def us_states_geojson() -> dict:
+    """State outlines from the bot's state_shapes.json (lon/lat rings), for the election-night replay map."""
+    shapes = json.loads((HERE.parent / "state_shapes.json").read_text(encoding="utf-8"))
+    feats = []
+    for st, rings in sorted(shapes.items()):
+        polys = rings if rings and isinstance(rings[0][0][0], list) else [rings]
+        feats.append({"type": "Feature", "properties": {"state": st},
+                      "geometry": {"type": "MultiPolygon", "coordinates": [[r] for poly in polys for r in poly]}})
+    return {"type": "FeatureCollection", "features": feats}
+
+
 def build_midterm() -> dict:
     import sys
     sys.path.insert(0, str(HERE.parent))
     from portfolio import midterm
     out = midterm.run()
     write("midterm_scorecard.json", out)
+    write("us_states.geojson", us_states_geojson())
     return out
 
 

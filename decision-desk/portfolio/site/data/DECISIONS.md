@@ -507,3 +507,16 @@ Page: `site/learn.html`, script `site/assets/learn.js`.
 - A career timeline (bars by date, hover or tab for each), role summaries, projects, education, tools and languages.
   Two visible yellow placeholders mark what isn't confirmed (degree, major and year; LinkedIn URL), and the headshot is
   a placeholder like the candidates'. "About" replaces "Projects" in the navigation; the projects page is linked from it.
+
+## 19. Election-night replay and the Senate seat chart (2026-12-12, round 4)
+
+- **Replay.** Every call the desk made on Nov. 3, from the bot's own call log, replayed on a clock from 6 PM ET:
+  press play (18 minutes of the night per second) or drag the slider. A state map fills in as Senate or governor
+  races are called (toggle), wrong calls are outlined, and a ticker lists every call, House seats included, marking
+  the wrong ones and the retractions. A running caption counts calls, how many came before the New York Times feed
+  showed one, and how many were wrong so far. "Before the NYT feed" is worded that way on purpose: in lopsided races
+  the gap is mostly the bot's polling delay (section 4). State outlines come from the bot's `state_shapes.json`;
+  rings are rewound per polygon so the spherical projection draws each state rather than the rest of the globe.
+- **Seat chart.** The 100-seat Senate as a hemicycle, the chamber graphic forecast sites use: seats not up in 2026
+  faded, the 35 contested seats solid and ordered by margin, the forecast's misses outlined, hover or tab for each
+  race. It assumes the 34 Democratic and allied seats not up, as the forecast did.
