@@ -402,3 +402,24 @@ Page: `site/datacenter.html` (embed: `site/embed/datacenter.html`). Inputs: `por
   needs a solar resource model per location; a good next version.
 - **Utility list.** Twelve utilities with data center growth, weighted toward MISO, PJM and the Southeast, plus every
   state.
+
+## 10. Mirroring the site to anthonyanchovy.github.io (2026-12-12, step 13, bot-repo side)
+
+Workflow: `.github/workflows/portfolio-pages-repo.yml`. README it copies: `portfolio/pages_repo/README.md`.
+Test: `tests/test_portfolio_pages_repo.py`.
+
+- **Why a workflow, not a one-off copy.** The daily forecast rebuild changes `site/data/` every morning; a copy made
+  by hand goes stale the next day. The workflow copies the whole site folder into the github.io repo when the site
+  changes on `main`, after each successful daily build, and on demand. *Rejected:* making the github.io repo the
+  source (the models, tests and decision log would live apart from the data they build); a git submodule (GitHub
+  Pages serves submodules only if they're public and adds a second place to forget to update).
+- **Needs one secret, and is harmless without it.** Pushing to another repo needs a token the default
+  `GITHUB_TOKEN` can't provide. The workflow reads a `PAGES_REPO_TOKEN` secret (a fine-grained token limited to
+  Contents on that one repo); until it exists every step after a notice is skipped and the run passes. The
+  scheduled run that built this had no access to the github.io repo, so it could not add the secret or run the
+  first sync; the README lists the four one-time clicks.
+- **The bot repo's own Pages site keeps working.** `portfolio-pages.yml` is untouched; both copies are built from the
+  same folder, so they can't drift apart. The test checks that no page uses a root-absolute link, which would work
+  at anthonyanchovy.github.io but break under the bot repo's `/TDC_Election_Bot/` path.
+- **The github.io repo is a published copy.** `rsync --delete` makes it match the site folder exactly (keeping only
+  `.git` and a custom-domain `CNAME`), and its README says not to edit there.

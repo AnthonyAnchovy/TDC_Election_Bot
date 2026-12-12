@@ -1,0 +1,70 @@
+# Mirror the portfolio site into AnthonyAnchovy/AnthonyAnchovy.github.io (site folder = that repo's root),
+# so it is served at https://anthonyanchovy.github.io/.
+#
+# Runs when the site changes on main, after every successful daily "portfolio build", and by hand.
+# One-time setup (decision-desk/portfolio/pages_repo/README.md has the steps): add a repository secret
+# PAGES_REPO_TOKEN to THIS repo, holding a fine-grained token with Contents: read and write on
+# AnthonyAnchovy.github.io only. Until the secret exists the job logs a notice and passes, so nothing else breaks.
+# The bot repo's own Pages workflow (portfolio-pages.yml) is independent of this one and keeps working.
+name: portfolio mirror to github.io
+
+on:
+  push:
+    branches: [main]
+    paths: ["decision-desk/portfolio/site/**", "decision-desk/portfolio/pages_repo/**"]
+  workflow_run:
+    workflows: ["portfolio build"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-repo-mirror
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    env:
+      PAGES_REPO: AnthonyAnchovy/AnthonyAnchovy.github.io
+      HAS_TOKEN: ${{ secrets.PAGES_REPO_TOKEN != '' }}
+    steps:
+      - name: Skip without a token
+        if: env.HAS_TOKEN != 'true'
+        run: echo "::notice::PAGES_REPO_TOKEN is not set, so the site was not mirrored. See decision-desk/portfolio/pages_repo/README.md."
+
+      - name: Check out the site
+        if: env.HAS_TOKEN == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: src
+
+      - name: Check out the github.io repo
+        if: env.HAS_TOKEN == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.PAGES_REPO }}
+          token: ${{ secrets.PAGES_REPO_TOKEN }}
+          path: pages
+
+      - name: Copy the site over
+        if: env.HAS_TOKEN == 'true'
+        run: |
+          # --delete removes pages that no longer exist in the site; .git and a custom-domain CNAME are kept.
+          rsync -a --delete --exclude .git --exclude CNAME src/decision-desk/portfolio/site/ pages/
+          cp src/decision-desk/portfolio/pages_repo/README.md pages/README.md
+          touch pages/.nojekyll
+
+      - name: Commit and push if anything changed
+        if: env.HAS_TOKEN == 'true'
+        working-directory: pages
+        run: |
+          git config user.name "portfolio-mirror"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          SRC_SHA="$(git -C ../src rev-parse --short HEAD)"
+          git diff --cached --quiet || (git commit -m "Mirror site from TDC_Election_Bot@${SRC_SHA}" && git push)
