@@ -91,7 +91,7 @@ Pull and rebase before every push. pytest in decision-desk/ must pass before eve
       on rate design; do not claim a bill number unless it is a clearly labelled scenario). Embeddable version too
       (`embed/datacenter.html`). This is Anthony's professional domain (he originates power projects for utilities),
       so the framing should read like someone who knows load, capacity and energy are different things.
-- [ ] 12 Integrate: nav and home page feature the two tools first (home leads with tools, then forecasts); apply
+- [~] 12 (claimed 2026-12-12 12:04 CT by the live chat session) Integrate: nav and home page feature the two tools first (home leads with tools, then forecasts); apply
       the step-9 design to the step-10/11 pages; update projects copy, `ai_note.md` and DECISIONS.md.
 - [ ] 13 (Bot-repo side [~] claimed 2026-12-12 12:01 CT by the scheduled run: a sync workflow, since that run has no access to the Pages repo.) (Repo exists as of Dec 12 11:45 CT; the live session pushed a first copy of the redesigned site there. Re-copy the final site.) Move to `AnthonyAnchovy/AnthonyAnchovy.github.io`: try add_repo (push). If the repo doesn't exist yet,
       skip this step and say so. If it does: copy the built site there (site root = repo root), add a README
