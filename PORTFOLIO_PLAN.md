@@ -125,7 +125,7 @@ Parallel rules as in round 2. Step 15 owns `site.css` and `common.js`; 16 owns `
       dots coloured by winner, each linking to that simulation in the simulator; first-round share histogram with a
       candidate picker and the 50% line; runoff matchup matrix; polls table (used and excluded, with weights and
       reasons); source lines under every chart.
-- [ ] 17 Midterm scorecard, Split Ticket and 538 conventions: a Senate snake chart (races ordered by the forecast
+- [~] 17 (claimed 2026-12-12 13:02 CT by the live chat session) Midterm scorecard, Split Ticket and 538 conventions: a Senate snake chart (races ordered by the forecast
       margin, coloured by forecast probability, each marked with the actual winner and whether the model missed), a
       sortable, searchable race table with colour-coded rating chips (Safe/Likely/Lean/Tossup from the raters' data
       already in midterm_scorecard.json), source lines under every chart.
