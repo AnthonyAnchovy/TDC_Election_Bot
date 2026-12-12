@@ -139,7 +139,7 @@ Parallel rules as in round 2. Step 15 owns `site.css` and `common.js`; 16 owns `
       workflow once). The site's Chicago page shows the Datawrapper embeds only once chart IDs exist.
 - [x] 19 (done 2026-12-12 by the live chat session; DECISIONS.md section 21) Cross-page polish: sortable tables everywhere tables exist, source lines on the World Cup, data center and
       simulator charts, "copy link" on each chart, consistent hover cards.
-- [~] 20 (claimed 17:21 CT Dec 12 by the scheduled run) Verify with a fresh agent (numbers, phone layout, light/dark, embeds, no secrets); fix; send Anthony the final
+- [x] 20 (done 2026-12-12 by the scheduled run; DECISIONS.md section 22; email draft and Datawrapper steps sent to Anthony directly. Left for Anthony: LinkedIn/degree in about.html comments, headshot and candidate photos, DATAWRAPPER_TOKEN, the AI paragraph in his words; decide whether the public repo should keep PORTFOLIO_PLAN.md and the private notes) Verify with a fresh agent (numbers, phone layout, light/dark, embeds, no secrets); fix; send Anthony the final
       link, what changed, the Datawrapper setup clicks, and an updated application email draft.
 
 ## Round 4 (Anthony, Dec 12, 13:12 CT)
