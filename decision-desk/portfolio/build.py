@@ -8,9 +8,10 @@ Writes to portfolio/site/data/:
   chicago_wards.geojson   the 50 wards of the 2023- map, from the data pack's outlines
   chicago_field.json      the field file, with sources, for the candidate table
   midterm_scorecard.json  the 2026 retrospective: forecast scores, race table, Senate seats, the desk's calls
+  worldcup.json           the 2026 World Cup as if live: every match's forecast, scores, title odds by round
 
-The World Cup piece adds its writer here as they are built. The build is deterministic
-for a given date and inputs (fixed seed), so a daily run that changes nothing writes nothing new.
+The build is deterministic for a given date and inputs (fixed seeds), so a daily run that changes nothing writes
+nothing new.
 """
 from __future__ import annotations
 
@@ -70,6 +71,13 @@ def build_midterm() -> dict:
     return out
 
 
+def build_worldcup() -> dict:
+    from portfolio import worldcup
+    out = worldcup.run()
+    write("worldcup.json", out)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sims", type=int, default=None)
@@ -83,6 +91,9 @@ def main():
     mid = build_midterm()
     print(f"midterm: model Brier {mid['scores']['model']['brier']} on {mid['scores']['model']['n']} races, "
           f"{len(mid['calls']['wrong'])} wrong desk calls of {mid['calls']['checked']}")
+    wc = build_worldcup()
+    print(f"world cup: RPS {wc['scores']['live']['rps']} live vs {wc['scores']['base']['rps']} base rate; "
+          f"{wc['champion']} {wc['champion_odds_path'][0]['p']}% before kickoff")
 
 
 if __name__ == "__main__":

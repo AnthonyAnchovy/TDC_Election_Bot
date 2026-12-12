@@ -204,3 +204,44 @@ was read every few minutes from 7:01 PM ET, so this is minutes, not hours); 65 o
 NYT's statewide calls weren't read from the feed; and Decision Desk HQ's calls were typed in by hand, so the desk's
 "lead" over DDHQ (30 of 30) mostly measures typing speed and is shown only with that warning. Calling early is easy;
 the number that matters is 3 wrong of 107, all retracted.
+
+## 3. World Cup piece (2026-12-12)
+
+Code: `portfolio/worldcup.py`; inputs fetched once by `portfolio/tools/fetch_worldcup.py`. Output:
+`site/data/worldcup.json`. Kept small on purpose: the election work is the main piece.
+
+**Ratings: World Football Elo, rebuilt from scratch** over all 50,000 men's internationals since 1872 (the open
+martj42 dataset), with that method's published rules: K of 60/50/40/30/20 by competition, a goal-difference
+multiplier, 100 points of home advantage, shootouts as draws. *Rejected:* FIFA's ranking (its pre-2018 history is
+not a rating system); scraping eloratings.net (not reachable from the build, and rebuilding shows the work). The
+rebuilt eve-of-tournament top four (Spain 2219, Argentina 2191, France 2125, England 2091) is in line with the
+published Elo table's order.
+
+**One match model for everything.** Each side's goals are Poisson with mean exp(a ± b·gap/400), fitted by maximum
+likelihood on 20,064 competitive internationals from 1994 to June 10, 2026 (a = 0.21, b = 0.78: about 2.5 goals in
+an even match). The same model gives win/draw/loss odds and the scorelines needed for group tiebreakers. *Rejected:*
+the Elo expectancy formula alone (it has no draws), or a separate ordered logit for results plus another model for
+scores (two models that can disagree).
+
+**"As if live" means no future data:** before each match the forecast uses only ratings updated through the previous
+match and model parameters fitted before kickoff. A test checks that the first match uses the eve-of-tournament
+ratings exactly.
+
+**Bracket shortcut, disclosed.** FIFA slots the eight best third-placed teams into the round of 32 with a
+495-row lookup table. The pre-tournament simulation uses the real bracket's slots and puts qualifying thirds into the
+third-place slots by a random matching that never pairs a team with its own group winner. From the round of 32 on,
+title odds use the real bracket, read off the actual results. Knockout scores in the data include extra time; a
+draw goes to penalties, scored as a coin flip.
+
+**What it found:**
+- Elo beat the base rate comfortably: ranked probability score 0.161 against 0.237, and its favorite won or drew
+  as expected 64% of the time.
+- Updating ratings during the tournament made the forecast slightly *worse* (RPS 0.161 live vs 0.158 frozen at
+  June 10). Over 104 matches, World Cup results moved ratings by more than they told us. Reported as found.
+- Favorites around 55% won 76% of the time (21 matches): the model was a little timid with mid-sized favorites.
+- Spain went in as the Elo favorite at 22% to win the title and won it, beating Argentina 1-0 in the final, which
+  the model had at 53-47. The biggest upsets by the model's odds were group-stage draws: Spain 0-0 Cape Verde
+  (6%), England 0-0 Ghana (10%).
+- *Rejected framing:* "the model picked the champion." A 22% favorite winning is about as surprising as it not
+  winning would have been; the page says the forecast was right about the shape of the tournament, not that it
+  "called" it.
