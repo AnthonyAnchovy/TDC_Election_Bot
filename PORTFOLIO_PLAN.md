@@ -72,7 +72,7 @@ Pull and rebase before every push. pytest in decision-desk/ must pass before eve
       for headlines, a clean sans for UI and numbers), white page, near-black ink, one red accent, one secondary
       ink for charts; hairline rules instead of bordered cards; a masthead-style header and a real footer. Must not
       look like a template. Keep every number and claim; keep light/dark. Update chart colours in the page scripts.
-- [~] 10 (claimed 2026-12-12 11:55 CT by the live chat session) Chicago simulator (`site/simulator.html`, `site/assets/sim.js`, `site/data/chicago_sim.json`). Export
+- [x] 10 (done 2026-12-12 by the live chat session; DECISIONS.md section 8) Chicago simulator (`site/simulator.html`, `site/assets/sim.js`, `site/data/chicago_sim.json`). Export
       from `portfolio/chicago_model.py` everything needed to rerun the Monte Carlo in the browser (means, loadings,
       undecided allocation, ballot-access odds, runoff transfers, ward profiles). Features: (a) **Pull a random
       simulation**: one simulated February night, ward map of the leader, first-round shares, and the April runoff if
@@ -82,7 +82,7 @@ Pull and rebase before every push. pytest in decision-desk/ must pass before eve
       Python test or a node script that checks this. Must work on a phone. Also make an embeddable version
       (`embed/chicago-sim.html`: no site chrome, resizes to its content), since Silver Bulletin publishes on
       Substack and embeds interactives.
-- [ ] 11 AI data center power tool (`site/datacenter.html`, `site/assets/datacenter.js`, `site/data/datacenter.json`
+- [~] 11 (claimed 2026-12-12 13:00 CT by the live chat session) AI data center power tool (`site/datacenter.html`, `site/assets/datacenter.js`, `site/data/datacenter.json`
       built by a new `portfolio/datacenter.py`). Reader picks a campus size (MW of IT load) or a named real project,
       a PUE, a load factor and a grid region/utility; tool shows annual energy, equivalent households, share of that
       utility's or state's annual sales, and how much solar, wind, storage or gas capacity it takes to supply it
