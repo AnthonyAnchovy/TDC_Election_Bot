@@ -11,6 +11,7 @@
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 </head>
 <body>
+<figure class="hero-art"><img src="img/chicago-skyline.svg" alt="" width="1200" height="300"></figure>
 <main class="wrap">
   <div class="kicker">Forecast · Chicago mayoral election, Feb. 23, 2027</div>
   <h1>Who will be Chicago's next mayor?</h1>
@@ -21,14 +22,14 @@
 
   <section id="topline-sec">
     <h2 style="border-top:0;margin-top:8px;padding-top:0">Who's favored to win</h2>
-    <p class="chart-dek">Chance of winning the office, counting the April 6 runoff when nobody passes 50% on Feb. 23.</p>
+    <p class="chart-dek">Chance of winning the office, counting the April 6 <span data-term="runoff">runoff</span> when nobody passes 50% on Feb. 23, written the forecast-site way as <span data-term="x-in-100">"X in 100"</span>. New to this? <a href="learn.html">How the forecast works, in pictures</a>.</p>
     <div class="topline" id="topline"></div>
     <div id="topline-foot"></div>
   </section>
 
   <section id="sims">
     <h2>100 of the forecast's simulated elections</h2>
-    <p class="chart-dek">Each dot is one simulated election, colored by who wins it in the end. Hover to see how it went; click to open it, ward map and all, in the <a href="simulator.html">simulator</a>. A sample of 100 is noisy: the 10,000-run totals above are the forecast.</p>
+    <p class="chart-dek">Each dot is one <span data-term="simulation">simulated election</span>, colored by who wins it in the end. Hover to see how it went; click to open it, ward map and all, in the <a href="simulator.html">simulator</a>. A sample of 100 is noisy: the 10,000-run totals above are the forecast.</p>
     <div class="legend" id="dots-legend"></div>
     <div id="dots" class="chart"></div>
   </section>
@@ -54,7 +55,7 @@
 
   <section id="wards">
     <h2>The map: where each candidate is strongest</h2>
-    <p class="chart-dek">The 50 wards of the new ward map. Each candidate's citywide share is spread across wards using where similar coalitions voted in 2023. Choose what to show.</p>
+    <p class="chart-dek">The 50 <span data-term="ward">wards</span> of the new ward map. Each candidate's citywide share is spread across wards using where similar coalitions voted in 2023. Choose what to show.</p>
     <div class="controls" id="map-controls"></div>
     <div class="panel"><div class="legend" id="map-legend"></div><div id="map" class="chart"></div></div>
   </section>
@@ -73,13 +74,13 @@
 
   <section id="polls">
     <h2>The polls</h2>
-    <p class="chart-dek">Every public poll of the race. Only a first-round ballot test of the current field goes into the average; the rest are listed with the reason they're left out.</p>
+    <p class="chart-dek">Every public <span data-term="poll">poll</span> of the race. Only a first-round ballot test of the current field goes into the average; the rest are listed with the reason they're left out.</p>
     <div class="panel"><div id="polls-table" class="table-wrap"></div></div>
   </section>
 
   <section id="inputs-sec">
     <h2>What goes in</h2>
-    <p class="chart-dek">Each candidate's starting point blends the poll with a fundamentals score (offices held, past citywide vote, cash on hand, endorsements). The poll gets more weight as the election nears and more polls arrive. Candidates the poll didn't report rest on fundamentals alone.</p>
+    <p class="chart-dek">Each candidate's starting point blends the poll with a <span data-term="fundamentals">fundamentals</span> score (offices held, past citywide vote, cash on hand, endorsements). The poll gets more weight as the election nears and more polls arrive. Candidates the poll didn't report rest on fundamentals alone.</p>
     <div class="panel"><div id="inputs" class="table-wrap"></div></div>
   </section>
 

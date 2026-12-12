@@ -12,6 +12,7 @@
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 </head>
 <body>
+<figure class="hero-art"><img src="img/chicago-skyline.svg" alt="" width="1200" height="300"></figure>
 <main class="wrap">
   <div class="kicker">Interactive · Chicago mayoral election, Feb. 23, 2027</div>
   <h1>Run Chicago's mayoral election yourself</h1>
@@ -21,7 +22,7 @@
   <div id="sim-app">
     <section class="sim-block" aria-labelledby="one-h">
       <h2 id="one-h">One simulated election</h2>
-      <p class="chart-dek">Each press draws one election from the model: the undecided voters break, the blocs move together, candidates facing ballot challenges may be gone, and if nobody passes 50% the top two meet on April 6.</p>
+      <p class="chart-dek">Each press draws one election from the model: the <span data-term="undecided">undecided voters</span> break, the blocs move together, candidates facing ballot challenges may be gone, and if nobody passes 50% the top two meet in an April 6 <span data-term="runoff">runoff</span>.</p>
       <div class="sim-actions">
         <button type="button" class="btn primary" id="pull">Run an election</button>
         <span class="seg" role="group" aria-label="Which model to draw from" id="draw-from">

@@ -11,10 +11,11 @@
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 </head>
 <body>
+<figure class="hero-art"><img src="img/pitch.svg" alt="" width="1200" height="300"></figure>
 <main class="wrap">
   <div class="kicker">Sports · 2026 FIFA World Cup</div>
   <h1>The 2026 World Cup, forecast as if live</h1>
-  <p class="dek" id="dek">An Elo rating for every national team, built from every international match since 1872, turned into win, draw and loss odds before each of the tournament's 104 matches, then checked against what happened.</p>
+  <p class="dek" id="dek">An <span data-term="elo">Elo rating</span> for every national team, built from every international match since 1872, turned into win, draw and loss odds before each of the tournament's 104 matches, then checked against what happened.</p>
   <p class="byline">By Anthony Oliveira</p>
   <p class="meta">A small side project. The forecast uses only what was known before each kickoff: ratings updated through the previous match and a goal model fitted before the tournament began.</p>
 
@@ -25,7 +26,7 @@
   <div class="panel"><div class="legend" id="title-legend"></div><div id="title" class="chart"></div></div>
 
   <h2>How good were the match forecasts?</h2>
-  <p class="chart-dek">Ranked probability score (RPS) is the standard measure for win/draw/loss forecasts: 0 is perfect, and lower is better. "Frozen" never updates its ratings after June 10; "base rate" gives every match the historical World Cup draw rate and splits the rest evenly.</p>
+  <p class="chart-dek"><span data-term="rps">Ranked probability score (RPS)</span> is the standard measure for win/draw/loss forecasts: 0 is perfect, and lower is better. "Frozen" never updates its ratings after June 10; "base rate" gives every match the historical World Cup draw rate and splits the rest evenly.</p>
   <div class="panel"><div id="scores" class="table-wrap"></div></div>
   <p class="note">Updating the ratings during the tournament made the forecasts slightly worse. Over 104 matches, World Cup results moved the ratings more than they told us about the teams. That's reported as found.</p>
 

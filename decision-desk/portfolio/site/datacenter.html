@@ -12,6 +12,7 @@
 <script src="assets/common.js"></script>
 </head>
 <body>
+<figure class="hero-art"><img src="img/datacenter.svg" alt="" width="1200" height="300"></figure>
 <main class="wrap">
   <div class="kicker">Interactive · AI and the grid</div>
   <h1>How much power does an AI data center need?</h1>
@@ -32,11 +33,11 @@
               <div class="dc-num"><input type="number" id="it" min="1" max="10000" step="1" inputmode="numeric"><span>MW</span></div>
               <span class="seg" role="group" aria-label="Power usage effectiveness" id="pue"></span>
             </div>
-            <p class="note">Power usage effectiveness (PUE) is total facility power over IT power: the overhead of cooling and power conversion. The industry average is about 1.5; the newest hyperscale sites report about 1.1.</p>
+            <p class="note"><span data-term="pue">Power usage effectiveness (PUE)</span> is total facility power over IT power: the overhead of cooling and power conversion. The industry average is about 1.5; the newest hyperscale sites report about 1.1.</p>
           </details>
         </div>
         <div class="dc-field">
-          <label for="lf">Load factor: average demand as a share of peak</label>
+          <label for="lf"><span data-term="load-factor">Load factor</span>: average demand as a share of peak</label>
           <div class="dc-num"><output id="lf-out"></output></div>
           <input type="range" id="lf" min="40" max="98" step="1">
           <p class="note">AI training clusters run close to flat out; a mixed cloud campus runs lower. 80% is a middle assumption, not a measured figure.</p>
@@ -58,7 +59,7 @@
       <div class="dc-share" id="share"></div>
 
       <h2>What it takes to make that much energy</h2>
-      <p class="chart-dek">Nameplate capacity needed to produce the data center's annual energy, at each technology's 2025 U.S. average capacity factor. This matches energy over a year, not demand at every hour (see below).</p>
+      <p class="chart-dek">Nameplate capacity needed to produce the data center's annual energy, at each technology's 2025 U.S. average <span data-term="capacity-factor">capacity factor</span>. This matches energy over a year, not demand at every hour (see below).</p>
       <div class="dc-supply" id="supply"></div>
 
       <h2>Energy is not capacity</h2>

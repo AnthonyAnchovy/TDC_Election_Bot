@@ -16,7 +16,7 @@
   <h1>How the Decision Desk did in 2026</h1>
   <p class="dek">A scorecard for the desk's pre-election model and the calls a group of friends made on election night, checked against the results. The short version: the forecast got the direction of most races right and missed the size of the wave, and the desk called close races fast, sometimes too fast.</p>
   <p class="byline">By Anthony Oliveira</p>
-  <div class="callout"><strong>What "the forecast" is here.</strong> The desk's pre-election model (polls blended with expert ratings) was finished on Nov. 17, two weeks after the election. It was fitted only on 2000–2024, so no 2026 result is inside it, which makes this a fair out-of-sample test. But it is a backtest, not a forecast anyone saw before the votes were counted.</div>
+  <div class="callout"><strong>What "the forecast" is here.</strong> The desk's pre-election model (polls blended with expert ratings) was finished on Nov. 17, two weeks after the election. It was fitted only on 2000–2024, so no 2026 result is inside it, which makes this a fair out-of-sample test. But it is a <span data-term="backtest">backtest</span>, not a forecast anyone saw before the votes were counted.</div>
 
   <div class="tiles" id="tiles"></div>
 
@@ -25,17 +25,17 @@
   <div class="panel"><div class="legend" id="sc-legend"></div><div id="scatter" class="chart"></div></div>
 
   <h2>Was it calibrated?</h2>
-  <p class="chart-dek">Races grouped by the model's chance for the non-Republican side. A calibrated forecast sits on the diagonal. Of the 22 races the model gave Democrats a 30% to 90% chance, they won 21. That isn't overconfidence; it's a one-directional miss, the kind a single error shared across every race produces.</p>
+  <p class="chart-dek">Races grouped by the model's chance for the non-Republican side. A <span data-term="calibration">calibrated</span> forecast sits on the diagonal. Of the 22 races the model gave Democrats a 30% to 90% chance, they won 21. That isn't overconfidence; it's a one-directional miss, the kind a single error shared across every race produces.</p>
   <div class="panel"><div id="calib" class="chart"></div></div>
 
   <h2>Against the raters and the polls</h2>
-  <p class="chart-dek">Every forecast below is scored on the same races. Ratings are turned into chances with the same lookup, so the comparison is of the ratings, not of the conversion. Lower Brier score and log loss are better. Average miss is in points of margin; bias is how far the non-Republican side beat the forecast on average.</p>
+  <p class="chart-dek">Every forecast below is scored on the same races. Ratings are turned into chances with the same lookup, so the comparison is of the ratings, not of the conversion. Lower <span data-term="brier">Brier score</span> and log loss are better. Average miss is in points of margin; bias is how far the non-Republican side beat the forecast on average.</p>
   <div class="panel"><div id="scores" class="table-wrap"></div></div>
   <p class="note" id="polled-note"></p>
 
   <section id="snake">
     <h2>The Senate snake</h2>
-    <p class="chart-dek">All 35 Senate races in a line, ordered from the forecast's most Democratic to its most Republican, and shaded by the chance it gave the non-Republican side. The mark above each race is who actually won; outlined races are the ones the forecast got wrong. The tipping point is where Democrats, holding 34 seats not up this year, would reach 51.</p>
+    <p class="chart-dek">All 35 Senate races in a line, ordered from the forecast's most Democratic to its most Republican, and shaded by the chance it gave the non-Republican side. The mark above each race is who actually won; outlined races are the ones the forecast got wrong. The <span data-term="tipping-point">tipping point</span> is where Democrats, holding 34 seats not up this year, would reach 51.</p>
     <div class="legend" id="snake-legend"></div>
     <div id="snake-chart" class="chart"></div>
   </section>

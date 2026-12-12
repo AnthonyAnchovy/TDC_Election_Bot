@@ -155,7 +155,7 @@ model output, never invented numbers. Plain language first; jargon gets a hover/
 screen-reader access and `prefers-reduced-motion` respected everywhere. Parallel rules as before; 19 and 20 from
 round 3 still stand, and step 20 (verification) runs last, after this round.
 
-- [~] 21 (claimed 2026-12-12 13:22 CT by the live chat session; partly done: illustrations and portraits are in site/img, made by portfolio/tools/make_art.py; still to do: place them on the pages, home-card spot art, the glossary helper) Visual assets: original SVG illustrations drawn in
+- [x] 21 (done 2026-12-12 by the live chat session; DECISIONS.md section 16) Visual assets: original SVG illustrations drawn in
       code (a Chicago skyline header for the Chicago pages, a data center and transmission scene for the tool, a
       pitch for the World Cup page, small spot illustrations for the home page cards); placeholder portraits; a
       shared glossary tooltip helper (`P.term`) and glossary data.

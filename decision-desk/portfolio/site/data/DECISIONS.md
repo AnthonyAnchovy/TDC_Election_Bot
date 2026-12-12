@@ -465,3 +465,18 @@ Code: `portfolio/datawrapper.py`; workflow `.github/workflows/portfolio-datawrap
   against the live API; the first real run will show any field Datawrapper rejects, with the HTTP error in the log.
 - **Rejected.** Hand-made Datawrapper charts updated by pasting (stale by the next morning); Datawrapper's "live
   data" feature pointed at a raw GitHub CSV (needs a paid plan, and the CSV still has to be built somewhere).
+
+## 16. Round 4: visuals and plain language (2026-12-12)
+
+- **Original illustrations, drawn in code** (`portfolio/tools/make_art.py`): a Chicago skyline with an L train and
+  the municipal flag's six-pointed stars, a data center campus with its substation, transmission lines and solar,
+  wind and gas supply, and a soccer pitch. They head the Chicago, simulator, data center and World Cup pages and the
+  home page stories. SVG, so they are small and sharp at any size. *Rejected:* stock or AI-generated photos (licensing,
+  and an editor would spot them); photos of the candidates (not ours to publish).
+- **Placeholder portraits.** Each candidate has an initials portrait in their chart colour (`site/img/candidates/`),
+  shown in the forecast topline the way forecast sites show candidate photos; `site/img/README.md` lists the files to
+  swap for photos Anthony has the rights to, and his own headshot placeholder.
+- **Jargon gets a definition where it appears.** Terms like runoff, "X in 100", simulation, Brier score, tipping
+  point, capacity factor and PUE are dotted-underlined; hovering, tapping or tabbing to one shows a one- or
+  two-sentence plain definition, and screen readers read it inline. One glossary in `common.js`, so a definition is
+  written once.

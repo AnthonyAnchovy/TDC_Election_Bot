@@ -48,7 +48,9 @@
   const top = document.getElementById("topline");
   C.slice(0, 4).forEach(c => {
     const d = document.createElement("div"); d.className = "who";
-    const nm = document.createElement("div"); nm.className = "nm"; const sw = document.createElement("i"); sw.style.background = color(c.key); nm.append(sw, c.name);
+    const nm = document.createElement("div"); nm.className = "nm";
+    const img = document.createElement("img"); img.className = "portrait"; img.src = "img/candidates/" + c.key + ".svg"; img.alt = ""; img.width = 40; img.height = 40;
+    img.style.boxShadow = "0 0 0 3px " + color(c.key); nm.append(img, c.name);
     const pc = document.createElement("div"); pc.className = "pct"; pc.textContent = P.chance(c.p_win); pc.style.color = color(c.key);
     const inn = document.createElement("div"); inn.className = "in"; inn.textContent = `wins ${in100(c.p_win)} · reaches the runoff ${in100(c.p_top2)}`;
     d.append(nm, pc, inn); top.appendChild(d);

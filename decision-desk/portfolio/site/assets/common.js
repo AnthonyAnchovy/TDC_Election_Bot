@@ -247,6 +247,39 @@
     return f;
   }
 
-  window.P = { sortable, chartFoot, header, showTip, hideTip, css, pct, chance, signed, marginTxt, data, fail, responsive, tableView, segmented };
-  document.addEventListener("DOMContentLoaded", header);
+
+  // --- plain-language definitions for jargon: <span data-term="runoff">runoff</span>
+  const GLOSSARY = {
+    runoff: "If no one gets more than half the vote on Feb. 23, the top two finishers face each other again on April 6.",
+    simulation: "One made-up version of election night, drawn at random from what the model thinks could happen. The forecast runs 10,000 of them and counts who wins.",
+    "x-in-100": "\"68 in 100\" means that if this election could be run 100 times under today's conditions, this candidate would win about 68 of them. It is not a vote share.",
+    poll: "A survey of a sample of likely voters. Polls this far out miss often, so the model treats each one as a rough reading, not the answer.",
+    undecided: "Voters who told the pollster they haven't picked anyone. The model splits them up differently in every simulation.",
+    fundamentals: "What we know besides polls: offices a candidate has held, how they did before, the money they've raised and who has endorsed them.",
+    brier: "A score for probability forecasts: 0 is perfect, and always saying 50-50 scores 0.25. Lower is better.",
+    calibration: "A forecast is calibrated if things it calls 70% likely happen about 70% of the time.",
+    backtest: "Testing a model on an election that already happened, using only what it would have known beforehand.",
+    "tipping-point": "The race that would give one side its majority if you lined races up from that side's best to its worst.",
+    elo: "A rating system for teams: beat a strong team and your rating rises a lot; lose to a weak one and it falls a lot.",
+    rps: "Ranked probability score: like a Brier score for win/draw/loss forecasts. Lower is better.",
+    "capacity-factor": "How much a power plant actually produces over a year, as a share of what it would make running flat out all the time.",
+    "load-factor": "A customer's average demand as a share of its peak demand. A data center that runs flat out all year has a load factor near 100%.",
+    pue: "Power usage effectiveness: a data center's total power divided by the power its computers use. The rest goes to cooling and power conversion.",
+    ward: "Chicago is divided into 50 wards, each electing an alderperson to the City Council.",
+  };
+  function terms(root) {
+    (root || document).querySelectorAll("[data-term]").forEach(el => {
+      if (el.dataset.termReady) return;
+      const def = GLOSSARY[el.dataset.term]; if (!def) return;
+      el.dataset.termReady = "1"; el.classList.add("term"); el.tabIndex = 0;
+      const sr = document.createElement("span"); sr.className = "sr-only"; sr.textContent = ` (${def})`; el.appendChild(sr);
+      const show = ev => showTip(ev, el.firstChild.textContent.trim(), [], def);
+      el.addEventListener("pointerenter", show); el.addEventListener("focus", show);
+      el.addEventListener("pointerleave", hideTip); el.addEventListener("blur", hideTip);
+      el.addEventListener("click", ev => { ev.preventDefault(); show(ev); });
+    });
+  }
+
+  window.P = { terms, GLOSSARY, sortable, chartFoot, header, showTip, hideTip, css, pct, chance, signed, marginTxt, data, fail, responsive, tableView, segmented };
+  document.addEventListener("DOMContentLoaded", () => { header(); terms(); });
 })();

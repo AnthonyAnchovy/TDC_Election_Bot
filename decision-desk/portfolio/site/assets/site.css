@@ -273,3 +273,14 @@ table.matrix td:first-child { text-align: left; font-weight: 600; }
 table.matrix th { text-align: center; }
 #dots svg a { cursor: pointer; }
 #dots svg a:focus circle, #dots svg a:hover circle { stroke: var(--ink); stroke-width: 2.5; }
+
+/* --- round 4: jargon definitions, illustrations, portraits */
+.term { text-decoration: underline dotted var(--ink-2); text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: help; }
+.term:focus-visible { outline: 2px solid var(--red); }
+.hero-art { margin: 0; border-bottom: 1px solid var(--rule); background: #f5f5f3; }
+.hero-art img { display: block; width: 100%; max-width: 1120px; height: auto; margin: 0 auto; }
+.story .art, .card .art { display: block; width: 100%; height: 120px; object-fit: cover; object-position: center bottom; margin: 0 0 12px; background: #f5f5f3; }
+.portrait { width: 44px; height: 44px; border-radius: 50%; flex: none; object-fit: cover; }
+.topline .nm .portrait { width: 40px; height: 40px; }
+:root[data-theme="dark"] .hero-art, :root[data-theme="dark"] .story .art, :root[data-theme="dark"] .card .art { filter: brightness(0.82); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero-art, :root:not([data-theme="light"]) .story .art, :root:not([data-theme="light"]) .card .art { filter: brightness(0.82); } }
