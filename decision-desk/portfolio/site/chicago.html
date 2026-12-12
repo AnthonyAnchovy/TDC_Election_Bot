@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chicago mayor 2027 forecast</title>
+<meta name="description" content="A forecast of Chicago's Feb. 23, 2027 mayoral election and its likely April runoff: polls, fundamentals, 10,000 simulations and a ward map.">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/common.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <div class="kicker">Forecast · Chicago mayoral election, Feb. 23, 2027</div>
+  <h1>Who will be Chicago's next mayor?</h1>
+  <p class="dek" id="dek">Loading the forecast…</p>
+  <p class="meta" id="meta"></p>
+  <div class="callout" id="status"></div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <h2>Chance of winning</h2>
+  <p class="chart-dek">Out of 10,000 simulated elections, including an April 6 runoff whenever nobody passes 50% in February. The second bar is the chance of finishing in the top two, which is what it takes to reach a runoff.</p>
+  <div class="panel"><div id="win" class="table-wrap"></div></div>
+
+  <h2>First-round vote share</h2>
+  <p class="chart-dek">The middle 80% of simulated outcomes for each candidate, with the median marked. The hollow diamond is the candidate's share of decided voters in the only public poll of this field (Mansueto Institute / NORC, Sept. 13–23, 2026). The ranges are wide because Chicago polls this far out have missed by this much before.</p>
+  <div class="panel"><div class="legend" id="share-legend"></div><div id="share" class="chart"></div></div>
+
+  <h2>The map: where each candidate is strongest</h2>
+  <p class="chart-dek">The 50 wards of the new ward map. Each candidate's citywide share is spread across wards using where similar coalitions voted in 2023. Choose what to show.</p>
+  <div class="controls" id="map-controls"></div>
+  <div class="panel"><div class="legend" id="map-legend"></div><div id="map" class="chart"></div></div>
+
+  <h2>Likely runoffs</h2>
+  <p class="chart-dek">The most common pairs to reach the April runoff, how often each happens, and who wins it when it does.</p>
+  <div class="panel"><div id="pairs" class="table-wrap"></div></div>
+
+  <h2>If the mayor is knocked off the ballot</h2>
+  <p class="chart-dek" id="johnson-dek"></p>
+  <div class="panel"><div id="johnson" class="table-wrap"></div></div>
+
+  <h2>What goes in</h2>
+  <p class="chart-dek">Each candidate's starting point blends the poll with a fundamentals score (offices held, past citywide vote, cash on hand, endorsements). The poll gets more weight as the election nears and more polls arrive. Candidates the poll grouped under "other" lean more on fundamentals.</p>
+  <div class="panel"><div id="inputs" class="table-wrap"></div></div>
+
+  <h2>The forecast over time</h2>
+  <div class="panel"><div class="legend" id="time-legend"></div><div id="timeline" class="chart"></div></div>
+
+  <h2>How it works, in four sentences</h2>
+  <p>A recency- and quality-weighted poll average is blended with a fundamentals prior on the log-share scale, each weighted by how wrong it is likely to be, using an error rate fitted on 41 polls of Chicago's 2019 and 2023 races. Undecided voters are split in every simulation, leaning on name recognition and money, and candidates' errors move together in blocs (a progressive surge, Black voters consolidating, Latino voters consolidating, a conservative white vote, the labor-backed establishment). Candidates facing petition challenges are dropped from simulations at stated odds. When nobody passes 50%, other candidates' voters transfer to the finalists ward by ward according to ideology and bloc strength. <a href="methods.html#1-chicago-model-2026-12-12">Every choice, and what I rejected, is in the decision log.</a></p>
+  <p class="note" id="sources"></p>
+</main>
+<script src="assets/chicago.js"></script>
+</body>
+</html>

@@ -42,7 +42,7 @@ before every push.
 - [x] 1 Chicago model + outputs (2026-12-12: `python -m portfolio.build` -> portfolio/site/data/; daily Action)
 - [x] 2 Midterm retrospective (2026-12-12: portfolio/midterm.py -> site/data/midterm_scorecard.json)
 - [x] 3 World Cup piece (2026-12-12: portfolio/worldcup.py -> site/data/worldcup.json)
-- [ ] 4 Site
-- [ ] 5 Decision log
+- [x] 4 Site (2026-12-12: decision-desk/portfolio/site/, six pages; Pages workflow needs Settings -> Pages -> Source: GitHub Actions)
+- [x] 5 Decision log (portfolio/DECISIONS.md, kept current through each step; shown on methods.html)
 - [ ] 6 Email draft
 - [ ] 7 Verification

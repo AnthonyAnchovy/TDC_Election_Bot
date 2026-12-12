@@ -197,13 +197,17 @@ own summary (54 D + 2 I = 56). Eight House districts are missing from the parsed
 
 **The night's calls.** 111 races the desk called itself (by majority vote or override), checked against the results:
 3 were wrong (MN-01 called R, won by the Democrat by 0.1; MS-SEN called R, won by the Democrat by 0.9; MT-02 called D
-by apparent mistake) and all three were retracted that night; MT-01 was retracted and then called correctly. On the
-74 races both the desk and the NYT feed called (NYT shows AP's calls), the desk was first every time, by a median
-105 minutes. Caveats, said on the page: the outlet time is when the bot read the call, not when NYT made it (the feed
-was read every few minutes from 7:01 PM ET, so this is minutes, not hours); 65 of the 74 are House races, because
-NYT's statewide calls weren't read from the feed; and Decision Desk HQ's calls were typed in by hand, so the desk's
-"lead" over DDHQ (30 of 30) mostly measures typing speed and is shown only with that warning. Calling early is easy;
-the number that matters is 3 wrong of 107, all retracted.
+by apparent mistake) and all three were retracted that night; MT-01 was retracted and then called correctly.
+On the 74 races both the desk and the NYT feed called (NYT shows AP's calls), the desk was first every time, by a
+median 105 minutes. **That headline number is misleading, and the site doesn't use it.** Split by how close the race
+finished: in races decided by 20+ points the desk's median lead was 20 minutes, often 0-6, which is mostly the time
+the bot took to read NYT's feed (an outlet's time is when the bot saw the call, not when NYT made it); in races
+decided by under 5 points the desk was hours ahead of AP, sometimes a full day, and that is where two of its three
+wrong calls were. So the honest finding is a speed-accuracy trade-off, shown on the site as lead time against final
+margin. I first wrote here that feed lag was "minutes, not hours" across the board; one safe race (VA-SEN) shows a
+99-minute gap, so feed lag can't be ruled out for every race and the page says so. Other caveats: 65 of the 74 are
+House races, because NYT's statewide calls weren't read from the feed; Decision Desk HQ's calls were typed in by hand,
+so they are left out of the timing entirely.
 
 ## 3. World Cup piece (2026-12-12)
 
@@ -234,8 +238,8 @@ title odds use the real bracket, read off the actual results. Knockout scores in
 draw goes to penalties, scored as a coin flip.
 
 **What it found:**
-- Elo beat the base rate comfortably: ranked probability score 0.161 against 0.237, and its favorite won or drew
-  as expected 64% of the time.
+- Elo beat the base rate comfortably: ranked probability score 0.161 against 0.237, and the likeliest of the three
+  results (win, draw, loss) happened in 64% of matches.
 - Updating ratings during the tournament made the forecast slightly *worse* (RPS 0.161 live vs 0.158 frozen at
   June 10). Over 104 matches, World Cup results moved ratings by more than they told us. Reported as found.
 - Favorites around 55% won 76% of the time (21 matches): the model was a little timid with mid-sized favorites.
@@ -245,3 +249,30 @@ draw goes to penalties, scored as a coin flip.
 - *Rejected framing:* "the model picked the champion." A 22% favorite winning is about as surprising as it not
   winning would have been; the page says the forecast was right about the shape of the tournament, not that it
   "called" it.
+
+## 4. Site (2026-12-12)
+
+- **Static, no build step:** plain HTML, one stylesheet, one small shared script, D3 7.9.0 and marked 12.0.2 from
+  jsDelivr. Pages read the JSON that `python -m portfolio.build` writes into `site/data/`, so the numbers on the site
+  are always the pipeline's, never typed in. *Rejected:* a framework or bundler (nothing here needs one, and a
+  reviewer can read the source of any page directly).
+- **Hosting:** the site lives in `decision-desk/portfolio/site/` (the build rules keep new work under `portfolio/`) and
+  a workflow, `.github/workflows/portfolio-pages.yml`, publishes that folder to GitHub Pages after every change and
+  after each daily build. It needs one setting that can't be changed from here: Settings → Pages → Source:
+  "GitHub Actions". *Rejected:* copying the site into the repository's `docs/` folder (that folder already holds the
+  bot's documentation, and two copies drift).
+- **Charts follow one set of rules:** a validated colour-blind-safe palette in light and dark; colour follows the
+  entity, not its rank (Giannoulias is always blue, even if he falls behind); at most seven candidate colours, the
+  other seven candidates in grey; one axis per chart; hover and keyboard focus on every mark; a table view for each
+  chart so no number is only reachable by hovering. The 14-candidate field breaks the usual eight-colour limit, which
+  is why the tail is grey rather than seven more hues.
+- **Every page was rendered and looked at** in light and dark mode at desktop and phone widths, with no console errors
+  and no horizontal scroll. Fixed from that review: overlapping miss labels on the midterm scatter, a clipped
+  calibration label, a phone header that took a third of the screen, and two pieces of page copy that overstated the
+  data (a calibration sentence and the call-timing claim above).
+- **The "Final Life model" is not on the Projects page.** The plan lists it, but nothing in the repository or my notes
+  describes it, and inventing a description would be worse than leaving it out. `projects.html` has a commented-out
+  card ready for a one-line description.
+- **The AI-use note** (`portfolio/ai_note.md`, shown on the methods page) is written in Anthony's voice and says plainly
+  that Claude wrote most of the code. It describes the plan and rules he set; he should check it matches his own
+  account before the site goes out.

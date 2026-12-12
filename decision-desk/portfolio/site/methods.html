@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methods and decision log</title>
+<meta name="description" content="Every modeling choice behind the forecasts on this site, the alternatives rejected, and why.">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/common.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+</head>
+<body>
+<main class="wrap narrow">
+  <div class="kicker">Methods</div>
+  <h1>Methods and decision log</h1>
+  <p class="dek">Every modeling choice on this site in plain English: what I chose, what I rejected, and why. It is the same file that sits next to the code (<code>portfolio/DECISIONS.md</code>), shown here as written.</p>
+  <h2 id="ai">How AI was used</h2>
+  <div id="ai-note" class="prose"></div>
+  <div id="log" class="prose"><p class="meta">Loading the decision log…</p></div>
+</main>
+<script>
+(async function () {
+  "use strict";
+  const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  try {
+    const [md, ai] = await Promise.all([P.data("DECISIONS.md"), P.data("ai_note.md")]);
+    const render = (text, el) => {
+      // the markdown is this repository's own file; headings get ids so other pages can link to a section
+      const html = marked.parse(text);
+      const box = document.createElement("div"); box.innerHTML = html;
+      box.querySelectorAll("h1").forEach(h => h.remove());
+      box.querySelectorAll("h2, h3").forEach(h => { h.id = slug(h.textContent); });
+      el.replaceChildren(...box.childNodes);
+    };
+    render(ai, document.getElementById("ai-note"));
+    render(md, document.getElementById("log"));
+    if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+  } catch (e) { P.fail(document.getElementById("log"), e); }
+})();
+</script>
+</body>
+</html>

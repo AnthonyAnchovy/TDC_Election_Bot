@@ -1,0 +1,278 @@
+# Decision log
+
+Every choice made while building the portfolio, in plain English: what was chosen, what was rejected, and why.
+Newest entries go at the bottom of each section. Where a choice was a judgment call made without asking Anthony, it
+says so.
+
+## Process
+
+- **Questions are not asked; readings are noted here.** The build runs as unattended sessions. When the plan is
+  ambiguous, the session takes the most reasonable reading and records it below so it can be reversed.
+
+## 1. Chicago field and pack (2026-12-12)
+
+- **"Certified field" did not exist yet, so the pack holds the field still on track for the ballot.** The plan asks
+  for the real certified field. The Chicago Board of Election Commissioners certifies the mayoral ballot on
+  **Dec 17, 2026**, five days after this step ran. Waiting would have stalled every later step. So the pack lists the
+  14 candidates who filed petitions and have not been struck, and stays marked `"draft": true` until
+  `portfolio/chicago/field.json` says `"certified": true`. *Rejected:* waiting for Dec 17 (blocks the model, the
+  site and the deadline); listing only candidates with no objection (would drop the incumbent and the front-runner on
+  the strength of pending challenges, which is worse than listing someone who is later removed).
+  **To do after Dec 17:** update `field.json` (remove anyone struck, set `certified`), then run
+  `python -m portfolio.fill_pack` and rebuild the model.
+- **Who is out:** John Kitover and Jessica Maronto, struck by the Electoral Board on Nov 24, 2026. Both said they
+  would run as write-ins; write-ins are not modeled.
+- **Johnson's ballot status is the biggest open question.** Wilson's campaign challenged most of his ~32,000
+  signatures. Unofficial counts in early December put his valid total about 2,000 over the 12,500 minimum, pending a
+  handwriting review, and either side can go to court afterwards. The model should carry this as a probability that
+  he is on the ballot rather than assume either outcome. (Carried into step 1, model.)
+- **One source of truth.** The candidate list lives in `portfolio/chicago/field.json` with a source URL list;
+  `python -m portfolio.fill_pack` writes the bot's `pack.json` from it, and a test fails if the two drift apart.
+  *Rejected:* hand-editing `pack.json` (two places to keep in sync, no room for sources and objection notes).
+- **Ballot order is alphabetical by surname.** The official ballot order comes from the Board's lottery and filing
+  order, not published in the sources read. Alphabetical is neutral and easy to defend. Change it to the official
+  order once the certified ballot is out.
+- **No `holder` on the mayoral race.** The bot's call card treats a race's holder as a party ("Flip from D"), and
+  crashed when the holder was a candidate key. In a nonpartisan race with no flip bonus a "flip" means nothing, so
+  the pack leaves `holder` out and `field.json` marks Johnson as the incumbent. *Rejected:* patching `cards.py`
+  (the rule for this build is not to change bot code; the bug only bites a pack that names a non-party holder).
+  Latent bug worth a one-line fix later: `cards.editorial` should fall back to the option's name.
+- **The placeholder template became its own pack, `example-city-mayor`.** The bot's tests used the old placeholder
+  Chicago pack ("Candidate A-D") as a fixture. Filling it with real names would have meant rewriting those tests
+  around facts that change on Dec 17. Instead the template moved to `packs/example-city-mayor` unchanged, the tests
+  point at it (only the pack id changed), and `tools/make_starter_packs.py` now writes the template there and never
+  touches the real pack. A new test runs every slash command against the real 14-candidate pack.
+- **Each candidate has a fixed colour.** The default palette has eight colours and would repeat across 14
+  candidates, so `field.json` sets one per candidate. No partisan blue/red pairing is implied.
+- **Polls: one usable public ballot test.** The only public first-round poll of this field is the UChicago
+  Mansueto Institute / NORC survey (Sept 13-23, 2026, 935 likely voters): Giannoulias 24.9, Johnson 13.6, Mendoza 9.5,
+  Wilson 6.0, Quigley 3.6, Pappas 3.3, others 5.2, undecided 33.9. The Feb 2025 M3 poll tested a field that no longer
+  exists (Vallas, others) and the Sept 2025 Victory Research poll was a Pappas-commissioned two-way hypothetical; both
+  are recorded in `polls.csv` with `include = 0`. With one poll and a third undecided, the fundamentals prior will
+  carry real weight, and the error bands have to be wide.
+- **Fundraising is cash on hand at Sept 30, 2026 (Q3 D-2 reports),** from NBC Chicago and the Sun-Times. Loans are
+  flagged where reported (Kelly, Holberg) because borrowed money is a weaker signal of support than donations.
+  Pappas, Brewer, Ma and Carter-Walters have no confirmed Q3 figure; they are left null rather than guessed.
+
+## 1. Chicago model (2026-12-12)
+
+Code: `portfolio/chicago_model.py`, calibration in `portfolio/chicago_calibrate.py`, historical inputs fetched once
+by `portfolio/tools/fetch_chicago_history.py`. `python -m portfolio.build` writes everything the site reads.
+
+**Error comes from Chicago's own history, not federal races.** The single most important number in the model is how
+far a Chicago mayoral poll misses. I fitted it on every first-round poll of the 2019 and 2023 races listed on
+Wikipedia (41 polls, 262 candidate-poll pairs) against the certified results, on the log-odds scale, as
+`miss² = A² + B²·(days out/30) + C²·(undecided)`. Result: A = 0.25, B = 0.43, C = 0.79. In plain terms: polls in the
+last three weeks missed candidates' shares by 4.2 points on average; five months out with a third undecided, the
+typical miss is about 1.1 on the log-odds scale, which for a 35% candidate is roughly ±15 points. That is wide, and it
+should be: Lightfoot (2019) and Johnson (2023) both rose from single digits to make the runoff. *Rejected:* reusing the
+bot's federal error model (statewide polls miss the margin by about 6 points; local first rounds with a dozen
+candidates are far noisier); a flat guess (can't be defended). Caveats: two elections is a small sample, and the
+Wikipedia tables include campaign-sponsored polls.
+
+**Poll average.** Recency half-life of 30 days (the bot uses 14 for federal races; with a handful of local polls a
+two-week half-life throws away most of the information), square-root sample-size weights capped at 1,500,
+pollster quality (unrated pollsters 0.8), campaign polls at half weight, one pollster's several polls sharing one
+weight, and house effects estimated as a pollster's mean gap from the rest, shrunk toward zero. With one usable poll
+right now, most of this machinery is idle; it is there so the model improves as polls arrive without a rewrite.
+Candidates the poll lumped into "other" (Kelly, Nee, Quinlan, Carter-Walters, Ma: 2.9% combined) share that
+figure in proportion to the prior, and get 1.5× the poll error because their individual numbers are inferred.
+
+**Fundamentals prior.** Score = stature + money + endorsements + past citywide vote:
+- stature: statewide officeholders 2.0 (Giannoulias, Mendoza); the mayor 1.6, not 2.0, because his job approval is
+  22% (NORC, Oct 2026) and incumbency is not an asset at that level; countywide Pappas 1.6; Wilson 1.4 for three
+  races at 9-11%; Quigley 1.2 (district, not citywide, name ID); Cardenas 0.6; the rest 0-0.3.
+- money: 0.6 per factor of ten of cash on hand over $25,000 (Sept 30, 2026 D-2 reports), loans counted at half.
+- endorsements: 0.15 per union (the CTU counts as three, for its field operation), 0.03 per elected official,
+  capped at 1.0.
+- past vote: 0.05 per point of past citywide first-round share (Wilson, Mendoza).
+These weights are judgment, not fitted: there is no dataset of Chicago races with these inputs. To stop the prior
+from being more confident than any poll, its softmax temperature is set so the prior's leader gets 38% of the
+decided vote, the mean first-place share in the last four first rounds (2011 55.3, 2015 45.6, 2019 17.5,
+2023 32.9). The first version, without this, gave Giannoulias 56% of decided voters, more than the poll's 38%; that
+was the reason for the change. *Rejected:* no prior (five candidates have no individual poll number at all);
+fundraising alone (Giannoulias's $19M would swamp everything).
+
+**Combining.** Poll and prior are averaged on the log-share scale by precision. The poll's error is the calibrated
+error for the days from its fieldwork to election day, without the undecided term (handled next); the prior's is
+1.2, a little wider than a five-month-old poll. Today the poll gets 59% of the weight. A week before the election,
+with a fresh poll, it would get about 94%.
+
+**Undecided voters (34% in the only poll) are allocated explicitly.** In each simulation they split by a Dirichlet
+draw centered half on the decided shares and half on the prior: late deciders pay less attention, so name
+recognition and money matter more for them. The Dirichlet's concentration is set from the calibration's undecided
+term, so the spread it adds matches how much undecided voters moved results in 2019 and 2023.
+
+**Correlated errors.** Half of each candidate's error variance comes from five shared factors: a progressive surge
+(Johnson, a little Brewer and Quigley), Black voters consolidating (Wilson, Johnson, some Giannoulias and Pappas),
+Latino voters consolidating (Mendoza, Cardenas, some Giannoulias), a conservative white vote (Kelly,
+Carter-Walters, Holberg, Quinlan, some Wilson and Pappas), and the labor/establishment money effect (Giannoulias,
+some Mendoza, Quigley, Pappas). So a simulation where Wilson surges is one where Johnson tends to sag. Loadings are
+judgment from where each candidate's support is reported to be (NORC crosstabs, coverage). *Rejected:* independent
+errors (understates how blocs move together); a fitted covariance (no data to fit 14 candidates).
+
+**Ballot access is a probability, not an assumption.** Each simulation drops candidates with pending objections at
+the rates in `field.json` (Johnson on the ballot 85%: unofficial counts put him about 2,000 over the minimum,
+pending a handwriting review and possible appeal; Kelly 75%, residency; Carter-Walters and Ma 50%; Mendoza 90%;
+Nee 85%; Quinlan 90%; the dual-candidacy challenges to Giannoulias, Pappas and Quigley 97%, since the same theory
+already lost in court). Dropped candidates' voters move to the others by the runoff transfer rule. The forecast
+reports outcomes with Johnson on and off the ballot separately. These rates are the most perishable numbers in the
+model: set each to 1 or remove the candidate as rulings come in.
+
+**Wards.** The 2023 election used the 2015 ward map; 2027 uses the 2023 map. I placed each 2022-map precinct (the
+map both 2023 rounds used) in a new ward by a point inside it, which moves the precinct-level 2023 runoff exactly,
+and split each old ward's first-round totals across new wards in proportion to where its runoff votes were cast.
+The 2023 data are NBC Chicago's election-night snapshots (about 90% of the final count), the only machine-readable
+ward and precinct results reachable from the build environment; the Board's own site refused automated requests.
+Each candidate's ward lean comes from a 2023 coalition proxy: Wilson from Wilson 2023; Mendoza and Cardenas from
+García 2023 (the Southwest Side Latino base); Kelly, Carter-Walters and Holberg from Vallas 2023; Johnson from half
+his 2023 first round and half his runoff (his first-round vote was lakefront progressives; his Black-ward strength
+showed in the runoff and in the NORC crosstabs); Giannoulias and Pappas from broad mixes (Giannoulias led every
+racial group in the NORC poll); Quigley from a lakefront mix plus a North Side tilt. A damping exponent (0.4-1.0)
+keeps a proxy from being copied one-for-one. Ward shares are solved so they always add back up to the citywide
+share in each simulation. Wards are grouped into four blocs from 2023 results (Black-majority vote; García over 25%;
+Johnson won the runoff; Vallas won the runoff): 15, 11, 11 and 13 wards.
+
+**Runoff.** Eliminated candidates' voters split between the two finalists ward by ward: the closer a finalist on a
+progressive-to-conservative scale (judgment), and the stronger the finalist in that ward's bloc, the more of them it
+gets; 12% skip the runoff. A runoff-campaign shock of 0.35 on the log-odds scale (roughly ±8 points) is added:
+the 2023 runoff polls had Vallas ahead and Johnson won by 4.4, and this forecast is four months earlier. The model's
+weakest link: the transfer matrix is assumed, not estimated, and it drives the Johnson-vs-Giannoulias result (the
+mayor wins about 9% of those runoffs here). *Rejected:* "top two by poll, then a coin flip" (ignores who the
+other 60% of first-round voters are).
+
+**First output (2026-12-12, 10,000 simulations):** runoff 76%; Giannoulias wins 70% (first place 65%, top two 86%),
+Mendoza 13%, Johnson 5%, Wilson 4%. The likeliest runoffs are Giannoulias-Johnson (21%) and Giannoulias-Mendoza
+(19%). Giannoulias leads every ward at the median, with lead probabilities from about 47% in Latino wards, where
+Mendoza is close, to 75% on the Northwest and Southwest sides.
+
+**Pipeline.** `python -m portfolio.build` is deterministic (fixed seed) and writes only files that changed. A daily
+GitHub Action (`.github/workflows/portfolio-build.yml`) reruns it with today's date and commits the data. numpy and
+pandas went into `requirements-dev.txt`, not `requirements.txt`: the bot itself doesn't need them.
+
+## 2. Midterm retrospective (2026-12-12)
+
+Code: `portfolio/midterm.py`; results fetched once by `portfolio/tools/fetch_midterm_results.py` into
+`portfolio/midterm/data/results_2026.csv`. Output: `site/data/midterm_scorecard.json`.
+
+**What counts as "the forecast", stated plainly.** On election night the desk had no probabilistic pre-election
+forecast. The field (6 PM ET) placed each Senate race at its 2024 presidential margin at midterm turnout, and County
+Watch had final polls for 15 races. The pre-election model (`cw_pre`: polling average blended with ratings, widths
+fitted on 2000-2024) was committed on Nov 17, two weeks *after* the election. Its fit contains no 2026 result, so it
+is a fair out-of-sample test, but it is a backtest, and the site says so in those words. *Rejected:* presenting the
+Nov 17 model as if it had been published before the election (it wasn't); scoring only the 6 PM baseline (it was
+never meant as a forecast and would make a weak strawman).
+
+**Forecasts compared, on the same 71 Senate and governor races:** the model; the polling average alone (14 Senate
+races with polls); the 12-rater consensus; Cook, Sabato and Silver Bulletin individually (each rating turned into a
+margin and chance by the same lookup, so the comparison is of the ratings, not of different conversions); and the
+6 PM baseline (winners and margins only). Scores: Brier, log loss, share of winners right, mean absolute margin
+error, and mean signed error (positive = the non-Republican side did better than forecast).
+
+**The raters' national mood was left in.** The model normally swaps the mood the raters assume for the generic
+ballot. That needs a final 2026 generic-ballot figure I could not source and verify from here, so the ratings enter
+as rated. This probably makes the model look a little worse in a wave year, and the scorecard says so.
+
+**Results.** Wikipedia's 2026 Senate, governor and House pages (they cite the states' canvasses), retrieved
+Dec 12, 2026. Margins are the leading Democrat (or an independent who outpolled every Democrat: Nebraska, Idaho and
+South Dakota's Senate races, Alaska's House seat) minus the leading Republican; ranked-choice races use the final
+round. Two parsing bugs were caught by checking surprising numbers, not by tests: Minnesota's DFL label (which
+first made MN-SEN look like R+42) and Alaska's two-round listing. The Senate total was checked against Wikipedia's
+own summary (54 D + 2 I = 56). Eight House districts are missing from the parsed table; no statewide race is.
+
+**What it found (the honest version):**
+- The model: Brier 0.058, 65 of 71 winners right (92%). All six misses (KS-GOV, KS-SEN, MS-SEN, NV-GOV, SC-SEN,
+  TX-GOV) were Republican-favored races that Democrats won, and the average error was 5.8 points toward Republicans.
+  Every race the model gave Democrats 30-90% went Democratic: it was not overconfident, it was *underconfident in
+  one direction*, the signature of a shared polling and ratings miss in a wave, not of bad race-level widths.
+- The Senate: the model expected 52.8 Democratic and independent seats and gave 56 or more a 7.6% chance. The
+  result was 56.
+- Polls alone beat the blend on the 14 polled races (Brier 0.114 vs 0.125; ratings alone 0.181). Ratings pulled the
+  blend toward the raters' milder mood. The model's 85/15 polls-to-ratings weights came from 2000-2024, when that was
+  the right call more often than not.
+- Among raters, Silver Bulletin's ratings had the lowest bias (+4.2) and a Brier (0.060) close to the model's; Cook's
+  were the most cautious (Brier 0.085, 12 misses counting toss-ups).
+- *Rejected framing:* "the model was 92% accurate." Most races are not close; accuracy flatters any forecast.
+  The scorecard leads with Brier and the direction of the misses.
+
+**The night's calls.** 111 races the desk called itself (by majority vote or override), checked against the results:
+3 were wrong (MN-01 called R, won by the Democrat by 0.1; MS-SEN called R, won by the Democrat by 0.9; MT-02 called D
+by apparent mistake) and all three were retracted that night; MT-01 was retracted and then called correctly.
+On the 74 races both the desk and the NYT feed called (NYT shows AP's calls), the desk was first every time, by a
+median 105 minutes. **That headline number is misleading, and the site doesn't use it.** Split by how close the race
+finished: in races decided by 20+ points the desk's median lead was 20 minutes, often 0-6, which is mostly the time
+the bot took to read NYT's feed (an outlet's time is when the bot saw the call, not when NYT made it); in races
+decided by under 5 points the desk was hours ahead of AP, sometimes a full day, and that is where two of its three
+wrong calls were. So the honest finding is a speed-accuracy trade-off, shown on the site as lead time against final
+margin. I first wrote here that feed lag was "minutes, not hours" across the board; one safe race (VA-SEN) shows a
+99-minute gap, so feed lag can't be ruled out for every race and the page says so. Other caveats: 65 of the 74 are
+House races, because NYT's statewide calls weren't read from the feed; Decision Desk HQ's calls were typed in by hand,
+so they are left out of the timing entirely.
+
+## 3. World Cup piece (2026-12-12)
+
+Code: `portfolio/worldcup.py`; inputs fetched once by `portfolio/tools/fetch_worldcup.py`. Output:
+`site/data/worldcup.json`. Kept small on purpose: the election work is the main piece.
+
+**Ratings: World Football Elo, rebuilt from scratch** over all 50,000 men's internationals since 1872 (the open
+martj42 dataset), with that method's published rules: K of 60/50/40/30/20 by competition, a goal-difference
+multiplier, 100 points of home advantage, shootouts as draws. *Rejected:* FIFA's ranking (its pre-2018 history is
+not a rating system); scraping eloratings.net (not reachable from the build, and rebuilding shows the work). The
+rebuilt eve-of-tournament top four (Spain 2219, Argentina 2191, France 2125, England 2091) is in line with the
+published Elo table's order.
+
+**One match model for everything.** Each side's goals are Poisson with mean exp(a ± b·gap/400), fitted by maximum
+likelihood on 20,064 competitive internationals from 1994 to June 10, 2026 (a = 0.21, b = 0.78: about 2.5 goals in
+an even match). The same model gives win/draw/loss odds and the scorelines needed for group tiebreakers. *Rejected:*
+the Elo expectancy formula alone (it has no draws), or a separate ordered logit for results plus another model for
+scores (two models that can disagree).
+
+**"As if live" means no future data:** before each match the forecast uses only ratings updated through the previous
+match and model parameters fitted before kickoff. A test checks that the first match uses the eve-of-tournament
+ratings exactly.
+
+**Bracket shortcut, disclosed.** FIFA slots the eight best third-placed teams into the round of 32 with a
+495-row lookup table. The pre-tournament simulation uses the real bracket's slots and puts qualifying thirds into the
+third-place slots by a random matching that never pairs a team with its own group winner. From the round of 32 on,
+title odds use the real bracket, read off the actual results. Knockout scores in the data include extra time; a
+draw goes to penalties, scored as a coin flip.
+
+**What it found:**
+- Elo beat the base rate comfortably: ranked probability score 0.161 against 0.237, and the likeliest of the three
+  results (win, draw, loss) happened in 64% of matches.
+- Updating ratings during the tournament made the forecast slightly *worse* (RPS 0.161 live vs 0.158 frozen at
+  June 10). Over 104 matches, World Cup results moved ratings by more than they told us. Reported as found.
+- Favorites around 55% won 76% of the time (21 matches): the model was a little timid with mid-sized favorites.
+- Spain went in as the Elo favorite at 22% to win the title and won it, beating Argentina 1-0 in the final, which
+  the model had at 53-47. The biggest upsets by the model's odds were group-stage draws: Spain 0-0 Cape Verde
+  (6%), England 0-0 Ghana (10%).
+- *Rejected framing:* "the model picked the champion." A 22% favorite winning is about as surprising as it not
+  winning would have been; the page says the forecast was right about the shape of the tournament, not that it
+  "called" it.
+
+## 4. Site (2026-12-12)
+
+- **Static, no build step:** plain HTML, one stylesheet, one small shared script, D3 7.9.0 and marked 12.0.2 from
+  jsDelivr. Pages read the JSON that `python -m portfolio.build` writes into `site/data/`, so the numbers on the site
+  are always the pipeline's, never typed in. *Rejected:* a framework or bundler (nothing here needs one, and a
+  reviewer can read the source of any page directly).
+- **Hosting:** the site lives in `decision-desk/portfolio/site/` (the build rules keep new work under `portfolio/`) and
+  a workflow, `.github/workflows/portfolio-pages.yml`, publishes that folder to GitHub Pages after every change and
+  after each daily build. It needs one setting that can't be changed from here: Settings → Pages → Source:
+  "GitHub Actions". *Rejected:* copying the site into the repository's `docs/` folder (that folder already holds the
+  bot's documentation, and two copies drift).
+- **Charts follow one set of rules:** a validated colour-blind-safe palette in light and dark; colour follows the
+  entity, not its rank (Giannoulias is always blue, even if he falls behind); at most seven candidate colours, the
+  other seven candidates in grey; one axis per chart; hover and keyboard focus on every mark; a table view for each
+  chart so no number is only reachable by hovering. The 14-candidate field breaks the usual eight-colour limit, which
+  is why the tail is grey rather than seven more hues.
+- **Every page was rendered and looked at** in light and dark mode at desktop and phone widths, with no console errors
+  and no horizontal scroll. Fixed from that review: overlapping miss labels on the midterm scatter, a clipped
+  calibration label, a phone header that took a third of the screen, and two pieces of page copy that overstated the
+  data (a calibration sentence and the call-timing claim above).
+- **The "Final Life model" is not on the Projects page.** The plan lists it, but nothing in the repository or my notes
+  describes it, and inventing a description would be worse than leaving it out. `projects.html` has a commented-out
+  card ready for a one-line description.
+- **The AI-use note** (`portfolio/ai_note.md`, shown on the methods page) is written in Anthony's voice and says plainly
+  that Claude wrote most of the code. It describes the plan and rules he set; he should check it matches his own
+  account before the site goes out.

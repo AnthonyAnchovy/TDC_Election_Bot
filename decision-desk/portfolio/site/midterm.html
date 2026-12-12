@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 midterm scorecard</title>
+<meta name="description" content="How the Decision Desk's 2026 forecast and election-night calls held up against the results, misses included.">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/common.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <div class="kicker">Retrospective · 2026 midterms</div>
+  <h1>How the Decision Desk did in 2026</h1>
+  <p class="dek">A scorecard for the desk's pre-election model and the calls a group of friends made on election night, checked against the results. The short version: the forecast got the direction of most races right and missed the size of the wave, and the desk called close races fast, sometimes too fast.</p>
+  <div class="callout"><strong>What "the forecast" is here.</strong> The desk's pre-election model (polls blended with expert ratings) was finished on Nov. 17, two weeks after the election. It was fitted only on 2000–2024, so no 2026 result is inside it, which makes this a fair out-of-sample test. But it is a backtest, not a forecast anyone saw before the votes were counted.</div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <h2>Forecast vs. result, all 71 Senate and governor races</h2>
+  <p class="chart-dek">Each dot is a race: the model's forecast margin across, the actual margin up. Dots above the diagonal are races where Democrats (or the independent backed against the Republican) did better than forecast. Nearly all of them are above it: the model, the polls and the raters all underestimated the wave. Ringed dots are races whose winner the model got wrong. The two columns of dots far left and right are safe races with no polls: a Solid rating maps to a single margin.</p>
+  <div class="panel"><div class="legend" id="sc-legend"></div><div id="scatter" class="chart"></div></div>
+
+  <h2>Was it calibrated?</h2>
+  <p class="chart-dek">Races grouped by the model's chance for the non-Republican side. A calibrated forecast sits on the diagonal. Of the 22 races the model gave Democrats a 30% to 90% chance, they won 21. That isn't overconfidence; it's a one-directional miss, the kind a single error shared across every race produces.</p>
+  <div class="panel"><div id="calib" class="chart"></div></div>
+
+  <h2>Against the raters and the polls</h2>
+  <p class="chart-dek">Every forecast below is scored on the same races. Ratings are turned into chances with the same lookup, so the comparison is of the ratings, not of the conversion. Lower Brier score and log loss are better. Average miss is in points of margin; bias is how far the non-Republican side beat the forecast on average.</p>
+  <div class="panel"><div id="scores" class="table-wrap"></div></div>
+  <p class="note" id="polled-note"></p>
+
+  <h2>The Senate</h2>
+  <p class="chart-dek" id="senate-dek"></p>
+  <div class="panel"><div id="seats" class="chart"></div></div>
+
+  <h2>Election night: speed vs. accuracy</h2>
+  <p class="chart-dek">Each dot is a race the desk called itself and the New York Times feed also called (NYT shows the Associated Press's race calls). Across is how close the race finished; up is how many minutes before NYT the desk called it, on a log scale. In lopsided races the desk's "lead" is mostly the few minutes it took the bot to read NYT's feed. In close races the desk called hours ahead of AP, and that is where its wrong calls were.</p>
+  <div class="panel"><div class="legend" id="calls-legend"></div><div id="calls" class="chart"></div></div>
+  <div class="panel"><div id="wrong" class="table-wrap"></div></div>
+  <p class="note" id="calls-note"></p>
+
+  <h2>Every race</h2>
+  <div class="panel"><div id="races" class="table-wrap"></div></div>
+  <p class="note" id="source"></p>
+</main>
+<script src="assets/midterm.js"></script>
+</body>
+</html>

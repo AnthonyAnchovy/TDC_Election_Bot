@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Cup 2026 Elo forecast</title>
+<meta name="description" content="An Elo forecast of the 2026 World Cup, run as if live before every match and scored against what happened.">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/common.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <div class="kicker">Sports · 2026 FIFA World Cup</div>
+  <h1>The 2026 World Cup, forecast as if live</h1>
+  <p class="dek" id="dek">An Elo rating for every national team, built from every international match since 1872, turned into win, draw and loss odds before each of the tournament's 104 matches, then checked against what happened.</p>
+  <p class="meta">A small side project. The forecast uses only what was known before each kickoff: ratings updated through the previous match and a goal model fitted before the tournament began.</p>
+
+  <div class="tiles" id="tiles"></div>
+
+  <h2>Title odds, round by round</h2>
+  <p class="chart-dek">Each team's chance to win the tournament at six points: before kickoff, then before each knockout round, using the real bracket as it filled in.</p>
+  <div class="panel"><div class="legend" id="title-legend"></div><div id="title" class="chart"></div></div>
+
+  <h2>How good were the match forecasts?</h2>
+  <p class="chart-dek">Ranked probability score (RPS) is the standard measure for win/draw/loss forecasts: 0 is perfect, and lower is better. "Frozen" never updates its ratings after June 10; "base rate" gives every match the historical World Cup draw rate and splits the rest evenly.</p>
+  <div class="panel"><div id="scores" class="table-wrap"></div></div>
+  <p class="note">Updating the ratings during the tournament made the forecasts slightly worse. Over 104 matches, World Cup results moved the ratings more than they told us about the teams. That's reported as found.</p>
+
+  <h2>Calibration</h2>
+  <p class="chart-dek">Every outcome probability the live forecast gave (a win, a draw and a loss for each match), grouped. A calibrated forecast sits on the diagonal.</p>
+  <div class="panel"><div id="calib" class="chart"></div></div>
+
+  <h2>Every match</h2>
+  <p class="chart-dek">The bar splits each match into the first-named team winning, a draw, and the second team winning. The outlined segment is what happened. Knockout scores include extra time; a draw means penalties.</p>
+  <div class="controls" id="stage-controls"></div>
+  <div class="panel"><div id="matches" class="table-wrap"></div></div>
+  <p class="note">Data: Mart Jürisoo's open international results dataset (github.com/martj42/international_results, CC0); groups from Wikipedia. Elo method from World Football Elo Ratings (eloratings.net), rebuilt from scratch.</p>
+</main>
+<script src="assets/worldcup.js"></script>
+</body>
+</html>

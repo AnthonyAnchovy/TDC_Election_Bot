@@ -25,10 +25,11 @@ SITE_DATA = HERE / "site" / "data"
 PACK_SHAPES = HERE.parent / "packs" / "2027-chicago-mayor" / "shapes.json"
 
 
-def write(name: str, obj) -> Path:
+def write(name: str, obj, text: str | None = None) -> Path:
     SITE_DATA.mkdir(parents=True, exist_ok=True)
     path = SITE_DATA / name
-    text = json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n"
+    if text is None:
+        text = json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n"
     if not path.exists() or path.read_text(encoding="utf-8") != text:
         path.write_text(text, encoding="utf-8")
     return path
@@ -78,6 +79,12 @@ def build_worldcup() -> dict:
     return out
 
 
+def copy_docs():
+    """The methods page shows the decision log and the AI-use note as written, so they are copied in beside the data."""
+    for name in ("DECISIONS.md", "ai_note.md"):
+        write(name, None, text=(HERE / name).read_text(encoding="utf-8"))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sims", type=int, default=None)
@@ -91,6 +98,7 @@ def main():
     mid = build_midterm()
     print(f"midterm: model Brier {mid['scores']['model']['brier']} on {mid['scores']['model']['n']} races, "
           f"{len(mid['calls']['wrong'])} wrong desk calls of {mid['calls']['checked']}")
+    copy_docs()
     wc = build_worldcup()
     print(f"world cup: RPS {wc['scores']['live']['rps']} live vs {wc['scores']['base']['rps']} base rate; "
           f"{wc['champion']} {wc['champion_odds_path'][0]['p']}% before kickoff")

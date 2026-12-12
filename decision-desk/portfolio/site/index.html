@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthony Oliveira</title>
+<meta name="description" content="Election forecasts and data interactives by Anthony Oliveira: Chicago's 2027 mayoral race, a scorecard of the 2026 midterms, and the 2026 World Cup.">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/common.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <div class="kicker">Portfolio</div>
+  <h1>Anthony Oliveira</h1>
+  <p class="dek">I build election models and the tools to run them on the night. By day I'm a Senior Analyst in origination at Invenergy in Chicago, where I bid power projects into utility procurements; before that I worked in M&amp;A. I studied at the University of Chicago.</p>
+  <p>This site has three pieces. Each one shows its work: the data, the model and every judgment call, including the ones that turned out wrong.</p>
+
+  <div class="cards">
+    <a class="card" href="chicago.html">
+      <div class="kicker">Forecast · updated daily</div>
+      <h3>Chicago mayor, 2027</h3>
+      <p>Polls, fundamentals and 10,000 simulations of a 14-candidate race and its likely runoff, down to the ward.</p>
+      <p class="big" id="c-num">&nbsp;</p>
+      <p id="c-sub"></p>
+    </a>
+    <a class="card" href="midterm.html">
+      <div class="kicker">Retrospective</div>
+      <h3>2026 midterm scorecard</h3>
+      <p>How the Decision Desk's forecast and election-night calls held up against the results, misses first.</p>
+      <p class="big" id="m-num">&nbsp;</p>
+      <p id="m-sub"></p>
+    </a>
+    <a class="card" href="worldcup.html">
+      <div class="kicker">Sports</div>
+      <h3>World Cup 2026, as if live</h3>
+      <p>An Elo forecast built from every international since 1872, run before each of the 104 matches.</p>
+      <p class="big" id="w-num">&nbsp;</p>
+      <p id="w-sub"></p>
+    </a>
+  </div>
+
+  <h2>How this was made</h2>
+  <p>Static HTML, CSS and D3 with no build step. A Python pipeline (<code>python -m portfolio.build</code>) rebuilds every number from saved source data, and a scheduled job reruns the Chicago forecast each day. The <a href="methods.html">methods page</a> has the full decision log and a plain account of <a href="methods.html#ai">how I used AI to build it</a>.</p>
+  <p><a href="https://github.com/AnthonyAnchovy/TDC_Election_Bot/tree/main/decision-desk/portfolio">The code is on GitHub.</a></p>
+</main>
+<script>
+(async function () {
+  "use strict";
+  const set = (id, t) => { document.getElementById(id).textContent = t; };
+  try {
+    const [c, m, w] = await Promise.all([P.data("chicago_forecast.json"), P.data("midterm_scorecard.json"), P.data("worldcup.json")]);
+    set("c-num", `${c.candidates[0].short} ${P.chance(c.candidates[0].p_win)}`);
+    set("c-sub", `to win; a runoff is ${P.chance(c.p_runoff)} likely. As of ${c.as_of}.`);
+    set("m-num", `Brier ${m.scores.model.brier.toFixed(3)}`);
+    set("m-sub", `on 71 races; every miss underestimated the Democratic wave.`);
+    set("w-num", `${w.champion} ${w.champion_odds_path[0].p}%`);
+    set("w-sub", `before kickoff, the top favorite, and the eventual champion.`);
+  } catch (e) { /* cards still work as links without the numbers */ }
+})();
+</script>
+</body>
+</html>
