@@ -276,3 +276,15 @@ draw goes to penalties, scored as a coin flip.
 - **The AI-use note** (`portfolio/ai_note.md`, shown on the methods page) is written in Anthony's voice and says plainly
   that Claude wrote most of the code. It describes the plan and rules he set; he should check it matches his own
   account before the site goes out.
+
+## 6. Application email (2026-12-12)
+
+- Draft in `portfolio/application/EMAIL_DRAFT.md`, with a resume line. It links the Chicago forecast as "the working
+  interactive" the posting asks for, because it is the live, updating piece and the most like the job.
+- **The AI paragraph says plainly that Claude wrote most of the code.** The posting says they are "not just looking
+  for a vibecoder"; the answer to that is not to understate the AI's part but to show the judgment around it (the plan,
+  the rules, the decision log) and be ready to defend every choice. The draft does not credit Anthony with catches made
+  during the build; it leaves a bracket for him to add, in his own words, what he chose or changed himself.
+- Bracketed placeholders are left for things only Anthony knows (contact details, why Silver Bulletin, his own
+  account of his review). The draft lives in the public repository with the rest of the work; move it out before
+  sending if that's not wanted.
