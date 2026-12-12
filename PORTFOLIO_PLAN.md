@@ -46,10 +46,57 @@ before every push.
 - [x] 5 Decision log (portfolio/DECISIONS.md, kept current through each step; shown on methods.html)
 - [x] 6 Email draft (2026-12-12: sent to Anthony directly, kept out of the public repo; with resume line; bracketed bits for Anthony)
 - [x] 7 Verification (2026-12-12: independent agent pass; findings fixed, see DECISIONS.md section 6. Open: enable Pages; update field after Dec 17 certification)
-- [ ] 8 Certified ballot (do only once the Chicago Board of Election Commissioners has certified the mayoral ballot,
-      expected Dec 17, 2026; before that, skip this step and report that it is waiting): update
-      `decision-desk/portfolio/chicago/field.json` (remove struck candidates, set `certified: true`, set every
-      remaining `p_on_ballot` to 1, record rulings and sources), add any new public polls to `chicago/polls.csv`, run
-      `python -m portfolio.fill_pack` and `python -m portfolio.build`, update the numbers quoted in DECISIONS.md
-      section 2 and the site copy, and push before Dec 18.
+- [-] 8 Certified ballot: **dropped** (Anthony, Dec 12: "we basically know what the ballot will be"). Do not do it.
 
+## Round 2 (Anthony, Dec 12, 11:30 CT)
+
+Anthony's feedback: the listing is for an *interactive developer*, so the site must show reader-facing tools, not
+only forecasts (their examples: turning an "when to leave for the airport" spreadsheet into a tool; letting readers
+pull a random simulation from a model). And the site looks like a generic Claude artifact; it must look like his own
+website. Decisions he made: tools = **Chicago simulator** and **AI data center power tool**; look = **Newsroom**
+(serif headlines, plain white page, ink, one strong red, like a newspaper's data desk); address =
+**anthonyanchovy.github.io** (he is creating an empty public repo named `AnthonyAnchovy.github.io`).
+
+### Rules for working in parallel
+
+Several sessions may run at once. Before starting a step, claim it: change its box to `[~]` with your start time
+(CT), commit only PORTFOLIO_PLAN.md, and push. If the push is rejected, pull and re-read: someone else may have
+claimed it. A claim older than 5 hours is abandoned; you may take it over. Steps 9, 10 and 11 can run in parallel:
+10 and 11 only ADD new files (new pages, new JS/CSS/JSON, new Python modules) and must not edit existing pages,
+`site/assets/site.css` or `site/assets/common.js`. Step 12 starts only after 9, 10 and 11 are all `[x]`.
+Pull and rebase before every push. pytest in decision-desk/ must pass before every push.
+
+### Steps
+
+- [~] 9 Redesign (claimed 2026-12-12 11:35 CT by the live chat session) (Newsroom). New visual identity for every existing page: a wordmark, Google Fonts (a news serif
+      for headlines, a clean sans for UI and numbers), white page, near-black ink, one red accent, one secondary
+      ink for charts; hairline rules instead of bordered cards; a masthead-style header and a real footer. Must not
+      look like a template. Keep every number and claim; keep light/dark. Update chart colours in the page scripts.
+- [ ] 10 Chicago simulator (`site/simulator.html`, `site/assets/sim.js`, `site/data/chicago_sim.json`). Export
+      from `portfolio/chicago_model.py` everything needed to rerun the Monte Carlo in the browser (means, loadings,
+      undecided allocation, ballot-access odds, runoff transfers, ward profiles). Features: (a) **Pull a random
+      simulation**: one simulated February night, ward map of the leader, first-round shares, and the April runoff if
+      there is one; (b) **Your scenario**: sliders for each major candidate's decided share and the undecided
+      share, a Johnson-on-ballot toggle, rerun 10,000 sims in a Web Worker, show win/runoff odds vs. the official
+      forecast. Validate: with default inputs the JS odds match the Python output within Monte Carlo error; add a
+      Python test or a node script that checks this. Must work on a phone. Also make an embeddable version
+      (`embed/chicago-sim.html`: no site chrome, resizes to its content), since Silver Bulletin publishes on
+      Substack and embeds interactives.
+- [ ] 11 AI data center power tool (`site/datacenter.html`, `site/assets/datacenter.js`, `site/data/datacenter.json`
+      built by a new `portfolio/datacenter.py`). Reader picks a campus size (MW of IT load) or a named real project,
+      a PUE, a load factor and a grid region/utility; tool shows annual energy, equivalent households, share of that
+      utility's or state's annual sales, and how much solar, wind, storage or gas capacity it takes to supply it
+      (capacity factors), with every constant sourced (EIA-861 sales, EIA household consumption, EIA capacity
+      factors, LBNL 2024 data center report) and listed under the tool. Plain-English caveats (bill impact depends
+      on rate design; do not claim a bill number unless it is a clearly labelled scenario). Embeddable version too
+      (`embed/datacenter.html`). This is Anthony's professional domain (he originates power projects for utilities),
+      so the framing should read like someone who knows load, capacity and energy are different things.
+- [ ] 12 Integrate: nav and home page feature the two tools first (home leads with tools, then forecasts); apply
+      the step-9 design to the step-10/11 pages; update projects copy, `ai_note.md` and DECISIONS.md.
+- [ ] 13 Move to `AnthonyAnchovy/AnthonyAnchovy.github.io`: try add_repo (push). If the repo doesn't exist yet,
+      skip this step and say so. If it does: copy the built site there (site root = repo root), add a README
+      linking the code repo, and set the bot repo's daily Action to also push rebuilt `data/` into it (needs a token:
+      if that can't be done without a secret, document the one-time setup in the README instead). Keep the bot repo's
+      own Pages workflow working too.
+- [ ] 14 Verify with a fresh agent (numbers, phone layout, light/dark, embeds, no secrets); fix; send Anthony the
+      final link, what changed, and an updated application email draft.
