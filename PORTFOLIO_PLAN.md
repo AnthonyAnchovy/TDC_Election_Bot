@@ -141,3 +141,39 @@ Parallel rules as in round 2. Step 15 owns `site.css` and `common.js`; 16 owns `
       simulator charts, "copy link" on each chart, consistent hover cards.
 - [ ] 20 Verify with a fresh agent (numbers, phone layout, light/dark, embeds, no secrets); fix; send Anthony the final
       link, what changed, the Datawrapper setup clicks, and an updated application email draft.
+
+## Round 4 (Anthony, Dec 12, 13:12 CT)
+
+Anthony: more visuals, like the forecast sites, not just widgets, numbers and words; generate what can be generated
+and use placeholder images he will replace; technically impressive; take the forecast sites' approach and make it
+more useful, interactive and fun; maximally accessible to people new to forecasts; use his resume.
+
+Rules for this round: no photos of real people are downloaded or embedded. Candidates get placeholder portraits
+(initials in their colour) in `site/img/candidates/<KEY>.svg`, listed in `site/img/README.md` for Anthony to replace
+with photos he has rights to; same for his headshot (`site/img/anthony.svg`). Every playful piece must show real
+model output, never invented numbers. Plain language first; jargon gets a hover/tap definition. Keyboard and
+screen-reader access and `prefers-reduced-motion` respected everywhere. Parallel rules as before; 19 and 20 from
+round 3 still stand, and step 20 (verification) runs last, after this round.
+
+- [~] 21 (claimed 2026-12-12 13:20 CT by the live chat session) Visual assets: original SVG illustrations drawn in
+      code (a Chicago skyline header for the Chicago pages, a data center and transmission scene for the tool, a
+      pitch for the World Cup page, small spot illustrations for the home page cards); placeholder portraits; a
+      shared glossary tooltip helper (`P.term`) and glossary data.
+- [~] 22 (claimed 2026-12-12 13:20 CT by the live chat session) "How the forecast works" for newcomers
+      (`site/learn.html`): "What does 68% mean?" in pictures (100 people, a weather-forecast analogy); an animation
+      that drops 10,000 real simulated elections (from sim.js, official inputs) into piles by winner, with
+      play/pause and a reduced-motion fallback; the steps of the model as an illustrated flow; linked from the
+      Chicago pages and the home page.
+- [ ] 23 "Find your ward": pick a Chicago neighborhood (community area) or ward, or click the map, and get a
+      plain-language card: who leads there and how often, the 2023 result, and the ward's bloc. Build the
+      community-area-to-ward lookup once from the City of Chicago data portal (community areas, dataset igwz-8jzy,
+      area-weighted overlap with the ward shapes in the pack) into `portfolio/chicago/data/`, and export it with the
+      build. Lives on the Chicago forecast page and in the simulator.
+- [ ] 24 Election-night replay on the scorecard: a time slider and play button that replays the desk's 2026 calls in
+      order (from `midterm_scorecard.json` calls rows), filling a state map and a running count, with the misses
+      flagged when they happened and when they were retracted. Plain-language captions.
+- [ ] 25 A Senate seat chart (hemicycle) on the scorecard: 100 seats, held seats and the 35 contested ones, coloured
+      by result, hover for each seat; and a forecast seat-distribution chart beside it.
+- [~] 26 (claimed 2026-12-12 13:20 CT by the live chat session) About page (`site/about.html`) from Anthony's
+      resume: a career timeline (Zephyr, Acciona development, Acciona M&A, Invenergy), what he works on, projects,
+      education; no phone number or street address; placeholders where facts aren't confirmed. Link in nav.
