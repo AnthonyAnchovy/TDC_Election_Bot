@@ -1,0 +1,346 @@
+year,pollster,end,n,candidate,pct,undecided,election_day
+2019,Change Research,2019-02-23,706.0,Gery Chico,9.0,,2019-02-26
+2019,Change Research,2019-02-23,706.0,Bill Daley,14.0,,2019-02-26
+2019,Change Research,2019-02-23,706.0,Amara Enyia,4.0,,2019-02-26
+2019,Change Research,2019-02-23,706.0,Bob Fioretti,2.0,,2019-02-26
+2019,Change Research,2019-02-23,706.0,La Shawn Ford,1.0,,2019-02-26
+2019,Change Research,2019-02-23,706.0,Jerry Joyce,8.0,,2019-02-26
+2019,Change Research,2019-02-23,706.0,John Kozlar,0.0,,2019-02-26
+2019,Change Research,2019-02-23,706.0,Lori Lightfoot,14.0,,2019-02-26
+2019,Change Research,2019-02-23,706.0,Garry McCarthy,5.0,,2019-02-26
+2019,Change Research,2019-02-23,706.0,Susana Mendoza,10.0,,2019-02-26
+2019,Change Research,2019-02-23,706.0,Toni Preckwinkle,14.0,,2019-02-26
+2019,Change Research,2019-02-23,706.0,Neal Sales-Griffin,1.0,,2019-02-26
+2019,Change Research,2019-02-23,706.0,Paul Vallas,6.0,,2019-02-26
+2019,Change Research,2019-02-23,706.0,Willie Wilson,9.0,,2019-02-26
+2019,L2T Research & Survey,2019-02-21,8700.0,Bill Daley,10.16,64.17,2019-02-26
+2019,L2T Research & Survey,2019-02-21,8700.0,Susana Mendoza,6.29,64.17,2019-02-26
+2019,L2T Research & Survey,2019-02-21,8700.0,Toni Preckwinkle,8.64,64.17,2019-02-26
+2019,L2T Research & Survey,2019-02-21,8700.0,Paul Vallas,10.75,64.17,2019-02-26
+2019,Joyce campaign-sponsored poll,2019-02-15,,Gery Chico,11.0,,2019-02-26
+2019,Joyce campaign-sponsored poll,2019-02-15,,Bill Daley,11.0,,2019-02-26
+2019,Joyce campaign-sponsored poll,2019-02-15,,Jerry Joyce,10.0,,2019-02-26
+2019,Joyce campaign-sponsored poll,2019-02-15,,Lori Lightfoot,18.0,,2019-02-26
+2019,Joyce campaign-sponsored poll,2019-02-15,,Susana Mendoza,11.0,,2019-02-26
+2019,Joyce campaign-sponsored poll,2019-02-15,,Toni Preckwinkle,14.0,,2019-02-26
+2019,Joyce campaign-sponsored poll,2019-02-15,,Willie Wilson,12.0,,2019-02-26
+2019,Independent poll,2019-02-14,,Gery Chico,14.0,,2019-02-26
+2019,Independent poll,2019-02-14,,Bill Daley,15.0,,2019-02-26
+2019,Independent poll,2019-02-14,,Lori Lightfoot,14.0,,2019-02-26
+2019,Independent poll,2019-02-14,,Susana Mendoza,10.0,,2019-02-26
+2019,Independent poll,2019-02-14,,Toni Preckwinkle,12.0,,2019-02-26
+2019,Mason Dixon,2019-02-13,,Gery Chico,9.0,19.0,2019-02-26
+2019,Mason Dixon,2019-02-13,,Bill Daley,13.0,19.0,2019-02-26
+2019,Mason Dixon,2019-02-13,,Amara Enyia,7.0,19.0,2019-02-26
+2019,Mason Dixon,2019-02-13,,Bob Fioretti,1.0,19.0,2019-02-26
+2019,Mason Dixon,2019-02-13,,La Shawn Ford,1.0,19.0,2019-02-26
+2019,Mason Dixon,2019-02-13,,Jerry Joyce,4.0,19.0,2019-02-26
+2019,Mason Dixon,2019-02-13,,John Kozlar,0.0,19.0,2019-02-26
+2019,Mason Dixon,2019-02-13,,Lori Lightfoot,10.0,19.0,2019-02-26
+2019,Mason Dixon,2019-02-13,,Garry McCarthy,3.0,19.0,2019-02-26
+2019,Mason Dixon,2019-02-13,,Susana Mendoza,12.0,19.0,2019-02-26
+2019,Mason Dixon,2019-02-13,,Toni Preckwinkle,14.0,19.0,2019-02-26
+2019,Mason Dixon,2019-02-13,,Neal Sales-Griffin,1.0,19.0,2019-02-26
+2019,Mason Dixon,2019-02-13,,Paul Vallas,2.0,19.0,2019-02-26
+2019,Mason Dixon,2019-02-13,,Willie Wilson,4.0,19.0,2019-02-26
+2019,Tulchin Research,2019-02-10,500.0,Gery Chico,5.0,13.0,2019-02-26
+2019,Tulchin Research,2019-02-10,500.0,Bill Daley,10.0,13.0,2019-02-26
+2019,Tulchin Research,2019-02-10,500.0,Amara Enyia,8.0,13.0,2019-02-26
+2019,Tulchin Research,2019-02-10,500.0,La Shawn Ford,1.0,13.0,2019-02-26
+2019,Tulchin Research,2019-02-10,500.0,Lori Lightfoot,9.0,13.0,2019-02-26
+2019,Tulchin Research,2019-02-10,500.0,Garry McCarthy,5.0,13.0,2019-02-26
+2019,Tulchin Research,2019-02-10,500.0,Susana Mendoza,10.0,13.0,2019-02-26
+2019,Tulchin Research,2019-02-10,500.0,Toni Preckwinkle,21.0,13.0,2019-02-26
+2019,Tulchin Research,2019-02-10,500.0,Paul Vallas,7.0,13.0,2019-02-26
+2019,Tulchin Research,2019-02-10,500.0,Willie Wilson,11.0,13.0,2019-02-26
+2019,Ogden & Fry,2019-02-09,716.0,Gery Chico,7.1,25.6,2019-02-26
+2019,Ogden & Fry,2019-02-09,716.0,Bill Daley,11.9,25.6,2019-02-26
+2019,Ogden & Fry,2019-02-09,716.0,Susana Mendoza,5.7,25.6,2019-02-26
+2019,Ogden & Fry,2019-02-09,716.0,Toni Preckwinkle,16.1,25.6,2019-02-26
+2019,Ogden & Fry,2019-02-09,716.0,Willie Wilson,13.3,25.6,2019-02-26
+2019,Victory Research,2019-01-29,801.0,Gery Chico,8.4,16.1,2019-02-26
+2019,Victory Research,2019-01-29,801.0,Bill Daley,13.9,16.1,2019-02-26
+2019,Victory Research,2019-01-29,801.0,Amara Enyia,2.0,16.1,2019-02-26
+2019,Victory Research,2019-01-29,801.0,Bob Fioretti,6.1,16.1,2019-02-26
+2019,Victory Research,2019-01-29,801.0,La Shawn Ford,1.1,16.1,2019-02-26
+2019,Victory Research,2019-01-29,801.0,Jerry Joyce,1.0,16.1,2019-02-26
+2019,Victory Research,2019-01-29,801.0,John Kozlar,0.5,16.1,2019-02-26
+2019,Victory Research,2019-01-29,801.0,Lori Lightfoot,4.1,16.1,2019-02-26
+2019,Victory Research,2019-01-29,801.0,Garry McCarthy,5.1,16.1,2019-02-26
+2019,Victory Research,2019-01-29,801.0,Susana Mendoza,12.4,16.1,2019-02-26
+2019,Victory Research,2019-01-29,801.0,Toni Preckwinkle,11.5,16.1,2019-02-26
+2019,Victory Research,2019-01-29,801.0,Neal Sales-Griffin,0.0,16.1,2019-02-26
+2019,Victory Research,2019-01-29,801.0,Paul Vallas,5.6,16.1,2019-02-26
+2019,Victory Research,2019-01-29,801.0,Willie Wilson,12.2,16.1,2019-02-26
+2019,We Ask America,2019-01-23,644.0,Dorothy Brown Cook,4.0,,2019-02-26
+2019,We Ask America,2019-01-23,644.0,Gery Chico,9.3,,2019-02-26
+2019,We Ask America,2019-01-23,644.0,Bill Daley,12.1,,2019-02-26
+2019,We Ask America,2019-01-23,644.0,Amara Enyia,3.1,,2019-02-26
+2019,We Ask America,2019-01-23,644.0,Bob Fioretti,0.9,,2019-02-26
+2019,We Ask America,2019-01-23,644.0,La Shawn Ford,1.2,,2019-02-26
+2019,We Ask America,2019-01-23,644.0,Jerry Joyce,0.9,,2019-02-26
+2019,We Ask America,2019-01-23,644.0,John Kozlar,0.6,,2019-02-26
+2019,We Ask America,2019-01-23,644.0,Lori Lightfoot,2.8,,2019-02-26
+2019,We Ask America,2019-01-23,644.0,Garry McCarthy,3.7,,2019-02-26
+2019,We Ask America,2019-01-23,644.0,Susana Mendoza,8.7,,2019-02-26
+2019,We Ask America,2019-01-23,644.0,Toni Preckwinkle,12.7,,2019-02-26
+2019,We Ask America,2019-01-23,644.0,Neal Sales-Griffin,0.0,,2019-02-26
+2019,We Ask America,2019-01-23,644.0,Paul Vallas,4.3,,2019-02-26
+2019,We Ask America,2019-01-23,644.0,Willie Wilson,9.0,,2019-02-26
+2019,David Binder Research,2019-01-21,500.0,Gery Chico,4.0,34.0,2019-02-26
+2019,David Binder Research,2019-01-21,500.0,Bill Daley,9.0,34.0,2019-02-26
+2019,David Binder Research,2019-01-21,500.0,Amara Enyia,5.0,34.0,2019-02-26
+2019,David Binder Research,2019-01-21,500.0,Lori Lightfoot,5.0,34.0,2019-02-26
+2019,David Binder Research,2019-01-21,500.0,Garry McCarthy,4.0,34.0,2019-02-26
+2019,David Binder Research,2019-01-21,500.0,Susana Mendoza,9.0,34.0,2019-02-26
+2019,David Binder Research,2019-01-21,500.0,Toni Preckwinkle,15.0,34.0,2019-02-26
+2019,David Binder Research,2019-01-21,500.0,Paul Vallas,4.0,34.0,2019-02-26
+2019,David Binder Research,2019-01-21,500.0,Willie Wilson,6.0,34.0,2019-02-26
+2019,Global Strategy Group,2019-01-15,600.0,Bill Daley,9.0,,2019-02-26
+2019,Global Strategy Group,2019-01-15,600.0,Susana Mendoza,11.0,,2019-02-26
+2019,Global Strategy Group,2019-01-15,600.0,Toni Preckwinkle,11.0,,2019-02-26
+2019,David Binder Research,2018-12-16,500.0,Gery Chico,1.0,19.0,2019-02-26
+2019,David Binder Research,2018-12-16,500.0,Bill Daley,10.0,19.0,2019-02-26
+2019,David Binder Research,2018-12-16,500.0,Amara Enyia,6.0,19.0,2019-02-26
+2019,David Binder Research,2018-12-16,500.0,Lori Lightfoot,5.0,19.0,2019-02-26
+2019,David Binder Research,2018-12-16,500.0,Garry McCarthy,6.0,19.0,2019-02-26
+2019,David Binder Research,2018-12-16,500.0,Susana Mendoza,11.0,19.0,2019-02-26
+2019,David Binder Research,2018-12-16,500.0,Toni Preckwinkle,24.0,19.0,2019-02-26
+2019,David Binder Research,2018-12-16,500.0,Paul Vallas,7.0,19.0,2019-02-26
+2019,David Binder Research,2018-12-16,500.0,Willie Wilson,6.0,19.0,2019-02-26
+2019,Lake Research Partners,2018-12-16,600.0,Dorothy Brown Cook,4.0,19.0,2019-02-26
+2019,Lake Research Partners,2018-12-16,600.0,Gery Chico,5.0,19.0,2019-02-26
+2019,Lake Research Partners,2018-12-16,600.0,Bill Daley,10.0,19.0,2019-02-26
+2019,Lake Research Partners,2018-12-16,600.0,Amara Enyia,7.0,19.0,2019-02-26
+2019,Lake Research Partners,2018-12-16,600.0,Bob Fioretti,1.0,19.0,2019-02-26
+2019,Lake Research Partners,2018-12-16,600.0,La Shawn Ford,1.0,19.0,2019-02-26
+2019,Lake Research Partners,2018-12-16,600.0,Lori Lightfoot,5.0,19.0,2019-02-26
+2019,Lake Research Partners,2018-12-16,600.0,Garry McCarthy,7.0,19.0,2019-02-26
+2019,Lake Research Partners,2018-12-16,600.0,Susana Mendoza,12.0,19.0,2019-02-26
+2019,Lake Research Partners,2018-12-16,600.0,Toni Preckwinkle,18.0,19.0,2019-02-26
+2019,Lake Research Partners,2018-12-16,600.0,Paul Vallas,6.0,19.0,2019-02-26
+2019,Lake Research Partners,2018-12-16,600.0,Willie Wilson,6.0,19.0,2019-02-26
+2019,Tulchin Research,2018-12-16,600.0,Gery Chico,3.0,19.0,2019-02-26
+2019,Tulchin Research,2018-12-16,600.0,Bill Daley,10.0,19.0,2019-02-26
+2019,Tulchin Research,2018-12-16,600.0,Amara Enyia,6.0,19.0,2019-02-26
+2019,Tulchin Research,2018-12-16,600.0,La Shawn Ford,2.0,19.0,2019-02-26
+2019,Tulchin Research,2018-12-16,600.0,Lori Lightfoot,3.0,19.0,2019-02-26
+2019,Tulchin Research,2018-12-16,600.0,Garry McCarthy,8.0,19.0,2019-02-26
+2019,Tulchin Research,2018-12-16,600.0,Susana Mendoza,12.0,19.0,2019-02-26
+2019,Tulchin Research,2018-12-16,600.0,Toni Preckwinkle,22.0,19.0,2019-02-26
+2019,Tulchin Research,2018-12-16,600.0,Paul Vallas,10.0,19.0,2019-02-26
+2019,Tulchin Research,2018-12-16,600.0,Willie Wilson,7.0,19.0,2019-02-26
+2019,ALG Research,2018-12-09,600.0,Dorothy Brown Cook,6.0,,2019-02-26
+2019,ALG Research,2018-12-09,600.0,Gery Chico,3.0,,2019-02-26
+2019,ALG Research,2018-12-09,600.0,Bill Daley,9.0,,2019-02-26
+2019,ALG Research,2018-12-09,600.0,Amara Enyia,5.0,,2019-02-26
+2019,ALG Research,2018-12-09,600.0,Lori Lightfoot,4.0,,2019-02-26
+2019,ALG Research,2018-12-09,600.0,Garry McCarthy,7.0,,2019-02-26
+2019,ALG Research,2018-12-09,600.0,Susana Mendoza,16.0,,2019-02-26
+2019,ALG Research,2018-12-09,600.0,Toni Preckwinkle,21.0,,2019-02-26
+2019,ALG Research,2018-12-09,600.0,Paul Vallas,6.0,,2019-02-26
+2019,ALG Research,2018-12-09,600.0,Willie Wilson,8.0,,2019-02-26
+2019,ALG Research,2018-12-09,600.0,Dorothy Brown Cook,4.0,,2019-02-26
+2019,ALG Research,2018-12-09,600.0,Gery Chico,4.0,,2019-02-26
+2019,ALG Research,2018-12-09,600.0,Bill Daley,12.0,,2019-02-26
+2019,ALG Research,2018-12-09,600.0,Amara Enyia,4.0,,2019-02-26
+2019,ALG Research,2018-12-09,600.0,Lori Lightfoot,3.0,,2019-02-26
+2019,ALG Research,2018-12-09,600.0,Garry McCarthy,6.0,,2019-02-26
+2019,ALG Research,2018-12-09,600.0,Susana Mendoza,20.0,,2019-02-26
+2019,ALG Research,2018-12-09,600.0,Toni Preckwinkle,22.0,,2019-02-26
+2019,ALG Research,2018-12-09,600.0,Willie Wilson,7.0,,2019-02-26
+2019,Global Strategy Group,2018-11-11,,Bill Daley,16.0,,2019-02-26
+2019,Global Strategy Group,2018-11-11,,Garry McCarthy,8.0,,2019-02-26
+2019,Global Strategy Group,2018-11-11,,Susana Mendoza,24.0,,2019-02-26
+2019,Global Strategy Group,2018-11-11,,Toni Preckwinkle,19.0,,2019-02-26
+2019,Global Strategy Group,2018-11-11,,Paul Vallas,7.0,,2019-02-26
+2019,Global Strategy Group,2018-11-11,,Willie Wilson,9.0,,2019-02-26
+2019,Global Strategy Group,2018-11-11,,Bill Daley,9.0,,2019-02-26
+2019,Global Strategy Group,2018-11-11,,Garry McCarthy,7.0,,2019-02-26
+2019,Global Strategy Group,2018-11-11,,Susana Mendoza,13.0,,2019-02-26
+2019,Global Strategy Group,2018-11-11,,Toni Preckwinkle,15.0,,2019-02-26
+2019,Global Strategy Group,2018-11-11,,Paul Vallas,6.0,,2019-02-26
+2019,Global Strategy Group,2018-11-11,,Willie Wilson,8.0,,2019-02-26
+2023,Victory Research,2023-02-26,806.0,Chuy García,15.6,,2023-02-28
+2023,Victory Research,2023-02-26,806.0,Brandon Johnson,20.2,,2023-02-28
+2023,Victory Research,2023-02-26,806.0,Lori Lightfoot,18.7,,2023-02-28
+2023,Victory Research,2023-02-26,806.0,Paul Vallas,26.8,,2023-02-28
+2023,Victory Research,2023-02-26,806.0,Willie Wilson,11.4,,2023-02-28
+2023,1983 Labs,2023-02-25,1458.0,Kam Buckner,3.39,,2023-02-28
+2023,1983 Labs,2023-02-25,1458.0,Chuy García,15.85,,2023-02-28
+2023,1983 Labs,2023-02-25,1458.0,Ja'Mal Green,4.87,,2023-02-28
+2023,1983 Labs,2023-02-25,1458.0,Brandon Johnson,14.49,,2023-02-28
+2023,1983 Labs,2023-02-25,1458.0,Sophia King,5.76,,2023-02-28
+2023,1983 Labs,2023-02-25,1458.0,Lori Lightfoot,17.97,,2023-02-28
+2023,1983 Labs,2023-02-25,1458.0,Roderick Sawyer,0.58,,2023-02-28
+2023,1983 Labs,2023-02-25,1458.0,Paul Vallas,23.91,,2023-02-28
+2023,1983 Labs,2023-02-25,1458.0,Willie Wilson,11.88,,2023-02-28
+2023,M3 Strategies,2023-02-21,416.0,Chuy García,11.6,14.0,2023-02-28
+2023,M3 Strategies,2023-02-21,416.0,Brandon Johnson,18.0,14.0,2023-02-28
+2023,M3 Strategies,2023-02-21,416.0,Lori Lightfoot,13.6,14.0,2023-02-28
+2023,M3 Strategies,2023-02-21,416.0,Paul Vallas,32.0,14.0,2023-02-28
+2023,Victory Research,2023-02-15,806.0,Kam Buckner,0.7,12.5,2023-02-28
+2023,Victory Research,2023-02-15,806.0,Chuy García,13.8,12.5,2023-02-28
+2023,Victory Research,2023-02-15,806.0,Ja'Mal Green,0.7,12.5,2023-02-28
+2023,Victory Research,2023-02-15,806.0,Brandon Johnson,16.1,12.5,2023-02-28
+2023,Victory Research,2023-02-15,806.0,Sophia King,3.6,12.5,2023-02-28
+2023,Victory Research,2023-02-15,806.0,Lori Lightfoot,17.1,12.5,2023-02-28
+2023,Victory Research,2023-02-15,806.0,Roderick Sawyer,0.7,12.5,2023-02-28
+2023,Victory Research,2023-02-15,806.0,Paul Vallas,22.8,12.5,2023-02-28
+2023,Victory Research,2023-02-15,806.0,Willie Wilson,11.8,12.5,2023-02-28
+2023,1983 Labs,2023-02-13,988.0,Kam Buckner,4.52,21.93,2023-02-28
+2023,1983 Labs,2023-02-13,988.0,Chuy García,9.93,21.93,2023-02-28
+2023,1983 Labs,2023-02-13,988.0,Ja'Mal Green,6.95,21.93,2023-02-28
+2023,1983 Labs,2023-02-13,988.0,Brandon Johnson,7.42,21.93,2023-02-28
+2023,1983 Labs,2023-02-13,988.0,Sophia King,5.03,21.93,2023-02-28
+2023,1983 Labs,2023-02-13,988.0,Lori Lightfoot,14.83,21.93,2023-02-28
+2023,1983 Labs,2023-02-13,988.0,Roderick Sawyer,1.43,21.93,2023-02-28
+2023,1983 Labs,2023-02-13,988.0,Paul Vallas,13.28,21.93,2023-02-28
+2023,1983 Labs,2023-02-13,988.0,Willie Wilson,12.12,21.93,2023-02-28
+2023,BSP Research,2023-02-10,643.0,Kam Buckner,4.0,20.0,2023-02-28
+2023,BSP Research,2023-02-10,643.0,Chuy García,17.0,20.0,2023-02-28
+2023,BSP Research,2023-02-10,643.0,Ja'Mal Green,6.0,20.0,2023-02-28
+2023,BSP Research,2023-02-10,643.0,Brandon Johnson,9.0,20.0,2023-02-28
+2023,BSP Research,2023-02-10,643.0,Sophia King,5.0,20.0,2023-02-28
+2023,BSP Research,2023-02-10,643.0,Lori Lightfoot,14.0,20.0,2023-02-28
+2023,BSP Research,2023-02-10,643.0,Roderick Sawyer,3.0,20.0,2023-02-28
+2023,BSP Research,2023-02-10,643.0,Paul Vallas,19.0,20.0,2023-02-28
+2023,BSP Research,2023-02-10,643.0,Willie Wilson,12.0,20.0,2023-02-28
+2023,M3 Strategies,2023-02-08,722.0,Chuy García,13.2,11.0,2023-02-28
+2023,M3 Strategies,2023-02-08,722.0,Brandon Johnson,16.5,11.0,2023-02-28
+2023,M3 Strategies,2023-02-08,722.0,Lori Lightfoot,16.6,11.0,2023-02-28
+2023,M3 Strategies,2023-02-08,722.0,Paul Vallas,31.0,11.0,2023-02-28
+2023,GBAO,2023-02-07,501.0,Chuy García,13.0,7.0,2023-02-28
+2023,GBAO,2023-02-07,501.0,Brandon Johnson,15.0,7.0,2023-02-28
+2023,GBAO,2023-02-07,501.0,Lori Lightfoot,24.0,7.0,2023-02-28
+2023,GBAO,2023-02-07,501.0,Paul Vallas,20.0,7.0,2023-02-28
+2023,GBAO,2023-02-07,501.0,Willie Wilson,14.0,7.0,2023-02-28
+2023,Mason–Dixon,2023-02-03,625.0,Kam Buckner,1.0,18.0,2023-02-28
+2023,Mason–Dixon,2023-02-03,625.0,Chuy García,20.0,18.0,2023-02-28
+2023,Mason–Dixon,2023-02-03,625.0,Ja'Mal Green,2.0,18.0,2023-02-28
+2023,Mason–Dixon,2023-02-03,625.0,Brandon Johnson,11.0,18.0,2023-02-28
+2023,Mason–Dixon,2023-02-03,625.0,Sophia King,1.0,18.0,2023-02-28
+2023,Mason–Dixon,2023-02-03,625.0,Lori Lightfoot,17.0,18.0,2023-02-28
+2023,Mason–Dixon,2023-02-03,625.0,Roderick Sawyer,0.0,18.0,2023-02-28
+2023,Mason–Dixon,2023-02-03,625.0,Paul Vallas,18.0,18.0,2023-02-28
+2023,Mason–Dixon,2023-02-03,625.0,Willie Wilson,12.0,18.0,2023-02-28
+2023,Lake Research Partners,2023-02-02,600.0,Kam Buckner,1.0,16.0,2023-02-28
+2023,Lake Research Partners,2023-02-02,600.0,Chuy García,11.0,16.0,2023-02-28
+2023,Lake Research Partners,2023-02-02,600.0,Brandon Johnson,15.0,16.0,2023-02-28
+2023,Lake Research Partners,2023-02-02,600.0,Sophia King,2.0,16.0,2023-02-28
+2023,Lake Research Partners,2023-02-02,600.0,Lori Lightfoot,16.0,16.0,2023-02-28
+2023,Lake Research Partners,2023-02-02,600.0,Paul Vallas,24.0,16.0,2023-02-28
+2023,Lake Research Partners,2023-02-02,600.0,Willie Wilson,10.0,16.0,2023-02-28
+2023,IZQ Strategies,2023-02-02,1040.0,Kam Buckner,5.0,16.0,2023-02-28
+2023,IZQ Strategies,2023-02-02,1040.0,Chuy García,12.0,16.0,2023-02-28
+2023,IZQ Strategies,2023-02-02,1040.0,Ja'Mal Green,2.0,16.0,2023-02-28
+2023,IZQ Strategies,2023-02-02,1040.0,Brandon Johnson,15.0,16.0,2023-02-28
+2023,IZQ Strategies,2023-02-02,1040.0,Sophia King,2.0,16.0,2023-02-28
+2023,IZQ Strategies,2023-02-02,1040.0,Lori Lightfoot,12.0,16.0,2023-02-28
+2023,IZQ Strategies,2023-02-02,1040.0,Roderick Sawyer,1.0,16.0,2023-02-28
+2023,IZQ Strategies,2023-02-02,1040.0,Paul Vallas,25.0,16.0,2023-02-28
+2023,IZQ Strategies,2023-02-02,1040.0,Willie Wilson,11.0,16.0,2023-02-28
+2023,Cor Strategies,2023-01-30,614.0,Kam Buckner,1.0,20.0,2023-02-28
+2023,Cor Strategies,2023-01-30,614.0,Chuy García,13.0,20.0,2023-02-28
+2023,Cor Strategies,2023-01-30,614.0,Ja'Mal Green,3.0,20.0,2023-02-28
+2023,Cor Strategies,2023-01-30,614.0,Brandon Johnson,7.0,20.0,2023-02-28
+2023,Cor Strategies,2023-01-30,614.0,Sophia King,3.0,20.0,2023-02-28
+2023,Cor Strategies,2023-01-30,614.0,Lori Lightfoot,23.0,20.0,2023-02-28
+2023,Cor Strategies,2023-01-30,614.0,Roderick Sawyer,1.0,20.0,2023-02-28
+2023,Cor Strategies,2023-01-30,614.0,Paul Vallas,21.0,20.0,2023-02-28
+2023,Cor Strategies,2023-01-30,614.0,Willie Wilson,8.0,20.0,2023-02-28
+2023,1983 Labs,2023-01-27,554.0,Kam Buckner,6.07,21.92,2023-02-28
+2023,1983 Labs,2023-01-27,554.0,Chuy García,7.46,21.92,2023-02-28
+2023,1983 Labs,2023-01-27,554.0,Ja'Mal Green,5.97,21.92,2023-02-28
+2023,1983 Labs,2023-01-27,554.0,Brandon Johnson,9.36,21.92,2023-02-28
+2023,1983 Labs,2023-01-27,554.0,Sophia King,6.17,21.92,2023-02-28
+2023,1983 Labs,2023-01-27,554.0,Lori Lightfoot,16.28,21.92,2023-02-28
+2023,1983 Labs,2023-01-27,554.0,Roderick Sawyer,1.34,21.92,2023-02-28
+2023,1983 Labs,2023-01-27,554.0,Paul Vallas,10.23,21.92,2023-02-28
+2023,1983 Labs,2023-01-27,554.0,Willie Wilson,13.86,21.92,2023-02-28
+2023,Victory Research,2023-01-25,806.0,Kam Buckner,0.7,12.2,2023-02-28
+2023,Victory Research,2023-01-25,806.0,Chuy García,16.6,12.2,2023-02-28
+2023,Victory Research,2023-01-25,806.0,Ja'Mal Green,0.9,12.2,2023-02-28
+2023,Victory Research,2023-01-25,806.0,Brandon Johnson,15.5,12.2,2023-02-28
+2023,Victory Research,2023-01-25,806.0,Sophia King,3.1,12.2,2023-02-28
+2023,Victory Research,2023-01-25,806.0,Lori Lightfoot,19.2,12.2,2023-02-28
+2023,Victory Research,2023-01-25,806.0,Roderick Sawyer,0.6,12.2,2023-02-28
+2023,Victory Research,2023-01-25,806.0,Paul Vallas,19.5,12.2,2023-02-28
+2023,Victory Research,2023-01-25,806.0,Willie Wilson,11.7,12.2,2023-02-28
+2023,1983 Labs,2023-01-24,554.0,Kam Buckner,7.65,17.59,2023-02-28
+2023,1983 Labs,2023-01-24,554.0,Chuy García,6.66,17.59,2023-02-28
+2023,1983 Labs,2023-01-24,554.0,Ja'Mal Green,6.85,17.59,2023-02-28
+2023,1983 Labs,2023-01-24,554.0,Brandon Johnson,9.96,17.59,2023-02-28
+2023,1983 Labs,2023-01-24,554.0,Sophia King,5.61,17.59,2023-02-28
+2023,1983 Labs,2023-01-24,554.0,Lori Lightfoot,17.11,17.59,2023-02-28
+2023,1983 Labs,2023-01-24,554.0,Roderick Sawyer,1.57,17.59,2023-02-28
+2023,1983 Labs,2023-01-24,554.0,Paul Vallas,10.74,17.59,2023-02-28
+2023,1983 Labs,2023-01-24,554.0,Willie Wilson,14.77,17.59,2023-02-28
+2023,GBAO,2023-01-22,800.0,Kam Buckner,2.0,10.0,2023-02-28
+2023,GBAO,2023-01-22,800.0,Chuy García,18.0,10.0,2023-02-28
+2023,GBAO,2023-01-22,800.0,Brandon Johnson,9.0,10.0,2023-02-28
+2023,GBAO,2023-01-22,800.0,Sophia King,2.0,10.0,2023-02-28
+2023,GBAO,2023-01-22,800.0,Lori Lightfoot,25.0,10.0,2023-02-28
+2023,GBAO,2023-01-22,800.0,Paul Vallas,22.0,10.0,2023-02-28
+2023,GBAO,2023-01-22,800.0,Willie Wilson,11.0,10.0,2023-02-28
+2023,M3 Strategies,2023-01-17,531.0,Kam Buckner,2.3,20.0,2023-02-28
+2023,M3 Strategies,2023-01-17,531.0,Chuy García,19.0,20.0,2023-02-28
+2023,M3 Strategies,2023-01-17,531.0,Ja'Mal Green,1.3,20.0,2023-02-28
+2023,M3 Strategies,2023-01-17,531.0,Brandon Johnson,12.2,20.0,2023-02-28
+2023,M3 Strategies,2023-01-17,531.0,Sophia King,0.8,20.0,2023-02-28
+2023,M3 Strategies,2023-01-17,531.0,Lori Lightfoot,9.8,20.0,2023-02-28
+2023,M3 Strategies,2023-01-17,531.0,Roderick Sawyer,0.2,20.0,2023-02-28
+2023,M3 Strategies,2023-01-17,531.0,Paul Vallas,26.0,20.0,2023-02-28
+2023,M3 Strategies,2023-01-17,531.0,Willie Wilson,8.5,20.0,2023-02-28
+2023,Lester & Associates,2023-01-14,600.0,Kam Buckner,5.0,27.0,2023-02-28
+2023,Lester & Associates,2023-01-14,600.0,Chuy García,21.0,27.0,2023-02-28
+2023,Lester & Associates,2023-01-14,600.0,Ja'Mal Green,5.0,27.0,2023-02-28
+2023,Lester & Associates,2023-01-14,600.0,Brandon Johnson,8.0,27.0,2023-02-28
+2023,Lester & Associates,2023-01-14,600.0,Sophia King,8.0,27.0,2023-02-28
+2023,Lester & Associates,2023-01-14,600.0,Lori Lightfoot,15.0,27.0,2023-02-28
+2023,Lester & Associates,2023-01-14,600.0,Paul Vallas,10.0,27.0,2023-02-28
+2023,Lester & Associates,2023-01-14,600.0,Willie Wilson,5.0,27.0,2023-02-28
+2023,GBAO,2022-12-20,800.0,Kam Buckner,3.0,10.0,2023-02-28
+2023,GBAO,2022-12-20,800.0,Chuy García,35.0,10.0,2023-02-28
+2023,GBAO,2022-12-20,800.0,Brandon Johnson,4.0,10.0,2023-02-28
+2023,GBAO,2022-12-20,800.0,Sophia King,2.0,10.0,2023-02-28
+2023,GBAO,2022-12-20,800.0,Lori Lightfoot,24.0,10.0,2023-02-28
+2023,GBAO,2022-12-20,800.0,Paul Vallas,14.0,10.0,2023-02-28
+2023,GBAO,2022-12-20,800.0,Willie Wilson,8.0,10.0,2023-02-28
+2023,Impact Research,2022-12-15,1000.0,Chuy García,28.0,26.0,2023-02-28
+2023,Impact Research,2022-12-15,1000.0,Lori Lightfoot,21.0,26.0,2023-02-28
+2023,Impact Research,2022-12-15,1000.0,Paul Vallas,12.0,26.0,2023-02-28
+2023,Impact Research,2022-12-15,1000.0,Willie Wilson,13.0,26.0,2023-02-28
+2023,Polco,2022-12-14,1757.0,Kam Buckner,5.0,7.0,2023-02-28
+2023,Polco,2022-12-14,1757.0,Chuy García,25.0,7.0,2023-02-28
+2023,Polco,2022-12-14,1757.0,Ja'Mal Green,3.0,7.0,2023-02-28
+2023,Polco,2022-12-14,1757.0,Brandon Johnson,25.0,7.0,2023-02-28
+2023,Polco,2022-12-14,1757.0,Sophia King,3.0,7.0,2023-02-28
+2023,Polco,2022-12-14,1757.0,Lori Lightfoot,11.0,7.0,2023-02-28
+2023,Polco,2022-12-14,1757.0,Roderick Sawyer,2.0,7.0,2023-02-28
+2023,Polco,2022-12-14,1757.0,Paul Vallas,15.0,7.0,2023-02-28
+2023,Polco,2022-12-14,1757.0,Willie Wilson,3.0,7.0,2023-02-28
+2023,M3 Strategies,2022-12-13,440.0,Kam Buckner,1.4,19.1,2023-02-28
+2023,M3 Strategies,2022-12-13,440.0,Chuy García,27.6,19.1,2023-02-28
+2023,M3 Strategies,2022-12-13,440.0,Brandon Johnson,3.2,19.1,2023-02-28
+2023,M3 Strategies,2022-12-13,440.0,Sophia King,1.8,19.1,2023-02-28
+2023,M3 Strategies,2022-12-13,440.0,Lori Lightfoot,14.5,19.1,2023-02-28
+2023,M3 Strategies,2022-12-13,440.0,Paul Vallas,19.1,19.1,2023-02-28
+2023,M3 Strategies,2022-12-13,440.0,Willie Wilson,13.1,19.1,2023-02-28
+2023,Impact Research,2022-11-17,700.0,Chuy García,25.0,14.0,2023-02-28
+2023,Impact Research,2022-11-17,700.0,Lori Lightfoot,18.0,14.0,2023-02-28
+2023,Impact Research,2022-11-17,700.0,Paul Vallas,14.0,14.0,2023-02-28
+2023,Impact Research,2022-11-17,700.0,Willie Wilson,10.0,14.0,2023-02-28
+2023,Public Policy Polling,2022-10-27,616.0,Chuy García,14.0,25.0,2023-02-28
+2023,Public Policy Polling,2022-10-27,616.0,Brandon Johnson,3.0,25.0,2023-02-28
+2023,Public Policy Polling,2022-10-27,616.0,Sophia King,3.0,25.0,2023-02-28
+2023,Public Policy Polling,2022-10-27,616.0,Lori Lightfoot,22.0,25.0,2023-02-28
+2023,Public Policy Polling,2022-10-27,616.0,Raymond Lopez,7.0,25.0,2023-02-28
+2023,Public Policy Polling,2022-10-27,616.0,Paul Vallas,8.0,25.0,2023-02-28
+2023,Public Policy Polling,2022-10-27,616.0,Willie Wilson,12.0,25.0,2023-02-28
+2023,Bendixen & Amandi,2022-09-05,400.0,Chuy García,24.0,23.0,2023-02-28
+2023,Bendixen & Amandi,2022-09-05,400.0,Lori Lightfoot,25.0,23.0,2023-02-28
+2023,Bendixen & Amandi,2022-09-05,400.0,Paul Vallas,9.0,23.0,2023-02-28
+2023,Bendixen & Amandi,2022-09-05,400.0,Willie Wilson,13.0,23.0,2023-02-28
+2023,Ogden & Fry,2021-11-13,457.0,Lori Lightfoot,20.0,39.0,2023-02-28
+2023,Ogden & Fry,2021-11-13,457.0,Raymond Lopez,8.0,39.0,2023-02-28

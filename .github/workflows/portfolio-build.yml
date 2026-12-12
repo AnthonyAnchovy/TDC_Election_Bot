@@ -1,0 +1,32 @@
+# Rebuild the portfolio's forecast data once a day and commit it if anything changed.
+# The build is deterministic for a given date and inputs, so a quiet day only adds one timeline row.
+name: portfolio build
+
+on:
+  schedule:
+    - cron: "17 11 * * *"      # 11:17 UTC, early morning in Chicago
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: decision-desk
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy pandas pytest
+      - run: python -m pytest -q -p no:cacheprovider tests/test_portfolio_chicago.py
+      - run: python -m portfolio.build --today "$(TZ=America/Chicago date +%F)"
+      - name: Commit if the data changed
+        run: |
+          git config user.name "portfolio-build"
+          git config user.email "actions@users.noreply.github.com"
+          git add portfolio/site/data
+          git diff --cached --quiet || (git commit -m "Daily portfolio data rebuild" && git push)
