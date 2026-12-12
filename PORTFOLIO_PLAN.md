@@ -98,7 +98,7 @@ Pull and rebase before every push. pytest in decision-desk/ must pass before eve
       linking the code repo, and set the bot repo's daily Action to also push rebuilt `data/` into it (needs a token:
       if that can't be done without a secret, document the one-time setup in the README instead). Keep the bot repo's
       own Pages workflow working too.
-- [ ] 14 (moved: do it as step 20, after round 3) Verify with a fresh agent (numbers, phone layout, light/dark, embeds, no secrets); fix; send Anthony the
+- [-] 14 (moved to step 20; do not do it here) Verify with a fresh agent (numbers, phone layout, light/dark, embeds, no secrets); fix; send Anthony the
       final link, what changed, and an updated application email draft.
 
 ## Round 3 (Anthony, Dec 12, 12:10 CT)
