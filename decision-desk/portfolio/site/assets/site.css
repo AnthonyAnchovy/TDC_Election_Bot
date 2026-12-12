@@ -287,3 +287,34 @@ table.matrix th { text-align: center; }
 .newbie { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: var(--tint); padding: 12px 16px; margin: 28px 0 0; font: 500 15px/1.4 var(--sans); border-top: 2px solid var(--ink); }
 .newbie b { font-weight: 800; }
 .newbie a { font-weight: 700; color: var(--red); }
+
+/* Find your ward */
+.wf-form { margin: 0 0 12px; max-width: 760px; }
+.wf-label { display: block; font-weight: 700; margin-bottom: 6px; }
+.wf-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.wf-row input { flex: 1 1 260px; min-height: 44px; box-sizing: border-box; min-width: 0; font: inherit; font-size: 16px; padding: 9px 12px; border: 1px solid var(--axis); border-radius: 4px; background: var(--surface); color: var(--ink); }
+.wf-row input:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+.wf-hint { margin: 6px 0 0; }
+.wf-split-note, .wf-miss { margin: 10px 0; line-height: 1.5; }
+.wf-miss { color: var(--ink-2); }
+.wf-btn { font: 600 15px/1 var(--sans); min-height: 44px; padding: 0 18px; border: 1px solid var(--ink); background: var(--page); color: var(--ink); cursor: pointer; }
+.wf-btn:hover { background: var(--tint); }
+.wf-btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
+.wf-btn.primary:hover { filter: brightness(0.92); }
+.wf-btn:disabled { opacity: 0.6; cursor: progress; }
+.wf-chip { font: 600 13px/1 var(--sans); min-height: 34px; padding: 0 10px; margin: 2px 0; border: 1px solid var(--ink); background: var(--page); color: var(--ink); cursor: pointer; }
+.wf-chip:hover { background: var(--tint); }
+.wf-chip[aria-pressed="true"] { background: var(--ink); color: var(--page); }
+.wf-card { border: 1px solid var(--rule); border-top: 3px solid var(--ink); padding: 14px 16px 10px; max-width: 680px; background: var(--surface); }
+.wf-title { margin: 0; font-size: 22px; }
+.wf-sub { margin: 2px 0 10px; }
+.wf-big { font-size: 18px; line-height: 1.4; margin: 0 0 8px; }
+.wf-bar { display: flex; height: 14px; border-radius: 2px; overflow: hidden; }
+.wf-bar span { display: block; height: 100%; border-right: 1px solid var(--surface); }
+.wf-key { margin: 4px 0 12px; }
+.wf-facts { display: grid; grid-template-columns: 9em 1fr; gap: 6px 12px; margin: 0 0 10px; }
+.wf-facts dt { font-weight: 700; }
+.wf-facts dd { margin: 0; line-height: 1.45; }
+.wf-mine { background: var(--tint); padding: 8px 10px; margin: 0 0 10px; border-radius: 3px; }
+.wf-note { margin: 8px 0 0; }
+@media (max-width: 560px) { .wf-facts { grid-template-columns: 1fr; } .wf-facts dd { margin-bottom: 6px; } }

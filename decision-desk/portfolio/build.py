@@ -19,6 +19,7 @@ nothing new.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 from datetime import date
 from pathlib import Path
@@ -44,6 +45,28 @@ def wards_geojson() -> dict:
               "geometry": {"type": "MultiPolygon", "coordinates": [[ring] for ring in rings]}}
              for w, rings in sorted(parts.items(), key=lambda kv: int(kv[0]))]
     return {"type": "FeatureCollection", "features": feats}
+
+
+def places_lookup() -> dict:
+    """Community areas and wards for "Find your ward": each area's wards by share of its land, and each ward's
+    areas by share of the ward's land (from chicago/data/community_ward.csv, built by tools/fetch_community_areas.py)."""
+    with open(HERE / "chicago" / "data" / "community_ward.csv", encoding="utf-8", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    areas: dict[str, dict] = {}
+    wards: dict[str, list] = {}
+    for r in rows:
+        a = areas.setdefault(r["community_area"], {"num": int(r["area_num"]), "name": r["community_area"], "wards": []})
+        if float(r["share_of_area"]) >= 0.03:
+            a["wards"].append([int(r["ward"]), round(100 * float(r["share_of_area"]))])
+        if float(r["share_of_ward"]) >= 0.05:
+            wards.setdefault(str(int(r["ward"])), []).append([r["community_area"], round(100 * float(r["share_of_ward"]))])
+    for a in areas.values():
+        a["wards"].sort(key=lambda x: -x[1])
+    for v in wards.values():
+        v.sort(key=lambda x: -x[1])
+    return {"source": "City of Chicago data portal: community areas (igwz-8jzy) and wards (p293-wvbd), "
+                      "overlap by land area", "areas": sorted(areas.values(), key=lambda a: a["name"]),
+            "wards": dict(sorted(wards.items(), key=lambda kv: int(kv[0])))}
 
 
 def timeline_row(out: dict) -> dict:
@@ -78,6 +101,7 @@ def build_chicago(n_sims: int, today: date | None) -> dict:
     write("chicago_sim.json", chicago_sim.export(field=field, today=today))
     write("chicago_field.json", field)
     write("chicago_wards.geojson", wards_geojson())
+    write("chicago_places.json", places_lookup())
     tl_path = SITE_DATA / "chicago_timeline.json"
     rows = json.loads(tl_path.read_text(encoding="utf-8")) if tl_path.exists() else []
     rows = [r for r in rows if r["date"] != out["as_of"]] + [timeline_row(out)]

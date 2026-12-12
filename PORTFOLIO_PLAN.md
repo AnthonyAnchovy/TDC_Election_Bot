@@ -164,7 +164,7 @@ round 3 still stand, and step 20 (verification) runs last, after this round.
       that drops 10,000 real simulated elections (from sim.js, official inputs) into piles by winner, with
       play/pause and a reduced-motion fallback; the steps of the model as an illustrated flow; linked from the
       Chicago pages and the home page.
-- [ ] 23 "Find your ward": pick a Chicago neighborhood (community area) or ward, or click the map, and get a
+- [x] 23 (done 2026-12-12 by the live chat session; DECISIONS.md section 20) "Find your ward": pick a Chicago neighborhood (community area) or ward, or click the map, and get a
       plain-language card: who leads there and how often, the 2023 result, and the ward's bloc. Build the
       community-area-to-ward lookup once from the City of Chicago data portal (community areas, dataset igwz-8jzy,
       area-weighted overlap with the ward shapes in the pack) into `portfolio/chicago/data/`, and export it with the

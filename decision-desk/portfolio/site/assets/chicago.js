@@ -4,10 +4,10 @@
   // colour follows the candidate, never the rank: seven fixed slots, everyone else grey
   const SLOT = { GIANNOULIAS: "--s1", MENDOZA: "--s2", JOHNSON: "--s3", WILSON: "--s4", PAPPAS: "--s5", QUIGLEY: "--s6", KELLY: "--s7" };
   const color = k => P.css(SLOT[k] || "--other");
-  let F, field, geo, timeline, SIMD, POLLS;
+  let F, field, geo, timeline, SIMD, POLLS, PLACES;
   try {
-    [F, field, geo, timeline, SIMD, POLLS] = await Promise.all([P.data("chicago_forecast.json"), P.data("chicago_field.json"),
-      P.data("chicago_wards.geojson"), P.data("chicago_timeline.json"), P.data("chicago_sim.json"), P.data("chicago_polls.json")]);
+    [F, field, geo, timeline, SIMD, POLLS, PLACES] = await Promise.all([P.data("chicago_forecast.json"), P.data("chicago_field.json"),
+      P.data("chicago_wards.geojson"), P.data("chicago_timeline.json"), P.data("chicago_sim.json"), P.data("chicago_polls.json"), P.data("chicago_places.json")]);
   } catch (e) { P.fail(document.querySelector("main"), e); return; }
   const C = F.candidates;
   const byKey = Object.fromEntries(C.map(c => [c.key, c]));
@@ -172,7 +172,7 @@
   const wardBy = Object.fromEntries(F.wards.map(w => [w.ward, w]));
   const mapOptions = [["lead", "Chance the leader leads"]].concat(
     C.filter(c => SLOT[c.key]).slice(0, 4).map(c => [c.key, c.short + "'s share"]));
-  let mapMode = "lead";
+  let mapMode = "lead", picked = null;
   P.segmented(document.getElementById("map-controls"), mapOptions, mapMode, k => { mapMode = k; map(); }, "Map view");
   function map() {
     const el = document.getElementById("map");
@@ -204,7 +204,12 @@
         P.showTip(ev, `Ward ${w.ward}`, rows, `${w.bloc}. Johnson won ${w.johnson_runoff_2023}% here in the 2023 runoff.`);
         d3.select(ev.currentTarget).attr("stroke", P.css("--ink")).attr("stroke-width", 2).raise();
       })
-      .on("pointerleave blur", ev => { P.hideTip(); d3.select(ev.currentTarget).attr("stroke", P.css("--surface")).attr("stroke-width", 1); });
+      .on("pointerleave blur", ev => { P.hideTip(); if (+ev.currentTarget.dataset.ward !== picked) d3.select(ev.currentTarget).attr("stroke", P.css("--surface")).attr("stroke-width", 1); })
+      .attr("data-ward", f => f.properties.ward).style("cursor", "pointer")
+      .attr("aria-label", f => `Ward ${f.properties.ward}. Press Enter for its card.`)
+      .on("click", (ev, f) => { finder.select(f.properties.ward, true); document.getElementById("your-ward").scrollIntoView({ behavior: "smooth", block: "start" }); })
+      .on("keydown", (ev, f) => { if (ev.key === "Enter") { ev.preventDefault(); finder.select(f.properties.ward, true); document.getElementById("your-ward").scrollIntoView({ block: "start" }); } });
+    if (picked) svg.select(`path[data-ward="${picked}"]`).attr("stroke", P.css("--ink")).attr("stroke-width", 2.5).raise();
     // continuous legend
     const [text, s, lo, hi] = scaleLabel;
     const lg = document.getElementById("map-legend"); lg.replaceChildren();
@@ -215,6 +220,10 @@
     [[0, lo], [150, hi]].forEach(([xx, v]) => { const t = document.createElementNS(ns, "text"); t.setAttribute("x", xx); t.setAttribute("y", 22); t.setAttribute("text-anchor", xx ? "end" : "start"); t.setAttribute("font-size", 11); t.setAttribute("fill", P.css("--ink-2")); t.textContent = v + "%"; ls.appendChild(t); });
     lg.appendChild(ls);
   }
+  const finder = P.wardFinder(document.getElementById("finder"), {
+    wards: F.wards, places: PLACES, geo, name: k => byKey[k].name, short: k => byKey[k].short, color,
+    onSelect: w => { picked = w; map(); history.replaceState(null, "", "#ward-" + w); } });
+  { const m = location.hash.match(/^#ward-(\d{1,2})$/); if (m) { finder.select(+m[1], true); requestAnimationFrame(() => document.getElementById("your-ward").scrollIntoView()); } }
   P.tableView(document.getElementById("map").parentElement, ["Ward", "Bloc", "Leader", "Chance leader is first", "Top median shares"],
     F.wards.map(w => [w.ward, w.bloc, byKey[w.leader].short, P.chance(w.p_leader),
       Object.entries(w.median_share).slice(0, 3).map(([k, v]) => `${byKey[k].short} ${v}%`).join(", ")]), "Show every ward as a table");

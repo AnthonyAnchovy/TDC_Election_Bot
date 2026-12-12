@@ -520,3 +520,19 @@ Page: `site/learn.html`, script `site/assets/learn.js`.
 - **Seat chart.** The 100-seat Senate as a hemicycle, the chamber graphic forecast sites use: seats not up in 2026
   faded, the 35 contested seats solid and ordered by margin, the forecast's misses outlined, hover or tab for each
   race. It assumes the 34 Democratic and allied seats not up, as the forecast did.
+
+## 20. Find your ward (2026-12-12, round 4)
+
+- **Why.** A citywide 68% means little to most readers; "what about where I live?" is the first question people ask
+  of an election map. The card answers it in plain words: who finishes first in the ward and how often (out of 100
+  simulated elections, with a bar), a typical result, the 2023 runoff there, and the ward's bloc and why that matters.
+- **Ways in.** Type a neighborhood or ward number, use your location, or click the map (forecast page and simulator).
+  Neighborhoods are the city's 77 official community areas; about 30 everyday names (Wicker Park, Pilsen, Wrigleyville,
+  West Loop...) point to the community area they sit in, and the card says so rather than pretending to precision it
+  doesn't have. Location is matched to a ward in the browser (point in polygon on the ward outlines) and never sent.
+- **The lookup.** `tools/fetch_community_areas.py` overlaps the community areas (data portal igwz-8jzy) with the ward
+  map (p293-wvbd) once and saves `chicago/data/community_ward.csv`; the build reads only the CSV. Overlap is by land
+  area, not population, which over-weights parks and rail yards. The card shows every ward holding 3% or more of a
+  neighborhood so readers pick their own. Shares add to within 1% for 75 of 77 areas; the gap is slivers under 1%, which are dropped, and stretches where the two maps draw the lakefront differently.
+- **In the simulator** the same card adds who led that ward in the election just drawn, so a reader can see their own
+  ward flip from one simulation to the next.

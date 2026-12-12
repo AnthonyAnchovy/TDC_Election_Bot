@@ -15,10 +15,11 @@
   const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
   const resize = () => { if (EMBED && window.parent !== window) window.parent.postMessage({ type: "chicago-sim-height", height: document.documentElement.scrollHeight }, "*"); };
 
-  let M, F, geo;
+  let M, F, geo, PLACES = null;
   try {
     const get = async n => { const r = await fetch(BASE + "data/" + n, { cache: "no-cache" }); if (!r.ok) throw new Error(n + ": " + r.status); return r.json(); };
-    [M, F, geo] = await Promise.all([get("chicago_sim.json"), get("chicago_forecast.json"), get("chicago_wards.geojson")]);
+    [M, F, geo, PLACES] = await Promise.all([get("chicago_sim.json"), get("chicago_forecast.json"), get("chicago_wards.geojson"),
+      $("finder") && window.P && window.P.wardFinder ? get("chicago_places.json").catch(() => null) : null]);
   } catch (e) {
     $("sim-app").replaceChildren(el("p", "callout", "The simulator could not load its data (" + e.message + ")."));
     return;
@@ -130,6 +131,7 @@
     return p ? p.p : null;
   }
 
+  let last = null, finder = null, picked = null;
   function draw(seed, inp, fromScenario) {
     const r = S.single(inp, seed);
     const order = [...Array(C).keys()].filter(i => r.alive[i]).sort((x, y) => r.city[y] - r.city[x]);
@@ -187,6 +189,10 @@
       .attr("d", pathGen)
       .attr("fill", d => { const j = wardIndex[d.properties.ward]; return j === undefined ? css("--mid") : color(K[r.wardLeader[j]]); })
       .attr("tabindex", 0)
+      .attr("stroke", d => d.properties.ward === picked ? css("--ink") : null).attr("stroke-width", d => d.properties.ward === picked ? 3 : null)
+      .style("cursor", finder ? "pointer" : null)
+      .on("click", (ev, d) => { if (finder) { finder.select(d.properties.ward, true); $("finder").scrollIntoView({ behavior: "smooth", block: "center" }); } })
+      .on("keydown", (ev, d) => { if (finder && ev.key === "Enter") { ev.preventDefault(); finder.select(d.properties.ward, true); } })
       .append("title").text(d => {
         const j = wardIndex[d.properties.ward]; if (j === undefined) return "Ward " + d.properties.ward;
         const ws = r.wardShares[j].map((v, i) => [v, i]).sort((x, y) => y[0] - x[0]).slice(0, 3);
@@ -204,7 +210,24 @@
     grid.append(left, right);
     box.appendChild(grid);
     $("sim-id").textContent = fromScenario ? `Simulation ${seed.toLocaleString()} of your scenario` : `Simulation ${seed.toLocaleString()}`;
+    last = { r, seed, fromScenario };
+    if (finder && picked) finder.select(picked);
     resize();
+  }
+
+  if (PLACES && $("finder")) {
+    finder = P.wardFinder($("finder"), {
+      wards: F.wards, places: PLACES, geo, name: k => fBy[k] ? fBy[k].name : M.names[idx[k]], short: k => M.shorts[idx[k]], color,
+      onSelect: w => { picked = w; d3.selectAll(".sim-map path").attr("stroke", d => d.properties.ward === w ? css("--ink") : null).attr("stroke-width", d => d.properties.ward === w ? 3 : null); resize(); },
+      extra: w => {
+        if (!last || wardIndex[w] === undefined) return el("p", "wf-mine", "Run an election above to see who leads this ward in one simulated race.");
+        const j = wardIndex[w], ws = last.r.wardShares[j].map((v, i) => [v, i]).sort((x, y) => y[0] - x[0]);
+        const p = el("p", "wf-mine");
+        const b = el("strong", "", M.names[ws[0][1]]); b.style.color = color(K[ws[0][1]]);
+        p.append(`In simulation ${last.seed.toLocaleString()}${last.fromScenario ? " of your scenario" : ""}, `, b,
+          ` led here with ${one(ws[0][0])}, ahead of ${short(ws[1][1])} (${one(ws[1][0])}) and ${short(ws[2][1])} (${one(ws[2][0])}).`);
+        return p;
+      } });
   }
 
   function newSeed() {
