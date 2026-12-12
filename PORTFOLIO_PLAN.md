@@ -46,3 +46,10 @@ before every push.
 - [x] 5 Decision log (portfolio/DECISIONS.md, kept current through each step; shown on methods.html)
 - [x] 6 Email draft (2026-12-12: sent to Anthony directly, kept out of the public repo; with resume line; bracketed bits for Anthony)
 - [x] 7 Verification (2026-12-12: independent agent pass; findings fixed, see DECISIONS.md section 6. Open: enable Pages; update field after Dec 17 certification)
+- [ ] 8 Certified ballot (do only once the Chicago Board of Election Commissioners has certified the mayoral ballot,
+      expected Dec 17, 2026; before that, skip this step and report that it is waiting): update
+      `decision-desk/portfolio/chicago/field.json` (remove struck candidates, set `certified: true`, set every
+      remaining `p_on_ballot` to 1, record rulings and sources), add any new public polls to `chicago/polls.csv`, run
+      `python -m portfolio.fill_pack` and `python -m portfolio.build`, update the numbers quoted in DECISIONS.md
+      section 2 and the site copy, and push before Dec 18.
+
