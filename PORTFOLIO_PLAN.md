@@ -155,11 +155,11 @@ model output, never invented numbers. Plain language first; jargon gets a hover/
 screen-reader access and `prefers-reduced-motion` respected everywhere. Parallel rules as before; 19 and 20 from
 round 3 still stand, and step 20 (verification) runs last, after this round.
 
-- [ ] 21 (partly done: illustrations and portraits are in site/img, made by portfolio/tools/make_art.py; still to do: place them on the pages, home-card spot art, the glossary helper) Visual assets: original SVG illustrations drawn in
+- [~] 21 (claimed 2026-12-12 13:22 CT by the live chat session; partly done: illustrations and portraits are in site/img, made by portfolio/tools/make_art.py; still to do: place them on the pages, home-card spot art, the glossary helper) Visual assets: original SVG illustrations drawn in
       code (a Chicago skyline header for the Chicago pages, a data center and transmission scene for the tool, a
       pitch for the World Cup page, small spot illustrations for the home page cards); placeholder portraits; a
       shared glossary tooltip helper (`P.term`) and glossary data.
-- [ ] 22 "How the forecast works" for newcomers
+- [~] 22 (claimed 2026-12-12 13:22 CT by the live chat session) "How the forecast works" for newcomers
       (`site/learn.html`): "What does 68% mean?" in pictures (100 people, a weather-forecast analogy); an animation
       that drops 10,000 real simulated elections (from sim.js, official inputs) into piles by winner, with
       play/pause and a reduced-motion fallback; the steps of the model as an illustrated flow; linked from the
@@ -174,6 +174,6 @@ round 3 still stand, and step 20 (verification) runs last, after this round.
       flagged when they happened and when they were retracted. Plain-language captions.
 - [ ] 25 A Senate seat chart (hemicycle) on the scorecard: 100 seats, held seats and the 35 contested ones, coloured
       by result, hover for each seat; and a forecast seat-distribution chart beside it.
-- [ ] 26 About page (`site/about.html`) from Anthony's
+- [~] 26 (claimed 2026-12-12 13:22 CT by the live chat session) About page (`site/about.html`) from Anthony's
       resume: a career timeline (Zephyr, Acciona development, Acciona M&A, Invenergy), what he works on, projects,
       education; no phone number or street address; placeholders where facts aren't confirmed. Link in nav.
