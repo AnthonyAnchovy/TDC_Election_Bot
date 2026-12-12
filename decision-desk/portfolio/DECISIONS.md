@@ -326,3 +326,19 @@ and nothing leaked. It did find: the poll's "others" belonged mostly to two peop
 section 2); a false calibration sentence in this log (fixed, section 3); tables whose key columns sat off-screen on a
 phone (fixed); internal notes showing on the public methods page (now hidden); and several model results worth
 defending, now listed in section 2.
+
+## 7. Newsroom redesign (2026-12-12, round 2)
+
+- **Why.** Anthony's read: the first version looked like a generic generated page (system font, bordered cards on a
+  grey page). A portfolio for a publication should look like a publication.
+- **What.** A masthead (serif wordmark, a one-line description, the date) over a section bar with a heavy top rule;
+  Newsreader for headlines and prose, Libre Franklin for data, labels and controls; a white page, near-black ink and
+  one red used for kickers, the active section and notes. Boxes became rules: stat rows divided by hairlines, the
+  home page laid out as a front page (lead story with the live odds, two side stories), a three-column footer.
+  Bylines on the articles. Chart colours moved to a slightly deeper, print-like palette; every candidate keeps the
+  same slot. Light and dark both kept.
+- **Rejected.** A full rewrite of the page scripts (the charts already read their colours and fonts from CSS
+  variables, so restyling through the stylesheet changed every chart without touching the model code); a webfont
+  self-hosted in the repo (Google Fonts is fine on GitHub Pages and keeps the repo small).
+- **Wording fix found while restyling.** The Chicago dek said "one poll, five months out", which read as if the
+  election were five months away. It now says the only public poll was taken five months before the vote.

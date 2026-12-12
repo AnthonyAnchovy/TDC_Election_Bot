@@ -5,57 +5,76 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anthony Oliveira</title>
 <meta name="description" content="Election forecasts and data interactives by Anthony Oliveira: Chicago's 2027 mayoral race, a scorecard of the 2026 midterms, and the 2026 World Cup.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/common.js"></script>
 </head>
 <body>
 <main class="wrap">
-  <div class="kicker">Portfolio</div>
-  <h1>Anthony Oliveira</h1>
-  <p class="dek">I build election models and the tools to run them on the night. By day I'm a Senior Analyst in origination at Invenergy in Chicago, where I bid power projects into utility procurements; before that I worked in M&amp;A. I studied at the University of Chicago.</p>
-  <p>This site has three pieces. Each one shows its work: the data, the model and every judgment call, including the ones that turned out wrong.</p>
+  <h1 class="sr-only">Anthony Oliveira: forecasts and interactive graphics</h1>
 
-  <div class="cards">
-    <a class="card" href="chicago.html">
-      <div class="kicker">Forecast · updated daily</div>
-      <h3>Chicago mayor, 2027</h3>
-      <p>Polls, fundamentals and 10,000 simulations of a 14-candidate race and its likely runoff, down to the ward.</p>
-      <p class="big" id="c-num">&nbsp;</p>
-      <p id="c-sub"></p>
+  <div class="front">
+    <a class="story lead" href="chicago.html">
+      <div class="kicker">Forecast · Chicago mayoral election, Feb. 23</div>
+      <h2 id="c-head">Who will be Chicago's next mayor?</h2>
+      <p id="c-dek">Polls, fundamentals and 10,000 simulations of a 14-candidate race and its likely April runoff, down to the ward. Updated daily.</p>
+      <div class="odds" id="c-odds" aria-label="Chance of winning, top five candidates"></div>
+      <p class="meta" id="c-meta"></p>
     </a>
-    <a class="card" href="midterm.html">
-      <div class="kicker">Retrospective</div>
-      <h3>2026 midterm scorecard</h3>
-      <p>How the Decision Desk's forecast and election-night calls held up against the results, misses first.</p>
-      <p class="big" id="m-num">&nbsp;</p>
-      <p id="m-sub"></p>
-    </a>
-    <a class="card" href="worldcup.html">
-      <div class="kicker">Sports</div>
-      <h3>World Cup 2026, as if live</h3>
-      <p>An Elo forecast built from every international since 1872, run before each of the 104 matches.</p>
-      <p class="big" id="w-num">&nbsp;</p>
-      <p id="w-sub"></p>
-    </a>
+    <div class="side">
+      <a class="story" href="midterm.html">
+        <div class="kicker">Scorecard · 2026 midterms</div>
+        <h3>How my election-night desk did, misses first</h3>
+        <p class="fig" id="m-num">&nbsp;</p>
+        <p id="m-sub">The forecast and the calls my friends and I made on election night, checked against the results.</p>
+      </a>
+      <a class="story" href="worldcup.html">
+        <div class="kicker">Sports · 2026 World Cup</div>
+        <h3>The World Cup, forecast as if live</h3>
+        <p class="fig" id="w-num">&nbsp;</p>
+        <p id="w-sub">An Elo model built from every international since 1872, run before each of the 104 matches.</p>
+      </a>
+    </div>
   </div>
 
-  <h2>How this was made</h2>
-  <p>Static HTML, CSS and D3 with no build step. A Python pipeline (<code>python -m portfolio.build</code>) rebuilds every number from saved source data, and a scheduled job reruns the Chicago forecast each day. The <a href="methods.html">methods page</a> has the full decision log and a plain account of <a href="methods.html#ai">how I used AI to build it</a>.</p>
-  <p><a href="https://github.com/AnthonyAnchovy/TDC_Election_Bot/tree/main/decision-desk/portfolio">The code is on GitHub.</a></p>
+  <section class="about">
+    <div>
+      <h2>About</h2>
+      <p>I'm Anthony Oliveira. I build election models and the tools to run them on the night. By day I'm a Senior Analyst in origination at Invenergy in Chicago, where I bid power projects into utility procurements; before that I worked in M&amp;A. I studied at the University of Chicago.</p>
+      <p>Every piece here shows its work: the data, the model and every judgment call, including the ones that turned out wrong. The <a href="methods.html">methods page</a> has the full decision log and a plain account of <a href="methods.html#ai">how I used AI to build this</a>.</p>
+    </div>
+    <div class="facts">
+      <p><b>Built with</b> Python for data and models, HTML, CSS and D3 for the pages, no build step. <code>python -m portfolio.build</code> regenerates every number from saved sources, and a scheduled job reruns the Chicago forecast each morning.</p>
+      <p><b>Also</b> <a href="projects.html">Decision Desk</a>, the Discord bot my friends and I used to call the 2026 midterms, and County Watch, its live county-by-county model.</p>
+    </div>
+  </section>
 </main>
 <script>
 (async function () {
   "use strict";
   const set = (id, t) => { document.getElementById(id).textContent = t; };
+  const SLOT = { GIANNOULIAS: "--s1", MENDOZA: "--s2", JOHNSON: "--s3", WILSON: "--s4", PAPPAS: "--s5", QUIGLEY: "--s6", KELLY: "--s7" };
   try {
     const [c, m, w] = await Promise.all([P.data("chicago_forecast.json"), P.data("midterm_scorecard.json"), P.data("worldcup.json")]);
-    set("c-num", `${c.candidates[0].short} ${P.chance(c.candidates[0].p_win)}`);
-    set("c-sub", `to win; a runoff is ${P.chance(c.p_runoff)} likely. As of ${c.as_of}.`);
-    set("m-num", `Brier ${m.scores.model.brier.toFixed(3)}`);
-    set("m-sub", `on 71 races; every miss underestimated the Democratic wave.`);
-    set("w-num", `${w.champion} ${w.champion_odds_path[0].p}%`);
-    set("w-sub", `before kickoff, the top favorite, and the eventual champion.`);
-  } catch (e) { /* cards still work as links without the numbers */ }
+    const lead = c.candidates[0];
+    set("c-head", `${lead.short} is the favorite for Chicago mayor, and a runoff is likely`);
+    set("c-dek", `${lead.name} wins ${P.chance(lead.p_win)} of 10,000 simulated elections. The chance that nobody passes 50% in February and the race goes to an April runoff is ${P.chance(c.p_runoff)}.`);
+    const box = document.getElementById("c-odds");
+    c.candidates.slice(0, 5).forEach(k => {
+      const row = document.createElement("div"); row.className = "row";
+      const name = document.createElement("span"); name.textContent = k.short;
+      const bar = document.createElement("span"); bar.className = "bar";
+      const fill = document.createElement("i"); fill.style.width = Math.max(1, k.p_win) + "%"; fill.style.background = P.css(SLOT[k.key] || "--other");
+      bar.appendChild(fill);
+      const n = document.createElement("span"); n.className = "n"; n.textContent = P.chance(k.p_win);
+      row.append(name, bar, n); box.appendChild(row);
+    });
+    set("c-meta", `Chance of winning, including the runoff. Forecast as of ${c.as_of}.`);
+    set("m-num", `${m.scores.model.n ? m.scores.model.n : 71} races, Brier ${m.scores.model.brier.toFixed(3)}`);
+    set("m-sub", "Every winner the forecast got wrong underestimated the Democrats. The desk's three wrong calls were all retracted that night.");
+    set("w-num", `${w.champion}, ${w.champion_odds_path[0].p}% before kickoff`);
+    set("w-sub", "The model's top pick before the first match went on to win. Match by match, its error was about a third lower than a base-rate forecast's.");
+  } catch (e) { /* the stories still work as links without the numbers */ }
 })();
 </script>
 </body>

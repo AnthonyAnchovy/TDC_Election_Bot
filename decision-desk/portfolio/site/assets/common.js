@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   const PAGES = [
-    ["index.html", "About"], ["chicago.html", "Chicago 2027"], ["midterm.html", "2026 scorecard"],
+    ["index.html", "Home"], ["chicago.html", "Chicago 2027"], ["midterm.html", "2026 scorecard"],
     ["worldcup.html", "World Cup"], ["methods.html", "Methods & decisions"], ["projects.html", "Projects"],
   ];
 
@@ -23,24 +23,39 @@
     return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }
 
+  // Links shown in the footer. LinkedIn is left empty until Anthony adds his profile URL here.
+  const LINKS = {
+    github: "https://github.com/AnthonyAnchovy",
+    code: "https://github.com/AnthonyAnchovy/TDC_Election_Bot/tree/main/decision-desk/portfolio",
+    linkedin: "",
+  };
+
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
   function header() {
     const here = location.pathname.split("/").pop() || "index.html";
-    const head = document.createElement("header");
-    head.className = "site-head";
-    const wrap = document.createElement("div");
-    wrap.className = "wrap";
-    const brand = document.createElement("a");
-    brand.className = "brand"; brand.href = "index.html"; brand.textContent = "Anthony Oliveira";
-    const nav = document.createElement("nav");
-    nav.className = "nav"; nav.setAttribute("aria-label", "Pages");
+    const head = el("header", "site-head");
+
+    const top = el("div", "wrap top");
+    const brand = el("a", "brand"); brand.href = "index.html";
+    brand.append(el("span", "name", "Anthony Oliveira"), el("span", "tag", "Elections, data and interactive graphics, from Chicago"));
+    const date = el("div", "dateline", new Date().toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" }));
+    top.append(brand, date);
+
+    const bar = el("div", "bar");
+    const wrap = el("div", "wrap");
+    const nav = el("nav", "nav"); nav.setAttribute("aria-label", "Pages");
     PAGES.forEach(([href, name]) => {
-      const a = document.createElement("a");
-      a.href = href; a.textContent = name;
+      const a = el("a", "", name); a.href = href;
       if (href === here) a.setAttribute("aria-current", "page");
       nav.appendChild(a);
     });
-    const btn = document.createElement("button");
-    btn.className = "theme-toggle"; btn.type = "button";
+    const btn = el("button", "theme-toggle"); btn.type = "button";
     const label = () => { btn.textContent = currentTheme() === "dark" ? "Light mode" : "Dark mode"; };
     label();
     btn.addEventListener("click", () => {
@@ -48,13 +63,29 @@
       applyTheme(next); store("theme", next); label();
       window.dispatchEvent(new Event("themechange"));
     });
-    wrap.append(brand, nav, btn);
-    head.appendChild(wrap);
+    wrap.append(nav, btn);
+    bar.appendChild(wrap);
+    head.append(top, bar);
     document.body.prepend(head);
-    const foot = document.createElement("footer");
-    foot.className = "site-foot";
-    foot.innerHTML = '<div class="wrap">Static site, no build step: HTML, CSS and D3. Data rebuilt by ' +
-      '<code>python -m portfolio.build</code>. Code: <a href="https://github.com/AnthonyAnchovy/TDC_Election_Bot/tree/main/decision-desk/portfolio">github.com/AnthonyAnchovy/TDC_Election_Bot</a>.</div>';
+
+    const foot = el("footer", "site-foot");
+    const cols = el("div", "wrap cols");
+    const c1 = el("div");
+    c1.append(el("div", "mark", "Anthony Oliveira"),
+      el("p", "", "Forecasts and interactive tools, built with Python and D3 and rebuilt from source data by one command. Every modeling choice is in the decision log."));
+    const c2 = el("div"); c2.appendChild(el("h4", "", "On this site"));
+    const ul2 = el("ul");
+    PAGES.forEach(([href, name]) => { const li = el("li"); const a = el("a", "", name); a.href = href; li.appendChild(a); ul2.appendChild(li); });
+    c2.appendChild(ul2);
+    const c3 = el("div"); c3.appendChild(el("h4", "", "Elsewhere"));
+    const ul3 = el("ul");
+    [["GitHub", LINKS.github], ["This site's code", LINKS.code], ["LinkedIn", LINKS.linkedin]].forEach(([t, u]) => {
+      if (!u) return;
+      const li = el("li"); const a = el("a", "", t); a.href = u; li.appendChild(a); ul3.appendChild(li);
+    });
+    c3.appendChild(ul3);
+    cols.append(c1, c2, c3);
+    foot.appendChild(cols);
     document.body.appendChild(foot);
   }
 

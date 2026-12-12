@@ -18,7 +18,7 @@
   // --- header text
   document.getElementById("dek").textContent =
     `${lead.name} is the favorite, winning ${P.chance(lead.p_win)} of simulations. A runoff is likely (${P.chance(F.p_runoff)}), ` +
-    `and the field is still uncertain: one poll, five months out, with a third of voters undecided.`;
+    `and the field is still uncertain: only one public poll, taken five months before the vote, with a third of voters undecided.`;
   document.getElementById("meta").textContent = `Forecast as of ${fmtDate(F.as_of)} · ${F.n_sims.toLocaleString()} simulations · field as of ${fmtDate(F.field_as_of)}`;
   const st = document.getElementById("status");
   if (F.certified) st.remove();
