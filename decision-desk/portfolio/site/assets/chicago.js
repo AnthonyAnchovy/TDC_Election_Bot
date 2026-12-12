@@ -78,7 +78,7 @@
     sims.sort((a, b) => order.indexOf(a.winner) - order.indexOf(b.winner) || a.seed - b.seed);
     const counts = {}; sims.forEach(x => { counts[x.winner] = (counts[x.winner] || 0) + 1; });
     legend("dots-legend", Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([k, n]) => ["dot", color(k), `${byKey[k].short} ${n}`]));
-    const W = el.clientWidth, cols = W < 480 ? 10 : 20, gap = W < 480 ? 6 : 8;
+    const W = Math.max(el.clientWidth, 300), cols = W < 480 ? 10 : 20, gap = W < 480 ? 6 : 8;
     const size = Math.min(30, (W - gap * (cols - 1)) / cols), rows = Math.ceil(100 / cols);
     const svg = d3.select(el).html("").append("svg").attr("width", cols * size + (cols - 1) * gap).attr("height", rows * size + (rows - 1) * gap)
       .attr("role", "img").attr("aria-label", "100 simulated elections colored by winner");
@@ -135,7 +135,7 @@
     const el = document.getElementById("share");
     const rows = C.slice().sort((a, b) => b.share.median - a.share.median);
     legend("share-legend", [["line", P.css("--ink-2"), "80% of simulations"], ["dot", P.css("--ink"), "median"], ["ring", null, "Sept. poll, decided voters"]]);
-    const W = el.clientWidth, rowH = 26, m = { t: 20, r: 24, b: 28, l: Math.min(150, W * 0.36) };
+    const W = Math.max(el.clientWidth, 300), rowH = 26, m = { t: 20, r: 24, b: 28, l: Math.min(150, W * 0.36) };
     const H = m.t + m.b + rows.length * rowH;
     const xmax = Math.min(80, Math.ceil(d3.max(rows, d => d.share.p90) / 10) * 10);
     const x = d3.scaleLinear([0, xmax], [m.l, W - m.r]);
@@ -298,7 +298,7 @@
     }
     const keys = C.filter(c => SLOT[c.key]).slice(0, 4).map(c => c.key);
     legend("time-legend", keys.map(k => ["line", color(k), byKey[k].short]));
-    const W = el.clientWidth, H = 260, m = { t: 16, r: 90, b: 28, l: 36 };
+    const W = Math.max(el.clientWidth, 300), H = 260, m = { t: 16, r: 90, b: 28, l: 36 };
     const pts = timeline.map(r => ({ d: new Date(r.date + "T12:00:00"), v: r.p_win }));
     const x = d3.scaleTime(d3.extent(pts, p => p.d), [m.l, W - m.r]);
     const y = d3.scaleLinear([0, 100], [H - m.b, m.t]);
@@ -321,7 +321,7 @@
   function hist() {
     const el = document.getElementById("hist");
     const c = byKey[histKey];
-    const W = el.clientWidth, H = 230, m = { t: 22, r: 14, b: 30, l: 40 };
+    const W = Math.max(el.clientWidth, 300), H = 230, m = { t: 22, r: 14, b: 30, l: 40 };
     const data = c.hist.map((v, i) => ({ x0: i, x1: i + 1, v }));
     const last = Math.max(55, data.reduce((mx, d) => d.v > 0.05 ? d.x1 : mx, 0) + 2);
     const x = d3.scaleLinear([0, Math.min(100, Math.ceil(last / 5) * 5)], [m.l, W - m.r]);

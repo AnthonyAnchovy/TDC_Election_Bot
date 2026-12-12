@@ -33,7 +33,7 @@
     const el = document.getElementById("scatter");
     legend("sc-legend", [["dot", P.css("--s1"), "Senate"], ["dot", P.css("--s2"), "Governor"], ["ring", null, "winner called wrong"], ["line", P.css("--ink-2"), "forecast = result"]]);
     const rows = D.races.filter(r => r.model && r.actual !== null);
-    const W = el.clientWidth, H = Math.min(520, Math.max(320, W * 0.7)), m = { t: 12, r: 16, b: 40, l: 48 };
+    const W = Math.max(el.clientWidth, 300), H = Math.min(520, Math.max(320, W * 0.7)), m = { t: 12, r: 16, b: 40, l: 48 };
     const ext = 50;
     const x = d3.scaleLinear([-ext, ext], [m.l, W - m.r]).clamp(true), y = d3.scaleLinear([-ext, ext], [H - m.b, m.t]).clamp(true);
     const svg = d3.select(el).html("").append("svg").attr("width", W).attr("height", H).attr("role", "img").attr("aria-label", "Forecast margin against actual margin");
@@ -77,7 +77,7 @@
   function calib() {
     const el = document.getElementById("calib");
     const bins = M.calibration;
-    const W = el.clientWidth, H = 300, m = { t: 12, r: 16, b: 40, l: 48 };
+    const W = Math.max(el.clientWidth, 300), H = 300, m = { t: 12, r: 16, b: 40, l: 48 };
     const x = d3.scaleLinear([0, 1], [m.l, W - m.r]), y = d3.scaleLinear([0, 1], [H - m.b, m.t]);
     const svg = d3.select(el).html("").append("svg").attr("width", W).attr("height", H).attr("role", "img").attr("aria-label", "Calibration of the model");
     const t = [0, .25, .5, .75, 1];
@@ -125,7 +125,7 @@
     document.getElementById("senate-dek").textContent =
       `Seats held by Democrats and the independents who caucus with them after the election. The model gave them a ${Math.round(f.p_majority * 100)}% chance of a majority and expected ${f.mean_seats.toFixed(1)} seats. They won ${seats.actual}: the forecast's direction was right, and the result was out in its tail.`;
     const data = Object.entries(f.seats).map(([k, v]) => ({ s: +k, p: v })).filter(d => d.s >= 44 && d.s <= 62);
-    const W = el.clientWidth, H = 240, m = { t: 22, r: 16, b: 34, l: 40 };
+    const W = Math.max(el.clientWidth, 300), H = 240, m = { t: 22, r: 16, b: 34, l: 40 };
     const x = d3.scaleBand(data.map(d => d.s), [m.l, W - m.r]).padding(0.12);
     const y = d3.scaleLinear([0, d3.max(data, d => d.p) * 1.1], [H - m.b, m.t]);
     const svg = d3.select(el).html("").append("svg").attr("width", W).attr("height", H).attr("role", "img").attr("aria-label", "Forecast distribution of Senate seats");
@@ -152,7 +152,7 @@
     const el = document.getElementById("calls");
     legend("calls-legend", [["dot", P.css("--s1"), "statewide race"], ["dot", P.css("--s3"), "House race"], ["ring", null, "wrong call, retracted"]]);
     const rows = calls.rows.filter(r => r.lead_vs_nyt_min !== null && r.margin !== null);
-    const W = el.clientWidth, H = 320, m = { t: 12, r: 24, b: 40, l: 56 };
+    const W = Math.max(el.clientWidth, 300), H = 320, m = { t: 12, r: 24, b: 40, l: 56 };
     const x = d3.scaleLinear([0, 50], [m.l, W - m.r]).clamp(true);
     const y = d3.scaleSymlog().constant(10).domain([0, 2400]).range([H - m.b, m.t]);
     const svg = d3.select(el).html("").append("svg").attr("width", W).attr("height", H).attr("role", "img").attr("aria-label", "Minutes ahead of NYT by final margin");
@@ -243,7 +243,7 @@
     const el = document.getElementById("snake-chart");
     const sen = D.races.filter(r => r.office === "SEN" && r.model).sort((a, b) => b.model.m - a.model.m);
     const need = 51 - (seats.held_not_up || 34);
-    const W = el.clientWidth, n = sen.length, gap = 2;
+    const W = Math.max(el.clientWidth, 300), n = sen.length, gap = 2;
     const bw = Math.max(8, (W - gap * (n - 1)) / n), H = 96, top = 30, bh = 34;
     const red = P.css("--s8"), blue = P.css("--s1"), mid = P.css("--mid");
     const col = p => p >= 0.5 ? d3.interpolateRgb(mid, blue)(Math.min(1, (p - 0.5) * 2.2)) : d3.interpolateRgb(mid, red)(Math.min(1, (0.5 - p) * 2.2));
@@ -343,7 +343,7 @@
       el._feats = feats; el.dataset.ready = "1";
     }
     if (GEO) {
-      const W = el.clientWidth, H = W * 0.62;
+      const W = Math.max(el.clientWidth, 300), H = W * 0.62;
       const proj = d3.geoAlbersUsa().fitSize([W, H], { type: "FeatureCollection", features: el._feats });
       const path = d3.geoPath(proj);
       const byState = {};

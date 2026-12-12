@@ -20,7 +20,7 @@
     const el = document.getElementById("title");
     const lg = document.getElementById("title-legend"); lg.replaceChildren();
     TEAMS.forEach(t => { const s = document.createElement("span"); const i = document.createElement("i"); i.className = "line"; i.style.background = color(t); s.append(i, t); lg.appendChild(s); });
-    const W = el.clientWidth, narrow = W < 560, H = 320, m = { t: 16, r: narrow ? 16 : 120, b: narrow ? 60 : 40, l: 40 };
+    const W = Math.max(el.clientWidth, 300), narrow = W < 560, H = 320, m = { t: 16, r: narrow ? 16 : 120, b: narrow ? 60 : 40, l: 40 };
     const labels = ["Before kickoff", "Round of 32", "Round of 16", "Quarterfinals", "Semifinals", "Final"];
     const x = d3.scalePoint(d3.range(cps.length), [m.l, W - m.r]);
     const ymax = Math.min(100, Math.ceil(d3.max(cps, c => d3.max(TEAMS, t => c.odds[t] || 0)) / 10) * 10);
@@ -69,7 +69,7 @@
   function calib() {
     const el = document.getElementById("calib");
     const bins = D.calibration;
-    const W = el.clientWidth, H = 280, m = { t: 12, r: 16, b: 40, l: 48 };
+    const W = Math.max(el.clientWidth, 300), H = 280, m = { t: 12, r: 16, b: 40, l: 48 };
     const x = d3.scaleLinear([0, 1], [m.l, W - m.r]), y = d3.scaleLinear([0, 1], [H - m.b, m.t]);
     const svg = d3.select(el).html("").append("svg").attr("width", W).attr("height", H);
     const t = [0, .25, .5, .75, 1];
