@@ -72,7 +72,7 @@ Pull and rebase before every push. pytest in decision-desk/ must pass before eve
       for headlines, a clean sans for UI and numbers), white page, near-black ink, one red accent, one secondary
       ink for charts; hairline rules instead of bordered cards; a masthead-style header and a real footer. Must not
       look like a template. Keep every number and claim; keep light/dark. Update chart colours in the page scripts.
-- [ ] 10 Chicago simulator (`site/simulator.html`, `site/assets/sim.js`, `site/data/chicago_sim.json`). Export
+- [~] 10 (claimed 2026-12-12 11:55 CT by the live chat session) Chicago simulator (`site/simulator.html`, `site/assets/sim.js`, `site/data/chicago_sim.json`). Export
       from `portfolio/chicago_model.py` everything needed to rerun the Monte Carlo in the browser (means, loadings,
       undecided allocation, ballot-access odds, runoff transfers, ward profiles). Features: (a) **Pull a random
       simulation**: one simulated February night, ward map of the leader, first-round shares, and the April runoff if
