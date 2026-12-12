@@ -68,7 +68,7 @@ Pull and rebase before every push. pytest in decision-desk/ must pass before eve
 
 ### Steps
 
-- [~] 9 Redesign (claimed 2026-12-12 11:35 CT by the live chat session) (Newsroom). New visual identity for every existing page: a wordmark, Google Fonts (a news serif
+- [x] 9 Redesign (done 2026-12-12 by the live chat session; see DECISIONS.md section 7) (Newsroom). New visual identity for every existing page: a wordmark, Google Fonts (a news serif
       for headlines, a clean sans for UI and numbers), white page, near-black ink, one red accent, one secondary
       ink for charts; hairline rules instead of bordered cards; a masthead-style header and a real footer. Must not
       look like a template. Keep every number and claim; keep light/dark. Update chart colours in the page scripts.
@@ -93,7 +93,7 @@ Pull and rebase before every push. pytest in decision-desk/ must pass before eve
       so the framing should read like someone who knows load, capacity and energy are different things.
 - [ ] 12 Integrate: nav and home page feature the two tools first (home leads with tools, then forecasts); apply
       the step-9 design to the step-10/11 pages; update projects copy, `ai_note.md` and DECISIONS.md.
-- [ ] 13 Move to `AnthonyAnchovy/AnthonyAnchovy.github.io`: try add_repo (push). If the repo doesn't exist yet,
+- [ ] 13 (Repo exists as of Dec 12 11:45 CT; the live session pushed a first copy of the redesigned site there. Re-copy the final site.) Move to `AnthonyAnchovy/AnthonyAnchovy.github.io`: try add_repo (push). If the repo doesn't exist yet,
       skip this step and say so. If it does: copy the built site there (site root = repo root), add a README
       linking the code repo, and set the bot repo's daily Action to also push rebuilt `data/` into it (needs a token:
       if that can't be done without a secret, document the one-time setup in the README instead). Keep the bot repo's
