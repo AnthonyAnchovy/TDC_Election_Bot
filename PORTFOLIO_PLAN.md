@@ -91,7 +91,7 @@ Pull and rebase before every push. pytest in decision-desk/ must pass before eve
       on rate design; do not claim a bill number unless it is a clearly labelled scenario). Embeddable version too
       (`embed/datacenter.html`). This is Anthony's professional domain (he originates power projects for utilities),
       so the framing should read like someone who knows load, capacity and energy are different things.
-- [~] 12 (claimed 2026-12-12 12:04 CT by the live chat session) Integrate: nav and home page feature the two tools first (home leads with tools, then forecasts); apply
+- [x] 12 (done 2026-12-12 by the live chat session; DECISIONS.md section 10) Integrate: nav and home page feature the two tools first (home leads with tools, then forecasts); apply
       the step-9 design to the step-10/11 pages; update projects copy, `ai_note.md` and DECISIONS.md.
 - [ ] 13 (Bot-repo side done 2026-12-12 by the scheduled run: `.github/workflows/portfolio-pages-repo.yml` mirrors the site into the github.io repo on every site change and daily build once the `PAGES_REPO_TOKEN` secret exists; setup steps in `portfolio/pages_repo/README.md`, DECISIONS.md section 10. Left for a session with access to that repo, after step 12: add the secret, set its Pages source to main / root, run the workflow once, check the live site.) (Repo exists as of Dec 12 11:45 CT; the live session pushed a first copy of the redesigned site there. Re-copy the final site.) Move to `AnthonyAnchovy/AnthonyAnchovy.github.io`: try add_repo (push). If the repo doesn't exist yet,
       skip this step and say so. If it does: copy the built site there (site root = repo root), add a README

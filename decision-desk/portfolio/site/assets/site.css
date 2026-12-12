@@ -236,3 +236,5 @@ details.tableview summary { cursor: pointer; font: 500 13px var(--sans); color: 
   .legend i, .tooltip .k, .odds .bar i { forced-color-adjust: none; }
 }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.story .go { font: 700 14px var(--sans); color: var(--red); margin-top: 12px; }
+.front + .cards { margin-top: 36px; }

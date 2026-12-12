@@ -14,33 +14,50 @@
   <h1 class="sr-only">Anthony Oliveira: forecasts and interactive graphics</h1>
 
   <div class="front">
-    <a class="story lead" href="chicago.html">
-      <div class="kicker">Forecast · Chicago mayoral election, Feb. 23</div>
-      <h2 id="c-head">Who will be Chicago's next mayor?</h2>
-      <p id="c-dek">Polls, fundamentals and 10,000 simulations of a 14-candidate race and its likely April runoff, down to the ward. Updated daily.</p>
+    <a class="story lead" href="simulator.html">
+      <div class="kicker">Interactive · Chicago mayoral election, Feb. 23</div>
+      <h2>Run Chicago's mayoral election yourself</h2>
+      <p>Pull one of the forecast's 10,000 simulated elections, ward map and April runoff included, or tell the model about a new poll and rerun it in your browser.</p>
       <div class="odds" id="c-odds" aria-label="Chance of winning, top five candidates"></div>
       <p class="meta" id="c-meta"></p>
+      <p class="go">Run an election →</p>
     </a>
     <div class="side">
-      <a class="story" href="midterm.html">
-        <div class="kicker">Scorecard · 2026 midterms</div>
-        <h3>How my election-night desk did, misses first</h3>
-        <p class="fig" id="m-num">&nbsp;</p>
-        <p id="m-sub">The forecast and the calls my friends and I made on election night, checked against the results.</p>
-      </a>
-      <a class="story" href="worldcup.html">
-        <div class="kicker">Sports · 2026 World Cup</div>
-        <h3>The World Cup, forecast as if live</h3>
-        <p class="fig" id="w-num">&nbsp;</p>
-        <p id="w-sub">An Elo model built from every international since 1872, run before each of the 104 matches.</p>
+      <a class="story" href="datacenter.html">
+        <div class="kicker">Interactive · AI and the grid</div>
+        <h3>How much power does an AI data center need?</h3>
+        <p class="fig" id="d-num">&nbsp;</p>
+        <p id="d-sub">Pick a campus and the utility it plugs into: a year of electricity, the homes that use as much, and the power plants it takes. EIA data.</p>
+        <p class="go">Try it →</p>
       </a>
     </div>
+  </div>
+
+  <div class="cards">
+    <a class="card" href="chicago.html">
+      <div class="kicker">Forecast · updated daily</div>
+      <h3 id="c-head">Who will be Chicago's next mayor?</h3>
+      <p class="big" id="c-num">&nbsp;</p>
+      <p id="c-sub">Polls, fundamentals and 10,000 simulations of a 14-candidate race, down to the ward.</p>
+    </a>
+    <a class="card" href="midterm.html">
+      <div class="kicker">Scorecard · 2026 midterms</div>
+      <h3>How my election-night desk did, misses first</h3>
+      <p class="big" id="m-num">&nbsp;</p>
+      <p id="m-sub">The forecast and the calls my friends and I made on election night, checked against the results.</p>
+    </a>
+    <a class="card" href="worldcup.html">
+      <div class="kicker">Sports · 2026 World Cup</div>
+      <h3>The World Cup, forecast as if live</h3>
+      <p class="big" id="w-num">&nbsp;</p>
+      <p id="w-sub">An Elo model built from every international since 1872, run before each of the 104 matches.</p>
+    </a>
   </div>
 
   <section class="about">
     <div>
       <h2>About</h2>
-      <p>I'm Anthony Oliveira. I build election models and the tools to run them on the night. By day I'm a Senior Analyst in origination at Invenergy in Chicago, where I bid power projects into utility procurements; before that I worked in M&amp;A. I studied at the University of Chicago.</p>
+      <p>I'm Anthony Oliveira. I build election models, the tools to run them on the night, and interactives that let readers run them too. By day I'm a Senior Analyst in origination at Invenergy in Chicago, where I bid power projects into utility procurements; before that I worked in M&amp;A. I studied at the University of Chicago.</p>
       <p>Every piece here shows its work: the data, the model and every judgment call, including the ones that turned out wrong. The <a href="methods.html">methods page</a> has the full decision log and a plain account of <a href="methods.html#ai">how I used AI to build this</a>.</p>
     </div>
     <div class="facts">
@@ -55,10 +72,8 @@
   const set = (id, t) => { document.getElementById(id).textContent = t; };
   const SLOT = { GIANNOULIAS: "--s1", MENDOZA: "--s2", JOHNSON: "--s3", WILSON: "--s4", PAPPAS: "--s5", QUIGLEY: "--s6", KELLY: "--s7" };
   try {
-    const [c, m, w] = await Promise.all([P.data("chicago_forecast.json"), P.data("midterm_scorecard.json"), P.data("worldcup.json")]);
+    const [c, m, w, d] = await Promise.all([P.data("chicago_forecast.json"), P.data("midterm_scorecard.json"), P.data("worldcup.json"), P.data("datacenter.json")]);
     const lead = c.candidates[0];
-    set("c-head", `${lead.short} is the favorite for Chicago mayor, and a runoff is likely`);
-    set("c-dek", `${lead.name} wins ${P.chance(lead.p_win)} of 10,000 simulated elections. The chance that nobody passes 50% in February and the race goes to an April runoff is ${P.chance(c.p_runoff)}.`);
     const box = document.getElementById("c-odds");
     c.candidates.slice(0, 5).forEach(k => {
       const row = document.createElement("div"); row.className = "row";
@@ -69,8 +84,15 @@
       const n = document.createElement("span"); n.className = "n"; n.textContent = P.chance(k.p_win);
       row.append(name, bar, n); box.appendChild(row);
     });
-    set("c-meta", `Chance of winning, including the runoff. Forecast as of ${c.as_of}.`);
-    set("m-num", `${m.scores.model.n ? m.scores.model.n : 71} races, Brier ${m.scores.model.brier.toFixed(3)}`);
+    set("c-meta", `Chance of winning in the forecast, including the runoff. As of ${c.as_of}.`);
+    set("c-head", `${lead.short} is the favorite, and a runoff is likely`);
+    set("c-num", `${lead.short} ${P.chance(lead.p_win)}`);
+    set("c-sub", `to win. The chance nobody passes 50% in February and the race goes to an April runoff: ${P.chance(c.p_runoff)}.`);
+    const ent = d.regions.find(r => r.id === "util:Entergy Louisiana");
+    const share = 100 * 2000 * 0.8 * 8760 / (ent.twh * 1e6);
+    set("d-num", `2 GW = ${Math.round(share)}% of Entergy Louisiana`);
+    set("d-sub", `Meta's first-phase Louisiana campus, running at 80%, would use about ${Math.round(share)}% of what its utility delivered in ${d.year}. Pick any campus and utility: a year of electricity, the homes that use as much, and the power plants it takes.`);
+    set("m-num", `${m.scores.model.n} races, Brier ${m.scores.model.brier.toFixed(3)}`);
     set("m-sub", "Every winner the forecast got wrong underestimated the Democrats. The desk's three wrong calls were all retracted that night.");
     set("w-num", `${w.champion}, ${w.champion_odds_path[0].p}% before kickoff`);
     set("w-sub", "The model's top pick before the first match went on to win. Match by match, its error was about a third lower than a base-rate forecast's.");

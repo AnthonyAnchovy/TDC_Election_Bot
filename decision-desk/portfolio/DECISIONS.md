@@ -423,3 +423,10 @@ Test: `tests/test_portfolio_pages_repo.py`.
   at anthonyanchovy.github.io but break under the bot repo's `/TDC_Election_Bot/` path.
 - **The github.io repo is a published copy.** `rsync --delete` makes it match the site folder exactly (keeping only
   `.git` and a custom-domain `CNAME`), and its README says not to edit there.
+
+## 11. Integration (2026-12-12, round 2)
+
+- The home page now leads with the two tools (the simulator as the lead story, with the live odds; the data center
+  tool beside it, with a worked figure), and the forecast, scorecard and World Cup sit in a row below. The navigation
+  puts the tools first. The forecast page links to the simulator under its headline numbers.
+- The AI note now names the tools among the things Anthony chose to build.

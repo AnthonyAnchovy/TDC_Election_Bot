@@ -343,3 +343,57 @@ Page: `site/simulator.html` (embed: `site/embed/chicago-sim.html`). Engine: `sit
   That is the runoff-transfer assumption doing visible work, and it is the first thing to defend or question.
 - **Map projection.** The ward outlines are drawn on a flat projection (longitude scaled by cos 41.84°), as on the
   forecast page; a spherical projection read the rings' winding as "everything except the ward".
+
+## 9. AI data center power tool (2026-12-12, round 2)
+
+Page: `site/datacenter.html` (embed: `site/embed/datacenter.html`). Inputs: `portfolio/datacenter.py` ->
+`site/data/datacenter.json`, from EIA extracts fetched once by `portfolio/tools/fetch_datacenter.py`.
+
+- **Why this tool.** It is the listing's "turn a spreadsheet into a tool" example in the domain I work in, and it
+  touches Silver Bulletin's AI beat. The questions it answers (how big is a gigawatt campus next to a utility? how
+  much solar would match it?) are ones readers ask and that are easy to get wrong.
+- **Energy versus capacity is the point.** Most coverage converts gigawatts to "homes powered" and stops. The tool
+  shows the energy comparisons, then explains why they understate the problem: a utility has to meet the peak every
+  hour, and solar and wind earn only part of their nameplate toward it. That is the distinction I deal with daily
+  in origination (accredited capacity versus energy), and it is why the largest campuses are getting gas plants.
+- **Data.** EIA-861 for 2025 (published Oct 2026), the latest year: state sales sum the bundled and energy-only rows
+  so retail-choice states aren't double counted; a utility's figure sums its bundled and delivery-only rows, i.e.
+  everything over its wires. Households use the state's 2025 residential kWh per customer (U.S.: 10,491).
+  Capacity factors are EIA's 2025 U.S. fleet averages (solar 24.0%, wind 33.8%, nuclear 91.1%, gas combined cycle
+  58.7%). Context: LBNL's 176 TWh for all U.S. data centers in 2023; Uptime's 2026 industry-average PUE of 1.52.
+- **Assumptions, labelled as such.** An 80% load factor (adjustable); company-stated campus sizes read as peak demand
+  at the meter (they may mean IT load; the IT-load option and PUE cover that case). The gas row says that a fleet
+  average understates a plant dedicated to a flat load.
+- **Rejected.** A bill-impact number: it depends entirely on rate design and the contract, so the tool explains
+  that instead of inventing a figure. Hourly matching (an 8,760-hour solar profile against the load): better, but
+  needs a solar resource model per location; a good next version.
+- **Utility list.** Twelve utilities with data center growth, weighted toward MISO, PJM and the Southeast, plus every
+  state.
+
+## 10. Mirroring the site to anthonyanchovy.github.io (2026-12-12, step 13, bot-repo side)
+
+Workflow: `.github/workflows/portfolio-pages-repo.yml`. README it copies: `portfolio/pages_repo/README.md`.
+Test: `tests/test_portfolio_pages_repo.py`.
+
+- **Why a workflow, not a one-off copy.** The daily forecast rebuild changes `site/data/` every morning; a copy made
+  by hand goes stale the next day. The workflow copies the whole site folder into the github.io repo when the site
+  changes on `main`, after each successful daily build, and on demand. *Rejected:* making the github.io repo the
+  source (the models, tests and decision log would live apart from the data they build); a git submodule (GitHub
+  Pages serves submodules only if they're public and adds a second place to forget to update).
+- **Needs one secret, and is harmless without it.** Pushing to another repo needs a token the default
+  `GITHUB_TOKEN` can't provide. The workflow reads a `PAGES_REPO_TOKEN` secret (a fine-grained token limited to
+  Contents on that one repo); until it exists every step after a notice is skipped and the run passes. The
+  scheduled run that built this had no access to the github.io repo, so it could not add the secret or run the
+  first sync; the README lists the four one-time clicks.
+- **The bot repo's own Pages site keeps working.** `portfolio-pages.yml` is untouched; both copies are built from the
+  same folder, so they can't drift apart. The test checks that no page uses a root-absolute link, which would work
+  at anthonyanchovy.github.io but break under the bot repo's `/TDC_Election_Bot/` path.
+- **The github.io repo is a published copy.** `rsync --delete` makes it match the site folder exactly (keeping only
+  `.git` and a custom-domain `CNAME`), and its README says not to edit there.
+
+## 11. Integration (2026-12-12, round 2)
+
+- The home page now leads with the two tools (the simulator as the lead story, with the live odds; the data center
+  tool beside it, with a worked figure), and the forecast, scorecard and World Cup sit in a row below. The navigation
+  puts the tools first. The forecast page links to the simulator under its headline numbers.
+- The AI note now names the tools among the things Anthony chose to build.
