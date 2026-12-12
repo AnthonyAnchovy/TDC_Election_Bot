@@ -193,11 +193,21 @@
       .style("cursor", finder ? "pointer" : null)
       .on("click", (ev, d) => { if (finder) { finder.select(d.properties.ward, true); $("finder").scrollIntoView({ behavior: "smooth", block: "center" }); } })
       .on("keydown", (ev, d) => { if (finder && ev.key === "Enter") { ev.preventDefault(); finder.select(d.properties.ward, true); } })
-      .append("title").text(d => {
+      .on("pointermove focus", (ev, d) => {
+        if (!window.P || !P.showTip) return;
+        const j = wardIndex[d.properties.ward]; if (j === undefined) return;
+        const ws = r.wardShares[j].map((v, i) => [v, i]).sort((x, y) => y[0] - x[0]).slice(0, 3);
+        const f = F.wards.find(w => w.ward === d.properties.ward);
+        P.showTip(ev, `Ward ${d.properties.ward}`, ws.map(([v, i]) => ({ label: short(i), value: one(v), color: color(K[i]) })),
+          f ? `${f.bloc}. Click for this ward's card.` : "");
+      })
+      .on("pointerleave blur", () => { if (window.P && P.hideTip) P.hideTip(); })
+      .attr("aria-label", d => {
         const j = wardIndex[d.properties.ward]; if (j === undefined) return "Ward " + d.properties.ward;
         const ws = r.wardShares[j].map((v, i) => [v, i]).sort((x, y) => y[0] - x[0]).slice(0, 3);
         return `Ward ${d.properties.ward}: ` + ws.map(([v, i]) => `${short(i)} ${one(v)}`).join(", ");
       });
+    if (!window.P || !P.showTip) svg.selectAll("path").append("title").text(function () { return this.parentNode.getAttribute("aria-label"); });
     right.appendChild(svg.node());
     const counts = {};
     r.wardLeader.forEach(i => { counts[i] = (counts[i] || 0) + 1; });
@@ -228,6 +238,12 @@
           ` led here with ${one(ws[0][0])}, ahead of ${short(ws[1][1])} (${one(ws[1][0])}) and ${short(ws[2][1])} (${one(ws[2][0])}).`);
         return p;
       } });
+  }
+
+  if (window.P && P.chartFoot && !EMBED) {
+    const f = el("div"); $("result").after(f);
+    P.chartFoot(f, { id: "result", link: () => location.href, sources: [{ label: "Anthony Oliveira's Chicago mayoral model", url: "chicago.html" },
+      { label: "ward boundaries, City of Chicago data portal", url: "https://data.cityofchicago.org/" }] });
   }
 
   function newSeed() {

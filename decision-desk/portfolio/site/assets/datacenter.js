@@ -18,6 +18,16 @@
   const MIN = 10, MAX = 5000;
   const state = { mw: 2000, lf: Math.round(D.context.load_factor_default * 100), region: "util:Entergy Louisiana", pue: D.context.pue_industry };
 
+  // a scenario lives in the address (#mw=300&lf=80&r=util:...), so a link reopens it
+  const hashState = () => "mw=" + state.mw + "&lf=" + state.lf + "&r=" + encodeURIComponent(state.region);
+  if (!EMBED) {
+    const q = new URLSearchParams(location.hash.slice(1));
+    const mw = +q.get("mw"), l = +q.get("lf"), r = q.get("r");
+    if (mw > 0 && mw <= 10000) state.mw = Math.round(mw);
+    if (l >= 40 && l <= 98) state.lf = Math.round(l);
+    if (r && REG[r]) state.region = r;
+  }
+
   // --- number formatting
   const fmtInt = v => Math.round(v).toLocaleString("en-US");
   const fmtMW = v => v >= 1000 ? (v / 1000).toLocaleString("en-US", { maximumFractionDigits: v >= 10000 ? 0 : 1 }) + " GW" : fmtInt(v) + " MW";
@@ -94,6 +104,7 @@
       .forEach(([v, l]) => { const t = el("div", "tile"); t.append(el("div", "v", v), el("div", "l", l)); tiles.appendChild(t); });
 
     // share of sales
+    if ($("share-h")) $("share-h").textContent = R.kind === "utility" ? `Against ${R.label.replace(/ \(.*\)$/, "")}'s sales` : `Against ${stateName}'s electricity use`;
     $("share-dek").textContent = R.kind === "utility"
       ? `${R.label} delivered ${R.twh.toFixed(1)} TWh to customers in ${D.year}, including any who buy their power from another supplier over its wires. The red is this data center's year.`
       : `${stateName}'s retail electricity sales in ${D.year} were ${R.twh.toFixed(1)} TWh. The red is this data center's year.`;
@@ -135,6 +146,7 @@
       link("Tom's Hardware", "https://www.tomshardware.com/tech-industry/artificial-intelligence/meta-will-fund-seven-new-gas-plants-to-power-its-7gw-louisiana-data-center"),
       document.createTextNode("). Regulators still have to approve most of those plants."));
     cap.appendChild(p3);
+    if (!EMBED) history.replaceState(null, "", "#" + hashState());
     resize();
   }
 
@@ -147,5 +159,14 @@
 
   syncControls();
   render();
+  if (window.P && P.chartFoot) {
+    const src = i => ({ label: D.sources[i].label.split(":")[0], url: D.sources[i].url });
+    const link = () => location.href.split("#")[0] + "#" + hashState();
+    const after = id => { const f = el("div"); $(id).after(f); return f; };
+    P.chartFoot(after("share"), { id: "share", link, sources: [src(0)],
+      csv: () => [["region", "kind", "sales_twh_" + D.year]].concat(D.regions.map(r => [r.label, r.kind, r.twh])) });
+    P.chartFoot(after("supply"), { id: "supply", link, sources: [src(1)],
+      csv: () => [["technology", "capacity_factor", "mw_needed_for_this_data_center"]].concat(D.tech.map(t => [t.label, t.cf, Math.round(state.mw * state.lf / 100 / t.cf)])) });
+  }
   window.addEventListener("load", resize);
 })();

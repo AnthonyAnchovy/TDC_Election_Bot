@@ -225,7 +225,7 @@
     if (opts.id) {
       const b = document.createElement("button"); b.type = "button"; b.textContent = "Copy link";
       b.addEventListener("click", async () => {
-        const url = location.href.split("#")[0] + "#" + opts.id;
+        const url = opts.link ? opts.link() : location.href.split("#")[0] + "#" + opts.id;
         try { await navigator.clipboard.writeText(url); b.textContent = "Copied"; } catch (e) { location.hash = opts.id; b.textContent = "Link in address bar"; }
         setTimeout(() => { b.textContent = "Copy link"; }, 1800);
       });

@@ -536,3 +536,17 @@ Page: `site/learn.html`, script `site/assets/learn.js`.
   neighborhood so readers pick their own. Shares add to within 1% for 75 of 77 areas; the gap is slivers under 1%, which are dropped, and stretches where the two maps draw the lakefront differently.
 - **In the simulator** the same card adds who led that ward in the election just drawn, so a reader can see their own
   ward flip from one simulation to the next.
+
+## 21. Cross-page polish (2026-12-12, round 4)
+
+- Every chart now carries the same foot the forecast sites use: a source line with links, "Copy link" and, where
+  there's a table behind it, "Get the data" as CSV. Added on the World Cup page (four), the data center tool (two) and
+  the simulator.
+- **Links reopen what you were looking at.** The data center tool keeps its scenario in the address
+  (`#mw=300&lf=80&r=util:...`), so a copied link opens the same campus, load factor and comparison; the simulator
+  already did this for a simulated election (`#sim-N`); the forecast page does it for a ward card (`#ward-N`).
+- World Cup tables sort like the others (the forecast bar sorts by the first team's chance). The simulator's ward map
+  uses the site's hover card instead of the browser's slow native tooltip, keeping a text label for screen readers
+  and the native tooltip only inside embeds, which don't load the site script.
+- The data center heading names what it compares against ("Against Virginia's electricity use") instead of always
+  saying "the utility".

@@ -137,7 +137,7 @@ Parallel rules as in round 2. Step 15 owns `site.css` and `common.js`; 16 owns `
       skips cleanly when it doesn't. Tests with a mocked HTTP layer (no network). A short README section with the
       one-time setup (create account, create token with chart read/write and folder scopes, add the secret, run the
       workflow once). The site's Chicago page shows the Datawrapper embeds only once chart IDs exist.
-- [ ] 19 Cross-page polish: sortable tables everywhere tables exist, source lines on the World Cup, data center and
+- [x] 19 (done 2026-12-12 by the live chat session; DECISIONS.md section 21) Cross-page polish: sortable tables everywhere tables exist, source lines on the World Cup, data center and
       simulator charts, "copy link" on each chart, consistent hover cards.
 - [ ] 20 Verify with a fresh agent (numbers, phone layout, light/dark, embeds, no secrets); fix; send Anthony the final
       link, what changed, the Datawrapper setup clicks, and an updated application email draft.

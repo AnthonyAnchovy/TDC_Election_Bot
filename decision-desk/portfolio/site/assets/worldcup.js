@@ -63,7 +63,7 @@
         .forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
       tb.appendChild(tr);
     });
-    t.appendChild(tb); document.getElementById("scores").replaceChildren(t);
+    t.appendChild(tb); document.getElementById("scores").replaceChildren(P.sortable(t));
   }
 
   function calib() {
@@ -100,8 +100,10 @@
     rows.forEach(r => {
       const tr = document.createElement("tr");
       const a = document.createElement("td"); a.textContent = `${r.home} vs. ${r.away}`; a.title = `${r.date}, ${r.stage}. Elo ${r.elo[0]} vs ${r.elo[1]}`;
+      a.dataset.sort = r.date + " " + r.home;
       const b = document.createElement("td"); b.textContent = r.score + (r.shootout ? ` (${r.shootout} on pens)` : "");
-      const c = document.createElement("td"); c.className = "l bar-cell";
+      b.dataset.sort = r.score.split("-").reduce((x, y) => +x + +y, 0);
+      const c = document.createElement("td"); c.className = "l bar-cell"; c.dataset.sort = r.p[0];
       const svg = document.createElementNS(ns, "svg"); svg.setAttribute("width", 180); svg.setAttribute("height", 16);
       const [h, a2] = r.score.split("-").map(Number); const y = h > a2 ? 0 : h === a2 ? 1 : 2;
       let x0 = 0;
@@ -121,9 +123,25 @@
       const d = document.createElement("td"); d.textContent = Math.round(r.p_result * 100) + "%";
       tr.append(a, b, c, d); tb.appendChild(tr);
     });
-    t.appendChild(tb); document.getElementById("matches").replaceChildren(t);
+    t.appendChild(tb); document.getElementById("matches").replaceChildren(P.sortable(t));
   }
 
   scores(); matches();
+  const SRC = [{ label: "Mart Jürisoo's international results dataset (CC0)", url: "https://github.com/martj42/international_results" },
+    { label: "Elo method after World Football Elo Ratings", url: "https://www.eloratings.net/about" }];
+  const panel = id => document.getElementById(id).closest(".panel");
+  // give each chart's heading the id its "Copy link" points to
+  [["title", "title-odds"], ["scores", "scores-h"], ["calib", "calib-h"], ["matches", "matches-h"]].forEach(([id, h]) => {
+    let e = panel(id).previousElementSibling; while (e && e.tagName !== "H2") e = e.previousElementSibling; if (e) e.id = h; });
+  P.chartFoot(panel("title"), { id: "title-odds", sources: SRC,
+    csv: () => [["team"].concat(cps.map(c => c.label))].concat(Object.keys(cps[0].odds).map(t => [t].concat(cps.map(c => c.odds[t] !== undefined ? c.odds[t] : "")))) });
+  P.chartFoot(panel("scores"), { id: "scores-h", sources: SRC,
+    csv: () => [["forecast", "rps", "rps_group", "rps_knockout", "log_loss", "top_pick_right"]].concat(["live", "frozen", "base"].map(k =>
+      [k, S[k].rps, S[k].group ? S[k].group.rps : "", S[k].knockout ? S[k].knockout.rps : "", S[k].log_loss, S[k].top_pick_right])) });
+  P.chartFoot(panel("calib"), { id: "calib-h", sources: SRC,
+    csv: () => [["bin", "n", "forecast", "observed"]].concat(D.calibration.map(c => [c.bin, c.n, c.forecast, c.observed])) });
+  P.chartFoot(panel("matches"), { id: "matches-h", sources: SRC,
+    csv: () => [["date", "stage", "team_1", "team_2", "score", "shootout", "elo_1", "elo_2", "p_team_1", "p_draw", "p_team_2", "rps"]]
+      .concat(D.matches.map(m => [m.date, m.stage, m.home, m.away, m.score, m.shootout || "", m.elo[0], m.elo[1], m.p[0], m.p[1], m.p[2], m.rps])) });
   P.responsive(() => { titleChart(); calib(); matches(); });
 })();
