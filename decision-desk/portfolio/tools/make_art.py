@@ -143,8 +143,8 @@ def datacenter() -> str:
     for x in (1110, 1160):
         g.append(f'<rect x="{x - 2}" y="40" width="4" height="90" fill="#d1d5db"/><circle cx="{x}" cy="40" r="4" fill="#d1d5db"/>'
                  f'<path d="M{x} 40 l0 -34 M{x} 40 l30 18 M{x} 40 l-30 18" stroke="#d1d5db" stroke-width="4" stroke-linecap="round"/>')
-    g.append(f'<rect x="560" y="120" width="26" height="120" fill="#9ca3af"/><rect x="556" y="116" width="34" height="8" fill="{RED}"/>'
-             f'<circle cx="575" cy="96" r="14" fill="#e5e7eb" opacity="0.9"/><circle cx="590" cy="78" r="18" fill="#e5e7eb" opacity="0.7"/>')
+    g.append(f'<rect x="620" y="120" width="26" height="120" fill="#9ca3af"/><rect x="616" y="116" width="34" height="8" fill="{RED}"/>'
+             f'<circle cx="635" cy="96" r="14" fill="#e5e7eb" opacity="0.9"/><circle cx="650" cy="78" r="18" fill="#e5e7eb" opacity="0.7"/>')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" '
             f'aria-label="Illustration of a data center campus with cooling units, a substation, transmission towers, '
             f'and solar, wind and gas generation">{"".join(g)}</svg>')
