@@ -284,3 +284,6 @@ table.matrix th { text-align: center; }
 .topline .nm .portrait { width: 40px; height: 40px; }
 :root[data-theme="dark"] .hero-art, :root[data-theme="dark"] .story .art, :root[data-theme="dark"] .card .art { filter: brightness(0.82); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero-art, :root:not([data-theme="light"]) .story .art, :root:not([data-theme="light"]) .card .art { filter: brightness(0.82); } }
+.newbie { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: var(--tint); padding: 12px 16px; margin: 28px 0 0; font: 500 15px/1.4 var(--sans); border-top: 2px solid var(--ink); }
+.newbie b { font-weight: 800; }
+.newbie a { font-weight: 700; color: var(--red); }

@@ -159,7 +159,7 @@ round 3 still stand, and step 20 (verification) runs last, after this round.
       code (a Chicago skyline header for the Chicago pages, a data center and transmission scene for the tool, a
       pitch for the World Cup page, small spot illustrations for the home page cards); placeholder portraits; a
       shared glossary tooltip helper (`P.term`) and glossary data.
-- [~] 22 (claimed 2026-12-12 13:22 CT by the live chat session) "How the forecast works" for newcomers
+- [x] 22 (done 2026-12-12 by the live chat session; DECISIONS.md section 17) "How the forecast works" for newcomers
       (`site/learn.html`): "What does 68% mean?" in pictures (100 people, a weather-forecast analogy); an animation
       that drops 10,000 real simulated elections (from sim.js, official inputs) into piles by winner, with
       play/pause and a reduced-motion fallback; the steps of the model as an illustrated flow; linked from the

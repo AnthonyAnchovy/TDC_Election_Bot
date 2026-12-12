@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   const PAGES = [
-    ["index.html", "Home"], ["simulator.html", "Chicago simulator"], ["datacenter.html", "Data center power"],
+    ["index.html", "Home"], ["learn.html", "How it works"], ["simulator.html", "Chicago simulator"], ["datacenter.html", "Data center power"],
     ["chicago.html", "Chicago forecast"], ["midterm.html", "2026 scorecard"], ["worldcup.html", "World Cup"],
     ["methods.html", "Methods"], ["projects.html", "Projects"],
   ];

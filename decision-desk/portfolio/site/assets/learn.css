@@ -1,0 +1,31 @@
+/* "How the forecast works" explainer */
+.learn-sec { margin-bottom: 8px; }
+.learn-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 40px; align-items: start; }
+.learn-two p { font-size: 17px; }
+#hundred-text { font: 700 22px/1.35 var(--sans); letter-spacing: -0.01em; }
+.hundred-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; max-width: 420px; }
+.hundred-grid i { aspect-ratio: 1; border-radius: 3px; display: block; transform: scale(0.2); opacity: 0; transition: transform 300ms, opacity 300ms; }
+.hundred-grid.on i { transform: none; opacity: 1; }
+.analogy { display: flex; gap: 14px; align-items: flex-start; background: var(--tint); padding: 14px; margin-top: 12px; }
+.analogy p { margin: 0; font-size: 15px; }
+.watch-wrap { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--grid); }
+#canvas { display: block; width: 100%; height: 380px; }
+.flow { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  counter-reset: step; border-top: 2px solid var(--ink); }
+.flow li { padding: 14px 18px 16px 0; counter-increment: step; position: relative; }
+.flow li + li { padding-left: 18px; border-left: 1px solid var(--grid); }
+.flow svg { width: 44px; height: 44px; color: var(--red); display: block; margin-bottom: 8px; }
+.flow h3 { margin: 0 0 6px; font-size: 17px; }
+.flow h3::before { content: counter(step) ". "; color: var(--ink-2); }
+.flow p { font-size: 15px; color: var(--ink-2); margin: 0; }
+.band { margin: 22px 0 8px; position: relative; height: 90px; max-width: 760px; }
+@media (max-width: 760px) {
+  .learn-two { grid-template-columns: minmax(0, 1fr); }
+  .flow li, .flow li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--grid); }
+  #canvas { height: 320px; }
+}
+@media (prefers-reduced-motion: reduce) { .hundred-grid i { transition: none; } }
+.analogy svg { flex: none; width: 56px; height: 56px; }
+.newbie { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: var(--tint); padding: 12px 16px; margin: 28px 0 0; font: 500 15px/1.4 var(--sans); border-top: 2px solid var(--ink); }
+.newbie b { font-weight: 800; }
+.newbie a { font-weight: 700; color: var(--red); }

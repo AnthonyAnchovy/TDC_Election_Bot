@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the forecast works, in pictures</title>
+<meta name="description" content="What a 68% chance means, 10,000 simulated Chicago mayoral elections dropping into piles as you watch, and the forecast's steps in pictures. For people new to election forecasts.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/sim.css">
+<link rel="stylesheet" href="assets/learn.css">
+<script src="assets/common.js"></script>
+</head>
+<body>
+<figure class="hero-art"><img src="img/chicago-skyline.svg" alt="" width="1200" height="300"></figure>
+<main class="wrap">
+  <div class="kicker">Explainer · for anyone new to forecasts</div>
+  <h1>What does "68 in 100" mean?</h1>
+  <p class="dek">Election forecasts don't say who will win. They say how often each candidate wins when you play the election out many times. Here is what that means for Chicago's mayoral race, in pictures, using the forecast's real numbers.</p>
+  <p class="byline">By Anthony Oliveira</p>
+
+  <section id="hundred" class="learn-sec">
+    <h2>If Chicago could vote 100 times</h2>
+    <div class="learn-two">
+      <div>
+        <p id="hundred-text">Loading the forecast…</p>
+        <p>That's not a prediction of the vote. A candidate can be the clear favorite and still get only a third of the votes in February, because the field is split 14 ways.</p>
+        <div class="analogy">
+          <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><path d="M8 30 A24 22 0 0 1 56 30 Z" fill="var(--s1)"/><path d="M8 30 q6 -6 12 0 q6 -6 12 0 q6 -6 12 0 q6 -6 12 0" fill="none" stroke="var(--page)" stroke-width="2"/><path d="M32 30 v20 q0 6 -6 6 q-5 0 -5 -5" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></svg>
+          <p><b>Think of a weather forecast.</b> On a day with a 70% chance of rain, you bring an umbrella, and you aren't shocked when it stays dry. A forecast is right if things it calls 70% likely happen about 70% of the time, not every time.</p>
+        </div>
+      </div>
+      <div>
+        <div id="grid" class="hundred-grid" role="img" aria-label="100 squares colored by how many of 100 elections each candidate wins"></div>
+        <div class="legend" id="grid-legend"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="watch" class="learn-sec">
+    <h2>Watch 10,000 elections</h2>
+    <p class="chart-dek">This runs the forecast's own model in your browser, one simulated election at a time. Each falling dot is an election; it lands in the pile of whoever wins it, after the <span data-term="runoff">runoff</span> if there is one. These are the same draws as the <a href="simulator.html">simulator's</a>: election number 17 here is simulation 17 there.</p>
+    <div class="sim-actions">
+      <button type="button" class="btn primary" id="play">Play</button>
+      <span class="seg" role="group" aria-label="Speed" id="speed"></span>
+      <button type="button" class="btn" id="reset">Reset</button>
+      <span class="meta" id="count" aria-live="polite"></span>
+    </div>
+    <div class="watch-wrap"><canvas id="canvas" aria-label="Animation of simulated elections falling into piles by winner"></canvas></div>
+    <p class="note" id="watch-note"></p>
+  </section>
+
+  <section id="steps" class="learn-sec">
+    <h2>How the forecast gets there</h2>
+    <p class="chart-dek">Five steps, each one a choice you can read about, and challenge, in the <a href="methods.html">decision log</a>.</p>
+    <ol class="flow">
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="6" width="32" height="38" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 16h18M15 24h18M15 32h10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3>Read the polls</h3>
+        <p>Only one public <span data-term="poll">poll</span> of this field exists. Newer, bigger, better polls count more once they arrive.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40h36" stroke="currentColor" stroke-width="3"/><rect x="10" y="24" width="7" height="16" fill="currentColor"/><rect x="21" y="14" width="7" height="26" fill="currentColor"/><rect x="32" y="20" width="7" height="20" fill="currentColor"/></svg>
+        <h3>Add what else we know</h3>
+        <p>Offices held, past results, money raised and endorsements: the <span data-term="fundamentals">fundamentals</span>. They matter most when polls are scarce.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="24" r="11" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="31" cy="24" r="11" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+        <h3>Blend them, honestly</h3>
+        <p>Each source is weighted by how wrong it tends to be. Chicago polls months out have missed by a lot, so the ranges are wide.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><g fill="currentColor"><circle cx="10" cy="12" r="4"/><circle cx="24" cy="10" r="4"/><circle cx="38" cy="14" r="4"/><circle cx="16" cy="26" r="4"/><circle cx="31" cy="27" r="4"/><circle cx="10" cy="38" r="4"/><circle cx="24" cy="40" r="4"/><circle cx="38" cy="38" r="4"/></g></svg>
+        <h3>Play it out 10,000 times</h3>
+        <p>Each <span data-term="simulation">simulation</span> splits the <span data-term="undecided">undecided voters</span>, moves voting blocs together, and sometimes removes candidates facing ballot challenges.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34 L20 22 L28 30 L40 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 14h8v8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3>Count the winners</h3>
+        <p>When nobody passes 50%, the top two go to a runoff where other candidates' voters pick a side. Who wins most often is the forecast.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="why-wide" class="learn-sec">
+    <h2>Why the ranges are so wide</h2>
+    <p class="chart-dek">The model learned how far Chicago mayoral polls missed in 2019 and 2023. Five months out, with a third of voters undecided, a candidate polling 35% could plausibly end up anywhere in this band. Both of the last two mayors, Lori Lightfoot and Brandon Johnson, were in single digits months before they made the runoff.</p>
+    <div id="band" class="band"></div>
+  </section>
+
+  <section class="learn-sec">
+    <h2>Now try it</h2>
+    <div class="cards">
+      <a class="card" href="simulator.html"><div class="kicker">Interactive</div><h3>Run one election yourself</h3><p>Pull a simulated election, ward map and runoff included, or tell the model about a new poll.</p></a>
+      <a class="card" href="chicago.html"><div class="kicker">Forecast</div><h3>The full forecast</h3><p>Every candidate's odds, the vote-share ranges, the ward map and the polls.</p></a>
+      <a class="card" href="midterm.html"><div class="kicker">Scorecard</div><h3>Was the last forecast any good?</h3><p>How my 2026 midterm forecast and election-night calls held up, misses first.</p></a>
+    </div>
+  </section>
+</main>
+<script src="assets/sim.js"></script>
+<script src="assets/learn.js"></script>
+</body>
+</html>
