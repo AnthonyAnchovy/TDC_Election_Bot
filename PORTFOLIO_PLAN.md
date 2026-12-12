@@ -98,5 +98,46 @@ Pull and rebase before every push. pytest in decision-desk/ must pass before eve
       linking the code repo, and set the bot repo's daily Action to also push rebuilt `data/` into it (needs a token:
       if that can't be done without a secret, document the one-time setup in the README instead). Keep the bot repo's
       own Pages workflow working too.
-- [ ] 14 (left for the next scheduled run, a session that has not seen the build) Verify with a fresh agent (numbers, phone layout, light/dark, embeds, no secrets); fix; send Anthony the
+- [ ] 14 (moved: do it as step 20, after round 3) Verify with a fresh agent (numbers, phone layout, light/dark, embeds, no secrets); fix; send Anthony the
       final link, what changed, and an updated application email draft.
+
+## Round 3 (Anthony, Dec 12, 12:10 CT)
+
+Anthony wants the design, layout and interactivity to match what FiveThirtyEight, Silver Bulletin and Split Ticket
+do. Read: adopt their information design and interaction conventions, not their branding (no copied logos,
+colours or names). His choices: **data-desk sans** look (bold sans headlines, tabular numbers, denser chart grids,
+"X in 100" toplines, chart source lines); **yes to a Datawrapper pipeline** (he is creating a free Datawrapper
+account and will add an API token as the GitHub secret `DATAWRAPPER_TOKEN`).
+
+Conventions to use: 538's "X in 100" phrasing and a sample of simulations near the top (dots or histogram), a
+"what-if" tool, the Senate "snake" chart, forecast-over-time lines with hover; Silver Bulletin's update banner with
+simulation counts ("Updated ... 10,000 simulations; X won N of them"), Datawrapper-style charts with a source line
+under each, pollster tables; Split Ticket's colour-coded rating chips and sortable, searchable race tables.
+
+Parallel rules as in round 2. Step 15 owns `site.css` and `common.js`; 16 owns `chicago.html`/`chicago.js`; 17 owns
+`midterm.html`/`midterm.js`; 18 adds only new files (Python module, workflow, tests); 19 starts after 15-17.
+
+- [~] 15 (claimed 2026-12-12 12:52 CT by the live chat session) Data-desk restyle: sans headlines (Libre Franklin
+      800), tabular numbers, tighter chart grid, chart source/credit line style (`.chart-foot`), rating chip styles,
+      sortable-table helper in common.js (`P.sortable(table)`), "copy link to this chart" anchors.
+- [~] 16 (claimed 2026-12-12 12:52 CT by the live chat session) Chicago forecast page as a forecast dashboard:
+      update banner with simulation counts; "X in 100" topline for the leading candidates; 100 simulated elections as
+      dots coloured by winner, each linking to that simulation in the simulator; first-round share histogram with a
+      candidate picker and the 50% line; runoff matchup matrix; polls table (used and excluded, with weights and
+      reasons); source lines under every chart.
+- [ ] 17 Midterm scorecard, Split Ticket and 538 conventions: a Senate snake chart (races ordered by the forecast
+      margin, coloured by forecast probability, each marked with the actual winner and whether the model missed), a
+      sortable, searchable race table with colour-coded rating chips (Safe/Likely/Lean/Tossup from the raters' data
+      already in midterm_scorecard.json), source lines under every chart.
+- [ ] 18 Datawrapper pipeline: `portfolio/datawrapper.py` creates (first run) or updates (later runs) three charts
+      from the Chicago forecast via the Datawrapper API v3 (win probability bars, forecast over time, first-round
+      share ranges), uploads the data, sets titles/notes/source lines, and publishes; chart IDs are stored in
+      `portfolio/datawrapper_charts.json` and committed by the workflow. Workflow
+      `.github/workflows/portfolio-datawrapper.yml` runs after the daily build when `DATAWRAPPER_TOKEN` exists and
+      skips cleanly when it doesn't. Tests with a mocked HTTP layer (no network). A short README section with the
+      one-time setup (create account, create token with chart read/write and folder scopes, add the secret, run the
+      workflow once). The site's Chicago page shows the Datawrapper embeds only once chart IDs exist.
+- [ ] 19 Cross-page polish: sortable tables everywhere tables exist, source lines on the World Cup, data center and
+      simulator charts, "copy link" on each chart, consistent hover cards.
+- [ ] 20 Verify with a fresh agent (numbers, phone layout, light/dark, embeds, no secrets); fix; send Anthony the final
+      link, what changed, the Datawrapper setup clicks, and an updated application email draft.
