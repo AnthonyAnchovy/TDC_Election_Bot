@@ -7,8 +7,9 @@ Writes to portfolio/site/data/:
   chicago_timeline.json   one topline row per build date, so the site can draw the forecast over time
   chicago_wards.geojson   the 50 wards of the 2023- map, from the data pack's outlines
   chicago_field.json      the field file, with sources, for the candidate table
+  midterm_scorecard.json  the 2026 retrospective: forecast scores, race table, Senate seats, the desk's calls
 
-Other pieces (midterm scorecard, World Cup) add their writers here as they are built. The build is deterministic
+The World Cup piece adds its writer here as they are built. The build is deterministic
 for a given date and inputs (fixed seed), so a daily run that changes nothing writes nothing new.
 """
 from __future__ import annotations
@@ -60,6 +61,15 @@ def build_chicago(n_sims: int, today: date | None) -> dict:
     return out
 
 
+def build_midterm() -> dict:
+    import sys
+    sys.path.insert(0, str(HERE.parent))
+    from portfolio import midterm
+    out = midterm.run()
+    write("midterm_scorecard.json", out)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sims", type=int, default=None)
@@ -70,6 +80,9 @@ def main():
     out = build_chicago(args.sims or chicago_model.N_SIMS, args.today)
     lead = out["candidates"][0]
     print(f"chicago: {lead['short']} {lead['p_win']}% to win, runoff {out['p_runoff']}% -> {SITE_DATA}")
+    mid = build_midterm()
+    print(f"midterm: model Brier {mid['scores']['model']['brier']} on {mid['scores']['model']['n']} races, "
+          f"{len(mid['calls']['wrong'])} wrong desk calls of {mid['calls']['checked']}")
 
 
 if __name__ == "__main__":

@@ -40,7 +40,7 @@ before every push.
 
 - [x] 1 Chicago field researched and pack filled (2026-12-12: 14 candidates on track; ballot certified Dec 17, so re-run `python -m portfolio.fill_pack` after that. See portfolio/DECISIONS.md)
 - [x] 1 Chicago model + outputs (2026-12-12: `python -m portfolio.build` -> portfolio/site/data/; daily Action)
-- [ ] 2 Midterm retrospective
+- [x] 2 Midterm retrospective (2026-12-12: portfolio/midterm.py -> site/data/midterm_scorecard.json)
 - [ ] 3 World Cup piece
 - [ ] 4 Site
 - [ ] 5 Decision log

@@ -149,3 +149,58 @@ Mendoza is close, to 75% on the Northwest and Southwest sides.
 **Pipeline.** `python -m portfolio.build` is deterministic (fixed seed) and writes only files that changed. A daily
 GitHub Action (`.github/workflows/portfolio-build.yml`) reruns it with today's date and commits the data. numpy and
 pandas went into `requirements-dev.txt`, not `requirements.txt`: the bot itself doesn't need them.
+
+## 2. Midterm retrospective (2026-12-12)
+
+Code: `portfolio/midterm.py`; results fetched once by `portfolio/tools/fetch_midterm_results.py` into
+`portfolio/midterm/data/results_2026.csv`. Output: `site/data/midterm_scorecard.json`.
+
+**What counts as "the forecast", stated plainly.** On election night the desk had no probabilistic pre-election
+forecast. The field (6 PM ET) placed each Senate race at its 2024 presidential margin at midterm turnout, and County
+Watch had final polls for 15 races. The pre-election model (`cw_pre`: polling average blended with ratings, widths
+fitted on 2000-2024) was committed on Nov 17, two weeks *after* the election. Its fit contains no 2026 result, so it
+is a fair out-of-sample test, but it is a backtest, and the site says so in those words. *Rejected:* presenting the
+Nov 17 model as if it had been published before the election (it wasn't); scoring only the 6 PM baseline (it was
+never meant as a forecast and would make a weak strawman).
+
+**Forecasts compared, on the same 71 Senate and governor races:** the model; the polling average alone (14 Senate
+races with polls); the 12-rater consensus; Cook, Sabato and Silver Bulletin individually (each rating turned into a
+margin and chance by the same lookup, so the comparison is of the ratings, not of different conversions); and the
+6 PM baseline (winners and margins only). Scores: Brier, log loss, share of winners right, mean absolute margin
+error, and mean signed error (positive = the non-Republican side did better than forecast).
+
+**The raters' national mood was left in.** The model normally swaps the mood the raters assume for the generic
+ballot. That needs a final 2026 generic-ballot figure I could not source and verify from here, so the ratings enter
+as rated. This probably makes the model look a little worse in a wave year, and the scorecard says so.
+
+**Results.** Wikipedia's 2026 Senate, governor and House pages (they cite the states' canvasses), retrieved
+Dec 12, 2026. Margins are the leading Democrat (or an independent who outpolled every Democrat: Nebraska, Idaho and
+South Dakota's Senate races, Alaska's House seat) minus the leading Republican; ranked-choice races use the final
+round. Two parsing bugs were caught by checking surprising numbers, not by tests: Minnesota's DFL label (which
+first made MN-SEN look like R+42) and Alaska's two-round listing. The Senate total was checked against Wikipedia's
+own summary (54 D + 2 I = 56). Eight House districts are missing from the parsed table; no statewide race is.
+
+**What it found (the honest version):**
+- The model: Brier 0.058, 65 of 71 winners right (92%). All six misses (KS-GOV, KS-SEN, MS-SEN, NV-GOV, SC-SEN,
+  TX-GOV) were Republican-favored races that Democrats won, and the average error was 5.8 points toward Republicans.
+  Every race the model gave Democrats 30-90% went Democratic: it was not overconfident, it was *underconfident in
+  one direction*, the signature of a shared polling and ratings miss in a wave, not of bad race-level widths.
+- The Senate: the model expected 52.8 Democratic and independent seats and gave 56 or more a 7.6% chance. The
+  result was 56.
+- Polls alone beat the blend on the 14 polled races (Brier 0.114 vs 0.125; ratings alone 0.181). Ratings pulled the
+  blend toward the raters' milder mood. The model's 85/15 polls-to-ratings weights came from 2000-2024, when that was
+  the right call more often than not.
+- Among raters, Silver Bulletin's ratings had the lowest bias (+4.2) and a Brier (0.060) close to the model's; Cook's
+  were the most cautious (Brier 0.085, 12 misses counting toss-ups).
+- *Rejected framing:* "the model was 92% accurate." Most races are not close; accuracy flatters any forecast.
+  The scorecard leads with Brier and the direction of the misses.
+
+**The night's calls.** 111 races the desk called itself (by majority vote or override), checked against the results:
+3 were wrong (MN-01 called R, won by the Democrat by 0.1; MS-SEN called R, won by the Democrat by 0.9; MT-02 called D
+by apparent mistake) and all three were retracted that night; MT-01 was retracted and then called correctly. On the
+74 races both the desk and the NYT feed called (NYT shows AP's calls), the desk was first every time, by a median
+105 minutes. Caveats, said on the page: the outlet time is when the bot read the call, not when NYT made it (the feed
+was read every few minutes from 7:01 PM ET, so this is minutes, not hours); 65 of the 74 are House races, because
+NYT's statewide calls weren't read from the feed; and Decision Desk HQ's calls were typed in by hand, so the desk's
+"lead" over DDHQ (30 of 30) mostly measures typing speed and is shown only with that warning. Calling early is easy;
+the number that matters is 3 wrong of 107, all retracted.

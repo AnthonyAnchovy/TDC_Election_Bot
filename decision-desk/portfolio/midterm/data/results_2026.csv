@@ -1,0 +1,499 @@
+race,office,d_pct,r_pct,winner,margin,candidates
+AK-GOV,GOV,51.1,27.9,D,23.2,Jonathan Kreiss-Tomkins (D) 51.1; Bernadette Wilson (R) 27.9; Dave Bronson (R) 13.6; Treg Taylor (R) 7.2
+AL-GOV,GOV,47.9,51.8,R,-3.9,Tommy Tuberville (R) 51.8; Doug Jones (D) 47.9
+AR-GOV,GOV,38.6,53.8,R,-15.2,Sarah Huckabee Sanders (R) 53.8; Fredrick Love (D) 38.6
+AZ-GOV,GOV,55.7,42.5,D,13.2,Katie Hobbs (D) 55.7; Andy Biggs (R) 42.5
+CA-GOV,GOV,65.7,34.3,D,31.4,Xavier Becerra (D) 65.7; Steve Hilton (R) 34.3
+CO-GOV,GOV,61.1,33.2,D,27.9,Phil Weiser (D) 61.1; Victor Marx (R) 33.2; Greg Lopez (I) 2.8
+CT-GOV,GOV,59.6,40.4,D,19.2,Ned Lamont (D) 59.6; Ryan Fazio (R) 40.4
+FL-GOV,GOV,48.7,50.0,R,-1.3,Byron Donalds (R) 50.0; David Jolly (D) 48.7; Frank Russo (I) 0.3; Charles Burkett (I) 0.2; Dean Abrams (I) 0.2; Jeffrey Datto (I) 0.1; Moe Dimanche (I) 0.1
+GA-GOV,GOV,54.3,45.7,D,8.6,Keisha Lance Bottoms (D) 54.3; Rick Jackson (R) 45.7
+HI-GOV,GOV,72.6,27.4,D,45.2,Josh Green (D) 72.6; Gary Cordery (R) 27.4
+IA-GOV,GOV,55.5,44.4,D,11.1,Rob Sand (D) 55.5; Zach Lahn (R) 44.4
+ID-GOV,GOV,32.3,56.9,R,-24.6,Brad Little (R) 56.9; Terri Pickens (D) 32.3; John Stegner (I) 7.6
+IL-GOV,GOV,60.8,35.8,D,25.0,JB Pritzker (D) 60.8; Darren Bailey (R) 35.8; Collin Corbett (I) 3.4
+KS-GOV,GOV,50.5,49.5,D,1.0,Cindy Holscher (D) 50.5; Ty Masterson (R) 49.5
+MA-GOV,GOV,62.3,34.3,D,28.0,Maura Healey (D) 62.3; Mike Minogue (R) 34.3; Andrea C. James (I) 3.3
+MD-GOV,GOV,65.4,30.3,D,35.1,Wes Moore (D) 65.4; Dan Cox (R) 30.3
+ME-GOV,GOV,54.2,37.7,D,16.5,Hannah Pingree (D) 54.2; Robert B. Charles (R) 37.7; Rick Bennett (I) 8.1
+MI-GOV,GOV,54.6,43.7,D,10.9,Jocelyn Benson (D) 54.6; John James (R) 43.7
+MN-GOV,GOV,55.5,42.6,D,12.9,Amy Klobuchar (D) 55.5; Lisa Demuth (R) 42.6
+NE-GOV,GOV,42.7,50.2,R,-7.5,Jim Pillen (R) 50.2; Lynne Walz (D) 42.7
+NH-GOV,GOV,47.0,51.4,R,-4.4,Kelly Ayotte (R) 51.4; Cinde Warmington (D) 47.0
+NM-GOV,GOV,57.4,42.6,D,14.8,Deb Haaland (D) 57.4; Gregg Hull (R) 42.6
+NV-GOV,GOV,51.7,43.9,D,7.8,Aaron Ford (D) 51.7; Joe Lombardo (R) 43.9; Danielle Ford (I) 2.9
+NY-GOV,GOV,60.2,39.6,D,20.6,Kathy Hochul (D) 60.2; Bruce Blakeman (R) 39.6
+OH-GOV,GOV,52.6,44.1,D,8.5,Amy Acton (D) 52.6; Vivek Ramaswamy (R) 44.1
+OK-GOV,GOV,45.9,51.9,R,-6.0,Mike Mazzei (R) 51.9; Cyndi Munson (D) 45.9; Robert Brooks Sr. (I) 1.0; Jerry Griffin (I) 0.7; Orlando Bush (I) 0.4
+OR-GOV,GOV,53.3,43.6,D,9.7,Tina Kotek (D) 53.3; Christine Drazan (R) 43.6
+PA-GOV,GOV,60.6,38.1,D,22.5,Josh Shapiro (D) 60.6; Stacy Garrity (R) 38.1
+RI-GOV,GOV,57.7,13.2,D,44.5,Helena Foulkes (D) 57.7; Ken Block (I) 27.8; Aaron Guckian (R) 13.2; C. D. Reynolds (I) 0.6; Jasjit Gotra (I) 0.5
+SC-GOV,GOV,47.1,51.6,R,-4.5,Alan Wilson (R) 51.6; Jermaine Johnson (D) 47.1
+SD-GOV,GOV,36.5,63.5,R,-27.0,Larry Rhoden (R) 63.5; Dan Ahlers (D) 36.5
+TN-GOV,GOV,43.0,45.5,R,-2.5,Marsha Blackburn (R) 45.5; Jerri Green (D) 43.0; David Hatley (I) 9.3; Lauren Pinkston (I) 1.2; Dean Brewer (I) 0.2; Ray Brown (I) 0.1; Wendell Jackson (I) 0.1; Eddie Lee Murphy (I) 0.1; Robert Vick (I) 0.1; Misam Abidi (I) 0.1; Charles Van Morgan (I) 0.1; L. Webb Taylor (I) 0.1; Dave Seeman (I) 0.0; Victor Scoggin (I) 0.0; Karl Smithson (I) 0.0
+TX-GOV,GOV,52.8,45.6,D,7.2,Gina Hinojosa (D) 52.8; Greg Abbott (R) 45.6
+VT-GOV,GOV,45.8,52.4,R,-6.6,Phil Scott (R) 52.4; Amanda Janoo (D) 45.8; Brian Judd (I) 0.8
+WI-GOV,GOV,53.9,45.9,D,8.0,David Crowley (D) 53.9; Tom Tiffany (R) 45.9
+WY-GOV,GOV,14.6,68.1,R,-53.5,Eric Barlow (R) 68.1; Kenneth Casner (D) 14.6
+AK-AL,HOUSE,48.6,51.4,R,-2.8,Eric Hafner (D) 7.9; Nick Begich III (R) 51.4; Bill Hill (I) 48.6
+AL-01,HOUSE,41.0,58.9,R,-17.9,Jerry Carl (R) 58.9; Clyde Jones Jr. (D) 41.0
+AL-02,HOUSE,53.7,46.1,D,7.6,Shomari Figures (D) 53.7; Rhett Marques (R) 46.1
+AL-03,HOUSE,36.0,63.8,R,-27.8,Mike Rogers (R) 63.8; Lee McInnis (D) 36.0
+AL-04,HOUSE,25.1,74.8,R,-49.7,Robert Aderholt (R) 74.8; Amanda Pusczek (D) 25.1
+AL-05,HOUSE,46.8,53.1,R,-6.3,Dale Strong (R) 53.1; Andrew Sneed (D) 46.8
+AL-06,HOUSE,42.5,57.4,R,-14.9,Gary Palmer (R) 57.4; Maurice Mercer (D) 42.5
+AL-07,HOUSE,69.5,30.5,D,39.0,Terri Sewell (D) 69.5; Ammie Akin (R) 30.5
+AR-01,HOUSE,31.0,65.4,R,-34.4,Rick Crawford (R) 65.4; Terri Green (D) 31.0
+AR-02,HOUSE,49.2,50.8,R,-1.6,French Hill (R) 50.8; Chris Jones (D) 49.2
+AR-03,HOUSE,41.5,54.8,R,-13.3,Steve Womack (R) 54.8; Robb Ryerse (D) 41.5
+AR-04,HOUSE,34.5,65.5,R,-31.0,Bruce Westerman (R) 65.5; James Russell (D) 34.5
+AZ-01,HOUSE,52.4,45.4,D,7.0,Amish Shah (D) 52.4; Jay Feely (R) 45.4
+AZ-02,HOUSE,48.6,49.6,R,-1.0,Eli Crane (R) 49.6; Jonathan Nez (D) 48.6
+AZ-03,HOUSE,87.4,,D,,Yassamin Ansari (D) 87.4
+AZ-04,HOUSE,62.4,35.2,D,27.2,Greg Stanton (D) 62.4; Zuhdi Jasser (R) 35.2
+AZ-05,HOUSE,48.3,51.7,R,-3.4,Mark Lamb (R) 51.7; Elizabeth Lee (D) 48.3
+AZ-06,HOUSE,53.0,44.9,D,8.1,JoAnna Mendoza (D) 53.0; Juan Ciscomani (R) 44.9
+AZ-07,HOUSE,72.0,28.0,D,44.0,Adelita Grijalva (D) 72.0; Daniel Butierez (R) 28.0
+AZ-08,HOUSE,48.8,51.2,R,-2.4,Abraham Hamadeh (R) 51.2; Bernadette Greene-Placentia (D) 48.8
+AZ-09,HOUSE,42.5,57.5,R,-15.0,Paul Gosar (R) 57.5; Dani Sterbinsky (D) 42.5
+CA-01,HOUSE,59.0,41.0,D,18.0,Mike McGuire (D) 59.0; James Gallagher (R) 41.0
+CA-02,HOUSE,66.6,33.4,D,33.2,Jared Huffman (D) 66.6; Robin Littau (R) 33.4
+CA-03,HOUSE,58.8,41.2,D,17.6,Ami Bera (D) 58.8; Robb Tucker (R) 41.2
+CA-04,HOUSE,52.5,,D,,Eric Jones (D) 52.5; Mike Thompson (D) 47.5
+CA-05,HOUSE,44.4,55.6,R,-11.2,Tom McClintock (R) 55.6; Michael Masuda (D) 44.4
+CA-06,HOUSE,58.9,,D,,Richard Pan (D) 58.9; Kevin Kiley (I) 41.1
+CA-07,HOUSE,52.1,,D,,Doris Matsui (D) 52.1; Mai Vang (D) 47.9
+CA-08,HOUSE,73.6,26.4,D,47.2,John Garamendi (D) 73.6; Rudy Recile (R) 26.4
+CA-09,HOUSE,67.3,32.7,D,34.6,Josh Harder (D) 67.3; John McBride (R) 32.7
+CA-10,HOUSE,69.8,30.2,D,39.6,Mark DeSaulnier (D) 69.8; Jeff Frese (R) 30.2
+CA-11,HOUSE,53.3,,D,,Scott Wiener (D) 53.3; Connie Chan (D) 46.7
+CA-12,HOUSE,80.4,,D,,Lateefah Simon (D) 80.4; Jamie Joyce (D) 19.6
+CA-13,HOUSE,62.9,37.1,D,25.8,Adam Gray (D) 62.9; Kevin Lincoln (R) 37.1
+CA-14,HOUSE,57.6,,D,,Aisha Wahab (D) 57.6; Melissa Hernandez (D) 42.4
+CA-15,HOUSE,80.0,20.0,D,60.0,Kevin Mullin (D) 80.0; Charles Hoelter (R) 20.0
+CA-16,HOUSE,78.0,22.0,D,56.0,Sam Liccardo (D) 78.0; Peter Soulé (R) 22.0
+CA-17,HOUSE,72.8,27.2,D,45.6,Ro Khanna (D) 72.8; Ritesh Tandon (R) 27.2
+CA-18,HOUSE,73.1,26.9,D,46.2,Zoe Lofgren (D) 73.1; Shane Lewis (R) 26.9
+CA-19,HOUSE,72.1,27.9,D,44.2,Jimmy Panetta (D) 72.1; Peter Coe Verbica (R) 27.9
+CA-20,HOUSE,39.0,61.0,R,-22.0,Vince Fong (R) 61.0; Sandra Van Scotter (D) 39.0
+CA-21,HOUSE,65.1,34.9,D,30.2,Jim Costa (D) 65.1; Kyle Kirkland (R) 34.9
+CA-22,HOUSE,68.2,31.8,D,36.4,Randy Villegas (D) 68.2; David Valadao (R) 31.8
+CA-23,HOUSE,49.3,50.7,R,-1.4,Jay Obernolte (R) 50.7; Tessa Lynn Hodge (D) 49.3
+CA-24,HOUSE,66.6,34.4,D,32.2,Salud Carbajal (D) 66.6; Bob Smith (R) 34.4
+CA-25,HOUSE,66.2,33.8,D,32.4,Raul Ruiz (D) 66.2; Joe Males (R) 33.8
+CA-26,HOUSE,63.5,36.5,D,27.0,Jacqui Irwin (D) 63.5; Sam Gallucci (R) 36.5
+CA-27,HOUSE,64.2,35.8,D,28.4,George T. Whitesides (D) 64.2; Jason Gibbs (R) 35.8
+CA-28,HOUSE,69.6,30.4,D,39.2,Judy Chu (D) 69.6; April Verlato (R) 30.4
+CA-29,HOUSE,57.3,,D,,Luz Rivas (D) 57.3; Angelica Dueñas (D) 42.7
+CA-30,HOUSE,77.6,22.4,D,55.2,Laura Friedman (D) 77.6; Scott Meyers (R) 22.4
+CA-31,HOUSE,66.4,33.6,D,32.8,Gil Cisneros (D) 66.4; Eric Ching (R) 33.6
+CA-32,HOUSE,67.1,32.9,D,34.2,Brad Sherman (D) 67.1; Larry Thompson (R) 32.9
+CA-33,HOUSE,69.1,30.9,D,38.2,Pete Aguilar (D) 69.1; Stephanie Vargas (R) 30.9
+CA-34,HOUSE,62.2,,D,,Angela Gonzales-Torres (D) 62.2; Jimmy Gomez (D) 37.8
+CA-35,HOUSE,66.9,33.1,D,33.8,Norma Torres (D) 66.9; Mike Cargile (R) 33.1
+CA-36,HOUSE,73.0,27.0,D,46.0,Ted Lieu (D) 73.0; Houston Brignano (R) 27.0
+CA-37,HOUSE,60.8,,D,,Sydney Kamlager-Dove (D) 60.8; Samantha Mota (D) 39.2
+CA-39,HOUSE,69.5,30.5,D,39.0,Mark Takano (D) 69.5; Steve Manos (R) 30.5
+CA-40,HOUSE,,52.5,R,,Ken Calvert (R) 52.5; Young Kim (R) 47.5
+CA-41,HOUSE,67.6,32.4,D,35.2,Linda Sánchez (D) 67.6; Mitch Clemmons (R) 32.4
+CA-42,HOUSE,62.0,38.0,D,24.0,Robert Garcia (D) 62.0; Brian Burley (R) 38.0
+CA-43,HOUSE,83.0,17.0,D,66.0,Maxine Waters (D) 83.0; Cristian Morales (R) 17.0
+CA-44,HOUSE,81.8,18.2,D,63.6,Nanette Barragán (D) 81.8; Genevieve Angel (R) 18.2
+CA-45,HOUSE,61.0,39.0,D,22.0,Derek Tran (D) 61.0; Chuong Vo (R) 39.0
+CA-46,HOUSE,71.6,28.4,D,43.2,Lou Correa (D) 71.6; David Pan (R) 28.4
+CA-47,HOUSE,58.6,41.4,D,17.2,Dave Min (D) 58.6; Jenny Le Roux (R) 41.4
+CA-48,HOUSE,59.9,40.1,D,19.8,Marni von Wilpert (D) 59.9; Jim Desmond (R) 40.1
+CA-49,HOUSE,59.6,40.4,D,19.2,Mike Levin (D) 59.6; Armen Kurdian (R) 40.4
+CA-50,HOUSE,63.8,36.2,D,27.6,Scott Peters (D) 63.8; Steve Cohen (R) 36.2
+CA-51,HOUSE,66.3,33.7,D,32.6,Sara Jacobs (D) 66.3; Ricardo Cabrera (R) 33.7
+CA-52,HOUSE,71.9,28.1,D,43.8,Juan Vargas (D) 71.9; Jeff Belle (R) 28.1
+CO-01,HOUSE,78.4,14.1,D,64.3,Melat Kiros (D) 78.4; Christy Peterson (R) 14.1; Shimon Blau (I) 5.5
+CO-02,HOUSE,74.7,23.4,D,51.3,Joe Neguse (D) 74.7; Kelley Dennison (R) 23.4
+CO-03,HOUSE,47.5,49.2,R,-1.7,Jeff Hurd (R) 49.2; Dwayne Romero (D) 47.5; Clifton Brown (I) 1.6
+CO-04,HOUSE,48.8,47.9,D,0.9,Eileen Laubacher (D) 48.8; Lauren Boebert (R) 47.9
+CO-05,HOUSE,50.7,45.6,D,5.1,Jessica Killin (D) 50.7; Jeff Crank (R) 45.6
+CO-06,HOUSE,65.7,31.1,D,34.6,Jason Crow (D) 65.7; Jason Clark (R) 31.1; Samir Ezzeldin Witta (I) 0.9
+CO-07,HOUSE,60.7,36.2,D,24.5,Brittany Pettersen (D) 60.7; Tim Bennett (R) 36.2; Joe Krzeczkowski (I) 1.2
+CO-08,HOUSE,55.5,40.6,D,14.9,Manny Rutinel (D) 55.5; Gabe Evans (R) 40.6
+CT-01,HOUSE,67.3,31.0,D,36.3,Luke Bronin (D) 67.3; Amy Chai (R) 31.0
+CT-02,HOUSE,62.3,37.6,D,24.7,Joe Courtney (D) 62.3; George Austin (R) 37.6
+CT-03,HOUSE,61.2,35.6,D,25.6,Rosa DeLauro (D) 61.2; Chris Lancia (R) 35.6
+CT-04,HOUSE,65.6,32.5,D,33.1,Jim Himes (D) 65.6; Michael Goldstein (R) 32.5
+CT-05,HOUSE,57.8,42.1,D,15.7,Jahana Hayes (D) 57.8; Chris Shea (R) 42.1
+DE-AL,HOUSE,64.4,35.6,D,28.8,Sarah McBride (D) 64.4; Joseph Arminio (R) 35.6
+FL-01,HOUSE,35.7,62.5,R,-26.8,Jimmy Patronis (R) 62.5; Gay Valimont (D) 35.7; Tyler Davis (I) 1.8
+FL-02,HOUSE,47.9,52.1,R,-4.2,Austin Rogers (R) 52.1; Amanda Green (D) 47.9
+FL-03,HOUSE,43.0,55.1,R,-12.1,Kat Cammack (R) 55.1; Seth Harp (D) 43.0; Mike Klein (I) 1.9
+FL-04,HOUSE,48.1,50.2,R,-2.1,Aaron Bean (R) 50.2; LaShonda Holloway (D) 48.1; Todd Schaefer (I) 1.1
+FL-05,HOUSE,43.6,56.4,R,-12.8,John Rutherford (R) 56.4; Rachel Grage (D) 43.6
+FL-06,HOUSE,39.9,58.9,R,-19.0,Randy Fine (R) 58.9; Eric Yonce (D) 39.9
+FL-07,HOUSE,49.2,49.7,R,-0.5,Ryan Elijah (R) 49.7; Bale Dalton (D) 49.2
+FL-08,HOUSE,46.8,53.2,R,-6.4,Mike Haridopolos (R) 53.2; Jennifer Jenkins (D) 46.8
+FL-09,HOUSE,50.3,49.7,D,0.6,Darren Soto (D) 50.3; Dan Green (R) 49.7
+FL-11,HOUSE,46.0,52.9,R,-6.9,Joe Strada (R) 52.9; James Pericola (D) 46.0
+FL-12,HOUSE,46.0,52.7,R,-6.7,Gus Bilirakis (R) 52.7; Kimberly Overman (D) 46.0; Branden Scrivener (I) 1.3
+FL-13,HOUSE,48.7,49.5,R,-0.8,Anna Paulina Luna (R) 49.5; Leela Gray (D) 48.7; Tony D'Arrigo (I) 1.8
+FL-14,HOUSE,51.2,45.9,D,5.3,Kathy Castor (D) 51.2; Mike Beltran (R) 45.9
+FL-15,HOUSE,45.7,54.3,R,-8.6,Laurel Lee (R) 54.3; Robert People (D) 45.7
+FL-16,HOUSE,47.0,51.2,R,-4.2,Sydney Gruters (R) 51.2; Kelly Kirschner (D) 47.0; Mark Davis (I) 1.8
+FL-17,HOUSE,40.2,58.4,R,-18.2,Greg Steube (R) 58.4; Matthew Montavon (D) 40.2; Michael Quirk (I) 1.4
+FL-18,HOUSE,46.7,50.3,R,-3.6,Scott Franklin (R) 50.3; Curtis Gibson (D) 46.7; Deva Simmons (I) 3.0
+FL-19,HOUSE,37.7,61.1,R,-23.4,Jim Schwartzel (R) 61.1; Victor Arias (D) 37.7; Seth Haskin (I) 1.2
+FL-20,HOUSE,74.4,21.7,D,52.7,Debbie Wasserman Schultz (D) 74.4; Brent Andersen (R) 21.7
+FL-21,HOUSE,44.8,53.9,R,-9.1,Brian Mast (R) 53.9; James Martin (D) 44.8; Alexander Cooke (I) 1.3
+FL-23,HOUSE,65.7,34.3,D,31.4,Lois Frankel (D) 65.7; Deborah Adeimy (R) 34.3
+FL-24,HOUSE,80.7,19.3,D,61.4,Oliver Gilbert (D) 80.7; Te Mayonna Brown (R) 19.3
+FL-25,HOUSE,51.3,46.6,D,4.7,Jared Moskowitz (D) 51.3; Scott Singer (R) 46.6
+FL-26,HOUSE,49.1,49.9,R,-0.8,Mario Díaz-Balart (R) 49.9; Nicole Locklin (D) 49.1; Deborah Meidinger Hosey (I) 1.0
+FL-27,HOUSE,49.8,50.2,R,-0.4,María Elvira Salazar (R) 50.2; Eliott Rodriguez (D) 49.8
+FL-28,HOUSE,45.7,52.9,R,-7.2,Carlos A. Gimenez (R) 52.9; Phil Ehr (D) 45.7; Eddy Rojas (I) 1.5
+GA-01,HOUSE,48.6,51.4,R,-2.8,Jim Kingston (R) 51.4; Amanda Hollowell (D) 48.6
+GA-02,HOUSE,60.8,39.2,D,21.6,Sanford Bishop (D) 60.8; Matt Day (R) 39.2
+GA-03,HOUSE,41.4,58.6,R,-17.2,Brian Jack (R) 58.6; Maura Keller (D) 41.4
+GA-04,HOUSE,82.6,17.4,D,65.2,Hank Johnson (D) 82.6; James Duffie (R) 17.4
+GA-05,HOUSE,90.2,9.8,D,80.4,Nikema Williams (D) 90.2; John Salvesen (R) 9.8
+GA-06,HOUSE,80.9,19.1,D,61.8,Lucy McBath (D) 80.9; Kevin Martin (R) 19.1
+GA-07,HOUSE,43.8,56.2,R,-12.4,Rich McCormick (R) 56.2; Tony Kozycki (D) 43.8
+GA-08,HOUSE,39.6,60.4,R,-20.8,Austin Scott (R) 60.4; Kelly Esti (D) 39.6
+GA-09,HOUSE,40.7,59.3,R,-18.6,Andrew Clyde (R) 59.3; Caitlyn Gegen (D) 40.7
+GA-10,HOUSE,46.4,53.6,R,-7.2,Houston Gaines (R) 53.6; Pam Delancy (D) 46.4
+GA-11,HOUSE,44.6,55.4,R,-10.8,John Cowan (R) 55.4; Chris Harden (D) 44.6
+GA-12,HOUSE,47.9,52.1,R,-4.2,Rick Allen (R) 52.1; Ceretta Smith (D) 47.9
+GA-13,HOUSE,79.8,20.2,D,59.6,Jasmine Clark (D) 79.8; Jonathan Chavez (R) 20.2
+GA-14,HOUSE,41.2,58.8,R,-17.6,Clay Fuller (R) 58.8; Shawn Harris (D) 41.2
+HI-01,HOUSE,71.8,22.9,D,48.9,Ed Case (D) 71.8; Adriel Lam (R) 22.9; Nathan Berning (I) 1.3
+HI-02,HOUSE,66.5,33.5,D,33.0,Jill Tokuda (D) 66.5; Brenton Awa (R) 33.5
+IA-01,HOUSE,53.0,43.4,D,9.6,Christina Bohannan (D) 53.0; Mariannette Miller-Meeks (R) 43.4; Michael Bridgford (I) 3.6
+IA-02,HOUSE,49.5,45.5,D,4.0,Lindsay James (D) 49.5; Joe Mitchell (R) 45.5; Dave Bushaw (I) 2.2
+IA-03,HOUSE,53.5,46.2,D,7.3,Sarah Trone Garriott (D) 53.5; Zach Nunn (R) 46.2
+IA-04,HOUSE,40.9,59.0,R,-18.1,Chris McGowan (R) 59.0; David Dawson (D) 40.9
+ID-01,HOUSE,28.9,64.2,R,-35.3,Russ Fulcher (R) 64.2; Kaylee Peterson (D) 28.9; Sarah Zabel (I) 6.1
+ID-02,HOUSE,40.3,51.7,R,-11.4,Mike Simpson (R) 51.7; Ellie Gilbreath (D) 40.3; Tripp Hutchinson (I) 3.5; Emre Houser (I) 2.4
+IL-01,HOUSE,72.5,27.5,D,45.0,Jonathan Jackson (D) 72.5; Christian Maxwell (R) 27.5
+IL-02,HOUSE,73.1,26.9,D,46.2,Donna Miller (D) 73.1; Michael Noack (R) 26.9
+IL-03,HOUSE,77.6,22.4,D,55.2,Delia Ramirez (D) 77.6; Angel Oakley (R) 22.4
+IL-04,HOUSE,71.4,15.8,D,55.6,Patty García (D) 71.4; Lupe Castillo (R) 15.8; Chris Getty (I) 9.1
+IL-05,HOUSE,77.3,22.7,D,54.6,Mike Quigley (D) 77.3; Tommy Hanson (R) 22.7
+IL-06,HOUSE,63.0,37.0,D,26.0,Sean Casten (D) 63.0; Niki Conforti (R) 37.0
+IL-07,HOUSE,89.3,10.6,D,78.7,La Shawn Ford (D) 89.3; Chad Koppie (R) 10.6
+IL-08,HOUSE,64.4,35.6,D,28.8,Melissa Bean (D) 64.4; Jennifer Davis (R) 35.6
+IL-09,HOUSE,77.0,23.0,D,54.0,Daniel Biss (D) 77.0; John Elleson (R) 23.0
+IL-10,HOUSE,70.4,29.5,D,40.9,Brad Schneider (D) 70.4; Carl Lambrecht (R) 29.5
+IL-11,HOUSE,64.5,35.5,D,29.0,Bill Foster (D) 64.5; Jeff Walter (R) 35.5
+IL-12,HOUSE,30.6,69.4,R,-38.8,Mike Bost (R) 69.4; Julie Fortier (D) 30.6
+IL-13,HOUSE,63.0,37.0,D,26.0,Nikki Budzinski (D) 63.0; Jeff Wilson (R) 37.0
+IL-14,HOUSE,62.9,37.1,D,25.8,Lauren Underwood (D) 62.9; James Marter (R) 37.1
+IL-15,HOUSE,33.3,66.7,R,-33.4,Mary Miller (R) 66.7; Jennifer Todd (D) 33.3
+IL-16,HOUSE,41.4,58.6,R,-17.2,Darin LaHood (R) 58.6; Paul Nolley (D) 41.4
+IL-17,HOUSE,60.3,39.7,D,20.6,Eric Sorensen (D) 60.3; Dillan Vancil (R) 39.7
+IN-01,HOUSE,63.0,37.0,D,26.0,Frank J. Mrvan (D) 63.0; Barb Regnitz (R) 37.0
+IN-02,HOUSE,46.1,51.2,R,-5.1,Rudy Yakym (R) 51.2; Jamee Decio (D) 46.1
+IN-03,HOUSE,45.1,54.9,R,-9.8,Marlin Stutzman (R) 54.9; Kelly Thompson (D) 45.1
+IN-04,HOUSE,45.7,54.2,R,-8.5,Jim Baird (R) 54.2; Drew Cox (D) 45.7
+IN-05,HOUSE,51.7,48.3,D,3.4,J. D. Ford (D) 51.7; Victoria Spartz (R) 48.3
+IN-06,HOUSE,44.9,55.1,R,-10.2,Jefferson Shreve (R) 55.1; Cinde Wirth (D) 44.9
+IN-07,HOUSE,77.0,20.4,D,56.6,André Carson (D) 77.0; Patrick McAuley (R) 20.4
+IN-08,HOUSE,44.8,55.2,R,-10.4,Mark Messmer (R) 55.2; Mary Allen (D) 44.8
+IN-09,HOUSE,43.5,54.1,R,-10.6,Erin Houchin (R) 54.1; Brad Meyer (D) 43.5
+KS-01,HOUSE,38.1,59.2,R,-21.1,Tracey Mann (R) 59.2; Lauren Reinhold (D) 38.1
+KS-02,HOUSE,45.2,51.1,R,-5.9,Derek Schmidt (R) 51.1; Don Coover (D) 45.2
+KS-03,HOUSE,59.6,38.3,D,21.3,Sharice Davids (D) 59.6; Eric Jenkins (R) 38.3
+KS-04,HOUSE,44.3,53.3,R,-9.0,Ron Estes (R) 53.3; Katy Tyndell (D) 44.3
+KY-01,HOUSE,32.4,67.6,R,-35.2,James Comer (R) 67.6; Drew Williams (D) 32.4
+KY-02,HOUSE,35.1,62.8,R,-27.7,Brett Guthrie (R) 62.8; Megan Wingfield (D) 35.1; Thomas Loecken (I) 2.1
+KY-03,HOUSE,70.3,29.7,D,40.6,Morgan McGarvey (D) 70.3; Maria Rodriquez (R) 29.7
+KY-04,HOUSE,40.8,54.2,R,-13.4,Ed Gallrein (R) 54.2; Melissa Strange (D) 40.8
+KY-05,HOUSE,25.3,71.2,R,-45.9,Hal Rogers (R) 71.2; Ned Pillersdorf (D) 25.3; Mikel Wein (I) 2.1; Gerardo Serrano (I) 1.4
+KY-06,HOUSE,52.7,43.3,D,9.4,Zach Dembo (D) 52.7; Ralph Alvarado (R) 43.3; Jay Bowman (I) 2.5
+LA-01,HOUSE,34.0,60.7,R,-26.7,Steve Scalise (R) 60.7; Lauren Jewett (D) 34.0; Randall Arrington (R) 3.7; Liddy Glass (I) 1.6
+LA-02,HOUSE,79.9,15.1,D,64.8,Troy Carter (D) 79.9; Peter Williams (R) 15.1; Renada Collins (I) 1.2; Walter Beach (I) 1.1
+LA-03,HOUSE,20.9,55.0,R,-34.1,Clay Higgins (R) 55.0; John Day (D) 20.9; Caleb Walker (D) 8.5; Priscilla Gonzalez (D) 7.2; Kate Cotten (R) 6.7; Tia LeBrun (D) 1.8
+LA-04,HOUSE,23.0,58.5,R,-35.5,Mike Johnson (R) 58.5; Conrad Cable (D) 23.0; Matt Gromlich (D) 14.3; Mike Nichols (R) 3.2; Gordon Heslop (R) 1.1
+LA-05,HOUSE,17.9,17.2,D,0.7,Patricia Moore (D) 17.9; Gabe Firment (R) 17.2; Misti Cordell (R) 14.6; Michael Echols (R) 14.4; Stewart Cathey Jr. (R) 12.4; Antonio Wilson (D) 12.0; Dan McKay (D) 7.0; Austin Magee (R) 3.5; Omar Dantzler (R) 1.0
+LA-06,HOUSE,19.4,19.2,D,0.2,Chauna Banks (D) 19.4; Blake Miguez (R) 19.2; Rick Edmonds (R) 18.8; Rubia Garcia (D) 12.8; Stephen Wagley (R) 10.7; Pat Forbes (D) 9.1; Larry Davis (R) 4.3; Monique Appeaning (R) 3.1; Michael Mebruer (R) 1.2
+MA-01,HOUSE,65.0,,D,,Richard Neal (D) 65.0; Nadia Milleron (I) 34.2
+MA-02,HOUSE,97.7,,D,,Jim McGovern (D) 97.7
+MA-03,HOUSE,67.3,30.1,D,37.2,Lori Trahan (D) 67.3; Gary Grossi (R) 30.1; Dennis Conlon (I) 2.5
+MA-04,HOUSE,66.5,33.1,D,33.4,Jake Auchincloss (D) 66.5; Thomas Stalcup (R) 33.1
+MA-05,HOUSE,97.8,,D,,Katherine Clark (D) 97.8
+MA-06,HOUSE,63.4,36.5,D,26.9,Dan Koh (D) 63.4; Micah Jones (R) 36.5
+MA-07,HOUSE,97.3,,D,,Ayanna Pressley (D) 97.3
+MA-08,HOUSE,69.7,26.3,D,43.4,Stephen Lynch (D) 69.7; Robert Burke (R) 26.3; Rasheed Walters (I) 3.8
+MA-09,HOUSE,60.9,39.0,D,21.9,Bill Keating (D) 60.9; Tyler MacAllister (R) 39.0
+MD-01,HOUSE,47.7,52.1,R,-4.4,Andy Harris (R) 52.1; Dan Schwartz (D) 47.7
+MD-02,HOUSE,65.0,34.8,D,30.2,Johnny Olszewski (D) 65.0; Dave Wallace (R) 34.8
+MD-03,HOUSE,67.7,32.0,D,35.7,Sarah Elfreth (D) 67.7; Berney Flowers (R) 32.0
+MD-04,HOUSE,89.3,5.9,D,83.4,Glenn Ivey (D) 89.3; George McDermott (R) 5.9
+MD-05,HOUSE,70.7,28.6,D,42.1,Adrian Boafo (D) 70.7; Chris Chaffee (R) 28.6
+MD-06,HOUSE,59.3,37.6,D,21.7,April McClain Delaney (D) 59.3; Robin Ficker (R) 37.6
+MD-07,HOUSE,85.1,14.5,D,70.6,Kweisi Mfume (D) 85.1; Scott Collier (R) 14.5
+MD-08,HOUSE,83.5,14.6,D,68.9,Jamie Raskin (D) 83.5; Cheryl Riley (R) 14.6
+ME-01,HOUSE,66.0,34.0,D,32.0,Chellie Pingree (D) 66.0; Ronald Russell (R) 34.0
+ME-02,HOUSE,49.2,50.8,R,-1.6,Paul LePage (R) 50.8; Matthew Dunlap (D) 49.2
+MI-01,HOUSE,44.2,53.8,R,-9.6,Jack Bergman (R) 53.8; Callie Barr (D) 44.2; Zebulon Featherly (I) 0.2
+MI-02,HOUSE,37.0,61.5,R,-24.5,John Moolenaar (R) 61.5; Ben Ambrose (D) 37.0
+MI-03,HOUSE,57.2,41.4,D,15.8,Hillary Scholten (D) 57.2; Terri DeBoer (R) 41.4
+MI-04,HOUSE,50.1,48.3,D,1.8,Sean McCann (D) 50.1; Bill Huizenga (R) 48.3
+MI-05,HOUSE,38.6,59.1,R,-20.5,Tim Walberg (R) 59.1; Christian Vukasovich (D) 38.6
+MI-06,HOUSE,67.5,30.3,D,37.2,Debbie Dingell (D) 67.5; Heather Smiley (R) 30.3
+MI-07,HOUSE,51.0,47.7,D,3.3,William Lawrence (D) 51.0; Tom Barrett (R) 47.7
+MI-08,HOUSE,55.5,41.9,D,13.6,Kristen McDonald Rivet (D) 55.5; Thomas Smith (R) 41.9
+MI-09,HOUSE,34.7,62.6,R,-27.9,Lisa McClain (R) 62.6; Ray Pooley (D) 34.7
+MI-10,HOUSE,52.4,45.3,D,7.1,Christina Hines (D) 52.4; Mike Bouchard Jr. (R) 45.3
+MI-11,HOUSE,60.9,36.8,D,24.1,Jeremy Moss (D) 60.9; Ethan Baker (R) 36.8; Anil Kumar (I) 0.8
+MI-12,HOUSE,76.0,21.2,D,54.8,Rashida Tlaib (D) 76.0; James Hooper (R) 21.2
+MI-13,HOUSE,76.5,19.8,D,56.7,Donavan McKinney (D) 76.5; T. P. Nykoriak (R) 19.8
+MN-01,HOUSE,50.0,49.9,D,0.1,Jake Johnson (D) 50.0; Brad Finstad (R) 49.9
+MN-02,HOUSE,57.1,42.8,D,14.3,Matt Little (D) 57.1; Eric Pratt (R) 42.8
+MN-03,HOUSE,64.0,35.8,D,28.2,Kelly Morrison (D) 64.0; Tyler Bass (R) 35.8
+MN-04,HOUSE,73.1,26.8,D,46.3,Betty McCollum (D) 73.1; Paul Wikstrom (R) 26.8
+MN-05,HOUSE,76.5,16.2,D,60.3,Ilhan Omar (D) 76.5; John Nagel (R) 16.2; DeVelle Jackson (I) 7.0
+MN-06,HOUSE,44.2,55.7,R,-11.5,Tom Emmer (R) 55.7; Doug Chapin (D) 44.2
+MN-07,HOUSE,35.0,64.9,R,-29.9,Michelle Fischbach (R) 64.9; Erik Osberg (D) 35.0
+MN-08,HOUSE,46.9,53.0,R,-6.1,Pete Stauber (R) 53.0; Trina Swanson (D) 46.9
+MO-01,HOUSE,81.5,13.9,D,67.6,Wesley Bell (D) 81.5; Paul Berry (R) 13.9
+MO-02,HOUSE,51.2,46.2,D,5.0,Fred Wellman (D) 51.2; Ann Wagner (R) 46.2
+MO-03,HOUSE,44.4,52.9,R,-8.5,Bob Onder (R) 52.9; Bethany Mann (D) 44.4
+MO-04,HOUSE,35.6,61.5,R,-25.9,Mark Alford (R) 61.5; Jordan Herrera (D) 35.6
+MO-05,HOUSE,69.6,28.1,D,41.5,Emanuel Cleaver (D) 69.6; Rick Brattin (R) 28.1
+MO-06,HOUSE,39.0,58.6,R,-19.6,Chris Stigall (R) 58.6; Josh Smead (D) 39.0
+MO-07,HOUSE,35.4,62.2,R,-26.8,Eric Burlison (R) 62.2; Missi Hesketh (D) 35.4
+MO-08,HOUSE,29.2,67.7,R,-38.5,Jason Smith (R) 67.7; Chris Reichard (D) 29.2
+MS-01,HOUSE,40.6,58.0,R,-17.4,Trent Kelly (R) 58.0; Cliff Johnson (D) 40.6
+MS-02,HOUSE,67.9,29.7,D,38.2,Bennie Thompson (D) 67.9; Ron Eller (R) 29.7; Bennie Foster (I) 2.4
+MS-03,HOUSE,41.5,57.3,R,-15.8,Michael Guest (R) 57.3; Michael Chiaradio (D) 41.5
+MS-04,HOUSE,36.1,60.8,R,-24.7,Mike Ezell (R) 60.8; Jeffrey Hulum III (D) 36.1; Carl Boyanton (I) 3.1
+MT-01,HOUSE,50.5,46.6,D,3.9,Sam Forstag (D) 50.5; Aaron Flint (R) 46.6
+MT-02,HOUSE,32.3,58.1,R,-25.8,Troy Downing (R) 58.1; Brian Miller (D) 32.3; Michael Eisenhauer (I) 7.8
+NC-01,HOUSE,50.1,46.7,D,3.4,Don Davis (D) 50.1; Laurie Buckhout (R) 46.7
+NC-02,HOUSE,75.1,23.5,D,51.6,Deborah Ross (D) 75.1; Eugene Douglass (R) 23.5
+NC-03,HOUSE,49.4,49.3,D,0.1,Raymond Smith Jr. (D) 49.4; Greg Murphy (R) 49.3
+NC-04,HOUSE,79.1,18.9,D,60.2,Valerie Foushee (D) 79.1; Max Ganorkar (R) 18.9
+NC-05,HOUSE,48.7,48.6,D,0.1,Chuck Hubbard (D) 48.7; Virginia Foxx (R) 48.6
+NC-06,HOUSE,51.2,48.8,D,2.4,Cyril Jefferson (D) 51.2; Addison McDowell (R) 48.8
+NC-07,HOUSE,49.1,49.9,R,-0.8,David Rouzer (R) 49.9; Kimberly Hardy (D) 49.1
+NC-08,HOUSE,48.7,50.4,R,-1.7,Mark Harris (R) 50.4; Colby Watson (D) 48.7
+NC-09,HOUSE,51.2,48.9,D,2.3,Richard Ojeda (D) 51.2; Richard Hudson (R) 48.9
+NC-10,HOUSE,48.8,49.6,R,-0.8,Pat Harrigan (R) 49.6; Ashley Bell (D) 48.8
+NC-11,HOUSE,57.1,41.3,D,15.8,Jamie Ager (D) 57.1; Jennifer Balkcom (R) 41.3
+NC-12,HOUSE,81.2,18.8,D,62.4,Alma Adams (D) 81.2; Jack Codiga (R) 18.8
+NC-13,HOUSE,50.6,48.0,D,2.6,Paul Barringer (D) 50.6; Brad Knott (R) 48.0
+NC-14,HOUSE,51.1,48.9,D,2.2,LaKesha Womack (D) 51.1; Tim Moore (R) 48.9
+ND-AL,HOUSE,36.6,57.3,R,-20.7,Julie Fedorchak (R) 57.3; Trygve Hammer (D) 36.6; Charles Tuttle (I) 4.0; Helene Neville (I) 2.0
+NE-01,HOUSE,46.8,49.7,R,-2.9,Mike Flood (R) 49.7; Chris Backemeyer (D) 46.8
+NE-02,HOUSE,56.8,40.6,D,16.2,Denise Powell (D) 56.8; Brinker Harding (R) 40.6
+NE-03,HOUSE,20.0,71.0,R,-51.0,Adrian Smith (R) 71.0; Becky Stille (D) 20.0; Mark Cohen (I) 3.3
+NH-01,HOUSE,56.9,42.9,D,14.0,Stefany Shaheen (D) 56.9; Anthony DiLorenzo (R) 42.9
+NH-02,HOUSE,58.8,38.8,D,20.0,Maggie Goodlander (D) 58.8; Lily Tang Williams (R) 38.8; Robbie Mahrou (I) 2.4
+NJ-01,HOUSE,70.6,29.4,D,41.2,Donald Norcross (D) 70.6; Damon Galdo (R) 29.4
+NJ-02,HOUSE,51.1,47.8,D,3.3,Zack Mullock (D) 51.1; Jeff Van Drew (R) 47.8; Ramon Mora Jr. (I) 1.1
+NJ-03,HOUSE,62.9,35.1,D,27.8,Herb Conaway (D) 62.9; Michael McGuire (R) 35.1; Ryan Kelly (I) 1.3
+NJ-04,HOUSE,41.1,58.9,R,-17.8,Chris Smith (R) 58.9; Rachel Peace (D) 41.1
+NJ-05,HOUSE,62.6,34.4,D,28.2,Josh Gottheimer (D) 62.6; Sean Kirrane (R) 34.4; Adam Rueda (I) 3.0
+NJ-06,HOUSE,69.7,30.3,D,39.4,Frank Pallone (D) 69.7; Hillary Herzig (R) 30.3
+NJ-07,HOUSE,57.6,40.9,D,16.7,Rebecca Bennett (D) 57.6; Thomas Kean Jr. (R) 40.9; Seamus O'Toole (I) 1.6
+NJ-08,HOUSE,88.6,,D,,Rob Menendez (D) 88.6; Aristotle Eliopoulos (I) 4.2; Da'Shone Hughey (I) 2.9
+NJ-09,HOUSE,67.0,31.5,D,35.5,Nellie Pou (D) 67.0; Rosie Pino (R) 31.5; Terrisa Bukovinac (I) 1.5
+NJ-10,HOUSE,84.8,15.2,D,69.6,LaMonica McIver (D) 84.8; Carmen Bucco (R) 15.2
+NJ-11,HOUSE,61.2,37.9,D,23.3,Analilia Mejia (D) 61.2; Joe Hathaway (R) 37.9; Alan Bond (I) 0.9
+NJ-12,HOUSE,70.7,27.8,D,42.9,Adam Hamawy (D) 70.7; Gregg Mele (R) 27.8; Winston Jordan (I) 0.8
+NM-01,HOUSE,63.6,36.4,D,27.2,Melanie Stansbury (D) 63.6; Didi Okpareke (R) 36.4
+NM-02,HOUSE,58.8,41.2,D,17.6,Gabe Vasquez (D) 58.8; Greg Cunningham (R) 41.2
+NM-03,HOUSE,61.7,38.3,D,23.4,Teresa Leger Fernández (D) 61.7; Martin Zamora (R) 38.3
+NV-01,HOUSE,59.3,37.6,D,21.7,Dina Titus (D) 59.3; Carrie Buck (R) 37.6; Steven St. John (I) 1.7; Bobby Khan (I) 1.4
+NV-02,HOUSE,50.4,44.1,D,6.3,Teresa Benitez-Thompson (D) 50.4; David Flippo (R) 44.1; Lynn Chapman (I) 5.5
+NV-03,HOUSE,59.6,38.0,D,21.6,Susie Lee (D) 59.6; Martin O'Donnell (R) 38.0; Jon Kamerath (I) 2.3
+NV-04,HOUSE,60.5,37.6,D,22.9,Steven Horsford (D) 60.5; Cody Whipple (R) 37.6; Russell Best (I) 1.0; William Johnson (I) 0.9
+NY-01,HOUSE,49.3,50.6,R,-1.3,Nick LaLota (R) 50.6; Chris Gallant (D) 49.3
+NY-02,HOUSE,48.8,51.1,R,-2.3,Andrew Garbarino (R) 51.1; Patrick Halpin (D) 48.8
+NY-03,HOUSE,55.1,44.6,D,10.5,Tom Suozzi (D) 55.1; Mike LiPetri (R) 44.6
+NY-04,HOUSE,56.4,43.2,D,13.2,Laura Gillen (D) 56.4; Jeanine Driscoll (R) 43.2
+NY-05,HOUSE,80.6,19.1,D,61.5,Gregory Meeks (D) 80.6; George Marsh (R) 19.1
+NY-06,HOUSE,68.9,30.3,D,38.6,Grace Meng (D) 68.9; Joseph Chou (R) 30.3
+NY-07,HOUSE,83.7,14.6,D,69.1,Claire Valdez (D) 83.7; Melvin Rivera (R) 14.6; Priscilla Ghaznavi (I) 1.3
+NY-08,HOUSE,78.9,19.8,D,59.1,Hakeem Jeffries (D) 78.9; Lewis Mizrahi (R) 19.8
+NY-09,HOUSE,82.1,17.0,D,65.1,Yvette Clarke (D) 82.1; Joel Azumah (R) 17.0
+NY-10,HOUSE,83.4,15.7,D,67.7,Brad Lander (D) 83.4; Jennifer Moore (R) 15.7
+NY-11,HOUSE,44.3,55.6,R,-11.3,Nicole Malliotakis (R) 55.6; Mike DeCillis (D) 44.3
+NY-12,HOUSE,77.1,20.0,D,57.1,Micah Lasher (D) 77.1; Caroline Shinkle (R) 20.0; Karen Ortiz (I) 1.4; Wilneida Negron (I) 1.1
+NY-13,HOUSE,87.6,11.3,D,76.3,Darializa Avila Chevalier (D) 87.6; Jomo Williams (R) 11.3
+NY-14,HOUSE,78.4,21.4,D,57.0,Alexandria Ocasio-Cortez (D) 78.4; Diamant Hysenaj (R) 21.4
+NY-15,HOUSE,76.7,10.6,D,66.1,Ritchie Torres (D) 76.7; Stylo Sapaskis (R) 10.6; Jose Vega (I) 1.9
+NY-16,HOUSE,75.8,23.9,D,51.9,George Latimer (D) 75.8; Joseph Cinquemani (R) 23.9
+NY-17,HOUSE,53.0,46.9,D,6.1,Cait Conley (D) 53.0; Mike Lawler (R) 46.9
+NY-18,HOUSE,63.2,36.7,D,26.5,Pat Ryan (D) 63.2; Jackie Auringer (R) 36.7
+NY-19,HOUSE,57.9,42.0,D,15.9,Josh Riley (D) 57.9; Peter Oberacker (R) 42.0
+NY-20,HOUSE,63.9,36.1,D,27.8,Paul Tonko (D) 63.9; Ralph Ambrosio (R) 36.1
+NY-21,HOUSE,49.2,50.6,R,-1.4,Anthony Constantino (R) 50.6; Blake Gendebien (D) 49.2
+NY-22,HOUSE,58.7,41.2,D,17.5,John Mannion (D) 58.7; Kailee Buller (R) 41.2
+NY-23,HOUSE,39.9,60.1,R,-20.2,Nick Langworthy (R) 60.1; Aaron Gies (D) 39.9
+NY-24,HOUSE,39.8,60.1,R,-20.3,Claudia Tenney (R) 60.1; Alissa Ellman (D) 39.8
+NY-25,HOUSE,63.2,36.5,D,26.7,Joseph Morelle (D) 63.2; Virginia McIntyre (R) 36.5
+NY-26,HOUSE,66.2,33.7,D,32.5,Tim Kennedy (D) 66.2; Dennis Hannon (R) 33.7
+OH-01,HOUSE,54.7,42.6,D,12.1,Greg Landsman (D) 54.7; Eric Conroy (R) 42.6
+OH-02,HOUSE,35.9,64.1,R,-28.2,David Taylor (R) 64.1; Jennifer Mazzuckelli (D) 35.9
+OH-03,HOUSE,77.5,22.5,D,55.0,Joyce Beatty (D) 77.5; Cleophus Dulaney (R) 22.5
+OH-04,HOUSE,31.3,64.4,R,-33.1,Jim Jordan (R) 64.4; Joshua Kolasinski (D) 31.3; Tracey Tackett (I) 4.3
+OH-05,HOUSE,42.8,54.3,R,-11.5,Bob Latta (R) 54.3; Brian Shaver (D) 42.8
+OH-06,HOUSE,39.7,60.3,R,-20.6,Michael Rulli (R) 60.3; Elizabeth Kirtley (D) 39.7
+OH-07,HOUSE,55.0,45.0,D,10.0,Brian Poindexter (D) 55.0; Max Miller (R) 45.0
+OH-08,HOUSE,48.1,51.9,R,-3.8,Warren Davidson (R) 51.9; Vanessa Enoch (D) 48.1
+OH-09,HOUSE,53.2,46.7,D,6.5,Marcy Kaptur (D) 53.2; Derek Merrin (R) 46.7
+OH-10,HOUSE,49.6,47.4,D,2.2,Kristina Knickerbocker (D) 49.6; Mike Turner (R) 47.4
+OH-11,HOUSE,83.6,16.4,D,67.2,Shontel Brown (D) 83.6; Mike Kirchner (R) 16.4
+OH-12,HOUSE,40.7,59.3,R,-18.6,Troy Balderson (R) 59.3; Jerrad Christian (D) 40.7
+OH-13,HOUSE,60.2,38.2,D,22.0,Emilia Sykes (D) 60.2; Carey Coleman (R) 38.2; Sandeep Dixit (I) 1.6
+OH-14,HOUSE,45.1,54.9,R,-9.8,David Joyce (R) 54.9; Maria Jukic (D) 45.1
+OH-15,HOUSE,52.2,44.9,D,7.3,Don Leonard (D) 52.2; Mike Carey (R) 44.9
+OK-01,HOUSE,47.7,52.3,R,-4.6,Mark Tedford (R) 52.3; John Croisant (D) 47.7
+OK-02,HOUSE,29.0,68.0,R,-39.0,Josh Brecheen (R) 68.0; Brandon Wade (D) 29.0; Ronnie Hopkins (I) 3.1
+OK-03,HOUSE,36.0,64.0,R,-28.0,Frank Lucas (R) 64.0; Suzie Byrd (D) 36.0
+OK-04,HOUSE,39.5,57.6,R,-18.1,Tom Cole (R) 57.6; Mitchell Jacob (D) 39.5; Rocco Bonacci (I) 2.9
+OK-05,HOUSE,48.2,49.5,R,-1.3,Stephanie Bice (R) 49.5; Jena Nelson (D) 48.2; Robert Henri (I) 1.5; Austin Nieves (I) 0.8
+OR-01,HOUSE,71.3,28.5,D,42.8,Suzanne Bonamici (D) 71.3; Barbara Kahl (R) 28.5
+OR-02,HOUSE,38.5,61.4,R,-22.9,Cliff Bentz (R) 61.4; Chris Beck (D) 38.5
+OR-03,HOUSE,77.5,22.3,D,55.2,Maxine Dexter (D) 77.5; Loran Ayles (R) 22.3
+OR-04,HOUSE,53.6,42.8,D,10.8,Val Hoyle (D) 53.6; Monique DeSpain (R) 42.8
+OR-05,HOUSE,53.9,43.8,D,10.1,Janelle Bynum (D) 53.9; Patti Adair (R) 43.8
+OR-06,HOUSE,58.4,41.4,D,17.0,Andrea Salinas (D) 58.4; David Russ (R) 41.4
+PA-01,HOUSE,52.9,47.1,D,5.8,Bob Harvie (D) 52.9; Brian Fitzpatrick (R) 47.1
+PA-02,HOUSE,80.9,19.1,D,61.8,Brendan Boyle (D) 80.9; Jessica Arriaga (R) 19.1
+PA-03,HOUSE,93.6,,D,,Chris Rabb (D) 93.6; Dennis Mahoney (I) 6.4
+PA-04,HOUSE,67.3,32.7,D,34.6,Madeleine Dean (D) 67.3; Aurora Stuski (R) 32.7
+PA-05,HOUSE,72.2,27.8,D,44.4,Mary Gay Scanlon (D) 72.2; Nicholas Manganaro (R) 27.8
+PA-06,HOUSE,64.5,35.5,D,29.0,Chrissy Houlahan (D) 64.5; Marty Young (R) 35.5
+PA-07,HOUSE,56.3,43.7,D,12.6,Bob Brooks (D) 56.3; Ryan Mackenzie (R) 43.7
+PA-08,HOUSE,54.5,45.5,D,9.0,Paige Cognetti (D) 54.5; Rob Bresnahan (R) 45.5
+PA-09,HOUSE,38.5,61.5,R,-23.0,Dan Meuser (R) 61.5; Rachel Wallace (D) 38.5
+PA-10,HOUSE,55.2,44.8,D,10.4,Janelle Stelson (D) 55.2; Scott Perry (R) 44.8
+PA-11,HOUSE,44.6,55.4,R,-10.8,Lloyd Smucker (R) 55.4; Nancy Mannion (D) 44.6
+PA-12,HOUSE,65.7,34.3,D,31.4,Summer Lee (D) 65.7; James Hayes (R) 34.3
+PA-13,HOUSE,32.6,67.4,R,-34.8,John Joyce (R) 67.4; Beth Farnham (D) 32.6
+PA-14,HOUSE,42.6,57.4,R,-14.8,Guy Reschenthaler (R) 57.4; Alan Bradstock (D) 42.6
+PA-15,HOUSE,36.2,63.8,R,-27.6,Glenn Thompson (R) 63.8; Ray Bilger (D) 36.2
+PA-16,HOUSE,46.2,53.8,R,-7.6,Mike Kelly (R) 53.8; Justin Wagner (D) 46.2
+PA-17,HOUSE,63.0,37.0,D,26.0,Chris Deluzio (D) 63.0; Tony Guy (R) 37.0
+RI-01,HOUSE,68.6,27.5,D,41.1,Gabe Amo (D) 68.6; Kellie Keenan (R) 27.5; Pedro DeSouza (I) 3.8
+RI-02,HOUSE,61.9,37.8,D,24.1,Seth Magaziner (D) 61.9; Vic Mellor (R) 37.8
+SC-01,HOUSE,49.7,48.6,D,1.1,Nancy Lacore (D) 49.7; Jenny Costa Honeycutt (R) 48.6
+SC-02,HOUSE,48.8,49.8,R,-1.0,Joe Wilson (R) 49.8; Zyon Khalifa (D) 48.8
+SC-03,HOUSE,34.4,63.7,R,-29.3,Sheri Biggs (R) 63.7; Eunice Lehmacher (D) 34.4
+SC-04,HOUSE,45.7,51.7,R,-6.0,William Timmons (R) 51.7; Courtney McClain (D) 45.7
+SC-05,HOUSE,47.1,52.8,R,-5.7,Wes Climer (R) 52.8; Mallory Dittmer (D) 47.1
+SC-06,HOUSE,69.3,30.6,D,38.7,Jim Clyburn (D) 69.3; John Peterson (R) 30.6
+SC-07,HOUSE,43.2,56.7,R,-13.5,Russell Fry (R) 56.7; John Vincent (D) 43.2
+SD-AL,HOUSE,36.0,64.0,R,-28.0,Marty Jackley (R) 64.0; Nikki Gronli (D) 36.0
+TN-01,HOUSE,29.5,67.4,R,-37.9,Diana Harshbarger (R) 67.4; Kristi Burke (D) 29.5; Joshua Ashburn (I) 1.0; Billy Cody (I) 0.7; Chris Campbell (I) 0.6; Richard Baker (I) 0.6; Tyler McClain (I) 0.3
+TN-02,HOUSE,41.2,57.7,R,-16.5,Tim Burchett (R) 57.7; Michaela Barnett (D) 41.2; Bruce Fine (I) 0.7; Adam Heimerman (I) 0.4
+TN-03,HOUSE,40.2,57.6,R,-17.4,Chuck Fleischmann (R) 57.6; Anna Golladay (D) 40.2; Dean Arnold (I) 0.9; Rodney Joe King (I) 0.5; Jean Howard-Hill (I) 0.4; Donnie Ownby (I) 0.2; Edward Roland (I) 0.2
+TN-04,HOUSE,48.9,48.7,D,0.2,Victoria Broderick (D) 48.9; Scott DesJarlais (R) 48.7; Jacob Anders (I) 1.4; Clay Faircloth (I) 0.9
+TN-05,HOUSE,46.7,51.7,R,-5.0,Charlie Hatcher (R) 51.7; Chaz Molder (D) 46.7; James Johnson (I) 1.2; Micheál O'Leary (I) 0.4
+TN-06,HOUSE,47.5,50.8,R,-3.3,Johnny Garrett (R) 50.8; Mike Croley (D) 47.5; Christopher Monday (I) 1.1; Angus Purdy (I) 0.6
+TN-07,HOUSE,48.1,50.3,R,-2.2,Matt Van Epps (R) 50.3; Darden Copeland (D) 48.1; Andrew Koontz (I) 1.1; Lowell Reynolds (I) 0.5
+TN-08,HOUSE,46.4,51.6,R,-5.2,David Kustoff (R) 51.6; Heidi Kuhn (D) 46.4; Pamela Moses (I) 0.5; Horace Taylor (I) 0.4; Adam Austill (I) 0.4; Wendell Blankenship (I) 0.3; Antonio Futch (I) 0.2; Henry Ward III (I) 0.2
+TN-09,HOUSE,48.5,49.6,R,-1.1,Brent Taylor (R) 49.6; Justin Pearson (D) 48.5; Dennis Clark (I) 1.1; Michelle Head (I) 0.8
+TX-01,HOUSE,31.0,69.0,R,-38.0,Nathaniel Moran (R) 69.0; Yolanda Prince (D) 31.0
+TX-02,HOUSE,49.0,51.0,R,-2.0,Steve Toth (R) 51.0; Shaun Finnie (D) 49.0
+TX-03,HOUSE,47.3,52.7,R,-5.4,Keith Self (R) 52.7; Evan Hunt (D) 47.3
+TX-04,HOUSE,44.1,55.9,R,-11.8,Pat Fallon (R) 55.9; Jason Pearce (D) 44.1
+TX-05,HOUSE,48.5,51.5,R,-3.0,Lance Gooden (R) 51.5; Chelsey Hockett (D) 48.5
+TX-06,HOUSE,47.8,52.2,R,-4.4,Jake Ellzey (R) 52.2; Danny Minton (D) 47.8
+TX-07,HOUSE,70.9,27.5,D,43.4,Lizzie Fletcher (D) 70.9; Alexander Hale (R) 27.5
+TX-08,HOUSE,46.8,53.2,R,-6.4,Jessica Steinmann (R) 53.2; Laura Jones (D) 46.8
+TX-10,HOUSE,46.3,53.7,R,-7.4,Chris Gober (R) 53.7; Caitlin Rourk (D) 46.3
+TX-11,HOUSE,40.5,59.5,R,-19.0,August Pfluger (R) 59.5; Claire Reynolds (D) 40.5
+TX-12,HOUSE,46.9,53.1,R,-6.2,Craig Goldman (R) 53.1; Angela Rodriguez Prilliman (D) 46.9
+TX-13,HOUSE,34.8,65.2,R,-30.4,Ronny Jackson (R) 65.2; Mark Nair (D) 34.8
+TX-14,HOUSE,46.0,54.0,R,-8.0,Randy Weber (R) 54.0; Thurman Bartie (D) 46.0
+TX-15,HOUSE,62.3,37.7,D,24.6,Bobby Pulido (D) 62.3; Monica De La Cruz (R) 37.7
+TX-16,HOUSE,70.8,29.2,D,41.6,Veronica Escobar (D) 70.8; Adam Bauman (R) 29.2
+TX-17,HOUSE,46.4,53.6,R,-7.2,Pete Sessions (R) 53.6; Casey Shepard (D) 46.4
+TX-18,HOUSE,86.0,14.0,D,72.0,Christian Menefee (D) 86.0; Ronald Whitfield (R) 14.0
+TX-19,HOUSE,30.6,69.4,R,-38.8,Tom Sell (R) 69.4; Kyle Rable (D) 30.6
+TX-20,HOUSE,77.6,22.4,D,55.2,Joaquin Castro (D) 77.6; Edgardo Rafael Baez (R) 22.4
+TX-21,HOUSE,45.5,54.5,R,-9.0,Mark Teixeira (R) 54.5; Kristin Hook (D) 45.5
+TX-22,HOUSE,48.2,51.8,R,-3.6,Trever Nehls (R) 51.8; Marquette Greene-Scott (D) 48.2
+TX-23,HOUSE,52.2,43.9,D,8.3,Katy Padilla Stout (D) 52.2; Brandon Herrera (R) 43.9; Ben Mendoza (I) 3.9
+TX-24,HOUSE,46.6,53.4,R,-6.8,Beth Van Duyne (R) 53.4; Kevin Burge (D) 46.6
+TX-25,HOUSE,46.3,53.7,R,-7.4,Roger Williams (R) 53.7; Dione Sims (D) 46.3
+TX-26,HOUSE,44.2,54.5,R,-10.3,Brandon Gill (R) 54.5; Steven Shook (D) 44.2
+TX-27,HOUSE,48.8,51.1,R,-2.3,Michael Cloud (R) 51.1; Tanya Lloyd (D) 48.8
+TX-28,HOUSE,65.8,29.6,D,36.2,Henry Cuellar (D) 65.8; Tano Tijerina (R) 29.6
+TX-29,HOUSE,79.9,20.1,D,59.8,Sylvia Garcia (D) 79.9; Martha Fierro (R) 20.1
+TX-31,HOUSE,44.9,53.8,R,-8.9,John Carter (R) 53.8; Justin Early (D) 44.9
+TX-33,HOUSE,78.6,21.4,D,57.2,Colin Allred (D) 78.6; Patrick Gillespie (R) 21.4
+TX-34,HOUSE,55.6,39.8,D,15.8,Vicente Gonzalez (D) 55.6; Eric Flores (R) 39.8
+TX-36,HOUSE,46.5,53.5,R,-7.0,Brian Babin (R) 53.5; Rhonda Hart (D) 46.5
+TX-37,HOUSE,83.8,16.2,D,67.6,Greg Casar (D) 83.8; Lauren Peña (R) 16.2
+TX-38,HOUSE,47.3,51.5,R,-4.2,Jon Bonck (R) 51.5; Melissa McDonough (D) 47.3
+UT-02,HOUSE,42.6,49.7,R,-7.1,Blake Moore (R) 49.7; Peter Crosby (D) 42.6; Carlton Bowen (I) 3.3; Robert Moesinger (I) 2.6
+UT-03,HOUSE,35.9,56.4,R,-20.5,Celeste Maloy (R) 56.4; Kent Udell (D) 35.9; Ayden Scott (I) 1.7; Adonis Hooslyn (I) 0.7
+UT-04,HOUSE,39.3,53.1,R,-13.8,Mike Kennedy (R) 53.1; Jonny Larsen (D) 39.3; Steven Burt (I) 4.3
+VA-01,HOUSE,51.3,48.4,D,2.9,Shannon Taylor (D) 51.3; Rob Wittman (R) 48.4
+VA-02,HOUSE,53.3,44.3,D,9.0,Elaine Luria (D) 53.3; Jen Kiggans (R) 44.3; J. Matt Baker (I) 1.4; Geral Staten (I) 0.9
+VA-03,HOUSE,72.9,23.6,D,49.3,Bobby Scott (D) 72.9; Edwin Rivera (R) 23.6; Makiba Gaines (I) 1.7; Stephen Woll (I) 1.6
+VA-04,HOUSE,72.6,25.8,D,46.8,Jennifer McClellan (D) 72.6; Robert Murray (R) 25.8; Joan Bell (I) 1.4
+VA-05,HOUSE,48.3,49.9,R,-1.6,John McGuire (R) 49.9; Tom Perriello (D) 48.3; Cooke Harvey (I) 1.6
+VA-06,HOUSE,44.8,55.0,R,-10.2,Ben Cline (R) 55.0; Beth Macy (D) 44.8
+VA-07,HOUSE,60.0,37.4,D,22.6,Eugene Vindman (D) 60.0; Doug Ollivant (R) 37.4; Alaha Ahrar (I) 1.0; Randall Terry (I) 0.4; Joshua Ertle (I) 0.2
+VA-08,HOUSE,79.5,17.8,D,61.7,Don Beyer (D) 79.5; Tony Sabio (R) 17.8; Tim Sharman (I) 1.3
+VA-09,HOUSE,34.5,65.3,R,-30.8,Morgan Griffith (R) 65.3; Joy Powers (D) 34.5
+VA-10,HOUSE,61.7,36.3,D,25.4,Suhas Subramanyam (D) 61.7; Dave Beckwith (R) 36.3; Ahsen Malik (I) 1.8
+VA-11,HOUSE,74.3,24.1,D,50.2,James Walkinshaw (D) 74.3; Arthur Purves (R) 24.1
+VT-AL,HOUSE,65.2,30.9,D,34.3,Becca Balint (D) 65.2; Gerald Malloy (R) 30.9; Suz Seymour (I) 1.4; Ryan Walton (I) 0.9; Phoenix Altair (I) 0.8; Adam Ortiz (I) 0.7
+WA-01,HOUSE,67.5,32.2,D,35.3,Suzan DelBene (D) 67.5; Mary Silva (R) 32.2
+WA-02,HOUSE,66.5,33.1,D,33.4,Rick Larsen (D) 66.5; Edwin Feller (R) 33.1
+WA-03,HOUSE,53.7,45.4,D,8.3,Marie Gluesenkamp Perez (D) 53.7; John Braun (R) 45.4
+WA-04,HOUSE,46.3,53.5,R,-7.2,Amanda McKinney (R) 53.5; John Duresky (D) 46.3
+WA-05,HOUSE,47.5,52.1,R,-4.6,Michael Baumgartner (R) 52.1; Carmela Conroy (D) 47.5
+WA-06,HOUSE,62.5,37.3,D,25.2,Emily Randall (D) 62.5; Teresa Fox (R) 37.3
+WA-07,HOUSE,87.6,12.0,D,75.6,Pramila Jayapal (D) 87.6; Nirav Sheth (R) 12.0
+WA-08,HOUSE,57.2,42.6,D,14.6,Kim Schrier (D) 57.2; Spencer Meline (R) 42.6
+WA-09,HOUSE,75.7,23.5,D,52.2,Adam Smith (D) 75.7; Doug Basler (R) 23.5
+WA-10,HOUSE,64.0,35.4,D,28.6,Marilyn Strickland (D) 64.0; Chris Chung (R) 35.4
+WI-01,HOUSE,51.9,48.0,D,3.9,Mitchell Berman (D) 51.9; Bryan Steil (R) 48.0
+WI-02,HOUSE,97.6,,D,,Mark Pocan (D) 97.6
+WI-03,HOUSE,52.4,45.8,D,6.6,Rebecca Cooke (D) 52.4; Derrick Van Orden (R) 45.8; Alexander Kent (I) 1.2; Rustin Provance (I) 0.5
+WI-04,HOUSE,79.9,17.5,D,62.4,Gwen Moore (D) 79.9; Tim Rogers (R) 17.5; Arthur Burks (I) 2.5
+WI-05,HOUSE,40.9,59.0,R,-18.1,Scott Fitzgerald (R) 59.0; Andrew Beck (D) 40.9
+WI-06,HOUSE,43.3,52.8,R,-9.5,Glenn Grothman (R) 52.8; Brad Smith (D) 43.3; Elizabeth Fitzgibbon (I) 1.6; Mike Thurow (I) 1.2
+WI-07,HOUSE,43.6,56.3,R,-12.7,Michael Alfonso (R) 56.3; Fred Clark (D) 43.6
+WI-08,HOUSE,45.9,54.1,R,-8.2,Tony Wied (R) 54.1; Rick Crosson (D) 45.9
+WV-01,HOUSE,39.6,57.1,R,-17.5,Carol Miller (R) 57.1; Vince George (D) 39.6
+WV-02,HOUSE,40.6,59.4,R,-18.8,Riley Moore (R) 59.4; Ace Parsi (D) 40.6
+WY-AL,HOUSE,33.5,54.2,R,-20.7,Chuck Gray (R) 54.2; Lisa Kinney (D) 33.5
+AK-SEN,SEN,50.1,45.8,D,4.3,Mary Peltola (D) 50.1; Dan S. Sullivan (R) 45.8; Gerald Heikes (R) 2.1; Dan J. Sullivan (R) 1.7
+AL-SEN,SEN,45.2,54.7,R,-9.5,Barry Moore (R) 54.7; Everett Wess (D) 45.2
+AR-SEN,SEN,42.5,54.2,R,-11.7,Tom Cotton (R) 54.2; Hallie Shoffner (D) 42.5
+CO-SEN,SEN,60.5,35.0,D,25.5,John Hickenlooper (D) 60.5; Mark Baisley (R) 35.0
+DE-SEN,SEN,63.4,36.3,D,27.1,Chris Coons (D) 63.4; Michael Katz (R) 36.3
+FL-SEN,SEN,48.0,50.9,R,-2.9,Ashley Moody (R) 50.9; Angie Nixon (D) 48.0; Neil Gillespie (I) 1.1
+GA-SEN,SEN,59.0,41.0,D,18.0,Jon Ossoff (D) 59.0; Mike Collins (R) 41.0
+IA-SEN,SEN,50.5,46.3,D,4.2,Josh Turek (D) 50.5; Ashley Hinson (R) 46.3
+ID-SEN,SEN,33.6,56.5,R,-22.9,Jim Risch (R) 56.5; Todd Achilles (I) 33.6; Natalie Fleming (I) 7.0
+IL-SEN,SEN,62.1,36.3,D,25.8,Juliana Stratton (D) 62.1; Don Tracy (R) 36.3; Whitfield Harrington Jr. (I) 1.6
+KS-SEN,SEN,51.2,45.8,D,5.4,Adam Hamilton (D) 51.2; Roger Marshall (R) 45.8
+KY-SEN,SEN,42.9,55.0,R,-12.1,Andy Barr (R) 55.0; Charles Booker (D) 42.9
+LA-SEN,SEN,49.1,50.9,R,-1.8,Julia Letlow (R) 50.9; Jamie Davis (D) 49.1
+MA-SEN,SEN,63.7,31.7,D,32.0,Ed Markey (D) 63.7; John Deaton (R) 31.7; Shiva Ayyadurai (I) 2.3
+ME-SEN,SEN,52.8,47.1,D,5.7,Troy Jackson (D) 52.8; Susan Collins (R) 47.1
+MI-SEN,SEN,52.6,45.4,D,7.2,Abdul El-Sayed (D) 52.6; Mike Rogers (R) 45.4
+MN-SEN,SEN,53.7,43.6,D,10.1,Peggy Flanagan (D) 53.7; Michele Tafoya (R) 43.6; Marisa Simonetti (I) 1.5
+MS-SEN,SEN,49.4,48.5,D,0.9,Scott Colom (D) 49.4; Cindy Hyde-Smith (R) 48.5; Ty Pinkins (I) 2.1
+MT-SEN,SEN,37.7,48.2,R,-10.5,Kurt Alme (R) 48.2; Seth Bodnar (I) 37.7; Alani Bankhead (D) 12.3
+NC-SEN,SEN,58.8,39.1,D,19.7,Roy Cooper (D) 58.8; Michael Whatley (R) 39.1
+NE-SEN,SEN,44.2,49.8,R,-5.6,Pete Ricketts (R) 49.8; Dan Osborn (I) 44.2
+NH-SEN,SEN,55.9,42.1,D,13.8,Chris Pappas (D) 55.9; John E. Sununu (R) 42.1
+NJ-SEN,SEN,62.6,34.7,D,27.9,Cory Booker (D) 62.6; Justin Murphy (R) 34.7; Veronica Fernandez (I) 1.7
+NM-SEN,SEN,63.3,36.7,D,26.6,Ben Ray Luján (D) 63.3; Larry Marker (R) 36.7
+OH-SEN,SEN,50.2,44.9,D,5.3,Sherrod Brown (D) 50.2; Jon Husted (R) 44.9; Greg Levy (I) 2.1
+OK-SEN,SEN,39.3,57.2,R,-17.9,Kevin Hern (R) 57.2; N'Kiyla Jasmine Thomas (D) 39.3; Curtis Stinnett (I) 1.3; Ron Meinhardt (I) 1.3
+OR-SEN,SEN,58.1,38.5,D,19.6,Jeff Merkley (D) 58.1; David Brock Smith (R) 38.5
+RI-SEN,SEN,66.8,29.3,D,37.5,Jack Reed (D) 66.8; Raymond McKay (R) 29.3; Michael Bahry (I) 3.8
+SC-SEN,SEN,51.1,46.6,D,4.5,Annie Andrews (D) 51.1; Darline Graham (R) 46.6
+SD-SEN,SEN,39.5,60.5,R,-21.0,Mike Rounds (R) 60.5; Brian Bengs (I) 39.5
+TN-SEN,SEN,42.9,55.1,R,-12.2,Bill Hagerty (R) 55.1; Marquita Bradshaw (D) 42.9; Robert Jones (I) 0.5; Tharon Chandler (I) 0.4; Andrew Gerena (I) 0.3; Catherine Whitson (I) 0.2; Jeremy Hearn (I) 0.2; David Sutman Jr. (I) 0.1; Yoshi Matthews (I) 0.1; James Macon III (I) 0.1
+TX-SEN,SEN,55.1,42.9,D,12.2,James Talarico (D) 55.1; Ken Paxton (R) 42.9
+VA-SEN,SEN,61.6,38.1,D,23.5,Mark Warner (D) 61.6; Bert Mizusawa (R) 38.1
+WV-SEN,SEN,38.0,58.3,R,-20.3,Shelley Moore Capito (R) 58.3; Rachel Fetty Anderson (D) 38.0
+WY-SEN,SEN,34.6,64.9,R,-30.3,Harriet Hageman (R) 64.9; James W. Byrd (D) 34.6
