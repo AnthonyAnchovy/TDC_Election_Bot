@@ -165,7 +165,7 @@ def test_built_in_lines_cover_every_moment_if_the_file_is_gone(store, rng, monke
 
 
 def test_a_pack_with_no_parties_and_no_flavor_file_still_gets_lines(store, rng):
-    packs.activate("2027-chicago-mayor")
+    packs.activate("example-city-mayor")
     try:
         text = FL.call_line(store, "CHI-MAYOR", "B", names("CHI-MAYOR"), rng)
         assert "Candidate B" in text or "Mayor of Chicago" in text

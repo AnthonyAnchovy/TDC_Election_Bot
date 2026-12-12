@@ -159,10 +159,10 @@ def run_pack(pack_id: str, tmp: Path) -> dict:
 
 @pytest.fixture(scope="module")
 def packs_run(tmp_path_factory):
-    return {p: run_pack(p, tmp_path_factory.mktemp(p)) for p in ("2026-general", "2028-general", "2027-chicago-mayor")}
+    return {p: run_pack(p, tmp_path_factory.mktemp(p)) for p in ("2026-general", "2028-general", "example-city-mayor")}
 
 
-@pytest.mark.parametrize("pack_id", ["2026-general", "2028-general", "2027-chicago-mayor"])
+@pytest.mark.parametrize("pack_id", ["2026-general", "2028-general", "example-city-mayor"])
 def test_every_command_answers_under_every_pack(packs_run, pack_id):
     got = packs_run[pack_id]
     assert got["failed"] == {}, "\n\n".join(f"/{k}\n{v}" for k, v in got["failed"].items())
@@ -175,17 +175,17 @@ def text_of(rows):
 def test_the_map_offers_the_packs_own_parts(packs_run):
     assert packs_run["2026-general"]["choices"] == ["Senate", "House", "Governors"]
     assert packs_run["2028-general"]["choices"] == ["President", "Senate", "House", "Governors"]
-    assert packs_run["2027-chicago-mayor"]["choices"] == ["The race", "Side bets"]
+    assert packs_run["example-city-mayor"]["choices"] == ["The race", "Side bets"]
     pres = packs_run["2028-general"]["maps"]["president"]
     assert pres[0]["file"] and "Electoral College: D need **270** of 538 uncalled" in pres[0]["text"]
-    city = packs_run["2027-chicago-mayor"]["maps"]["city"]
+    city = packs_run["example-city-mayor"]["maps"]["city"]
     assert city[0]["file"] and city[0]["text"].startswith("Mayor of Chicago:")      # the city by ward
     senate = packs_run["2026-general"]["maps"]["senate"]
     assert senate[0]["file"] and senate[0]["text"].startswith("Senate:")
 
 
 def test_nothing_says_2026_outside_2026(packs_run):
-    for pack_id in ("2028-general", "2027-chicago-mayor"):
+    for pack_id in ("2028-general", "example-city-mayor"):
         words = text_of([r for r in packs_run[pack_id]["said"] if r["cmd"] not in ("pack", "help")])   # /pack lists every pack
         for stale in ("2026", "Nov 3", "Senate & governor", "Cook PVI, 2026", "House seat count"):
             assert stale not in words, (pack_id, stale)
@@ -194,16 +194,16 @@ def test_nothing_says_2026_outside_2026(packs_run):
 def test_command_examples_come_from_the_pack(packs_run):
     assert packs_run["2026-general"]["describe"].startswith("e.g. ") and "SEN" in packs_run["2026-general"]["describe"]
     assert "PRES" in packs_run["2028-general"]["describe"]
-    assert packs_run["2027-chicago-mayor"]["describe"] == "e.g. CHI-MAYOR, CHI-RUNOFF"
+    assert packs_run["example-city-mayor"]["describe"] == "e.g. CHI-MAYOR, CHI-RUNOFF"
 
 
 def test_a_call_in_a_city_race_posts_a_card_and_where_it_stands(packs_run):
-    rows = [r for r in packs_run["2027-chicago-mayor"]["said"] if r["cmd"] in ("call", "realcall", "forcecall")]
+    rows = [r for r in packs_run["example-city-mayor"]["said"] if r["cmd"] in ("call", "realcall", "forcecall")]
     assert any(r["text"].startswith("🚨 **DECISION DESK PROJECTION**") and r["file"] for r in rows)
     assert any(r["text"].startswith("Mayor of Chicago:") and r["file"] for r in rows)     # and the ward map
-    closings = next(r for r in packs_run["2027-chicago-mayor"]["said"] if r["cmd"] == "closings")
+    closings = next(r for r in packs_run["example-city-mayor"]["said"] if r["cmd"] == "closings")
     assert closings["title"].startswith("Poll closings, ") and "Nov 3" not in closings["title"]
-    preview = [r for r in packs_run["2027-chicago-mayor"]["said"] if r["cmd"] == "closings"][1]
+    preview = [r for r in packs_run["example-city-mayor"]["said"] if r["cmd"] == "closings"][1]
     assert "**CHI-MAYOR**" in preview["body"] and "Senate" not in preview["body"]
     pres = [r for r in packs_run["2028-general"]["said"] if r["cmd"] == "closings"][1]
     assert "**IN-PRES** (R-held)" in pres["body"]

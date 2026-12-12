@@ -1,4 +1,5 @@
-"""Write the two starter data packs: a 2028 general election skeleton and a single-contest city template.
+"""Write the two starter data packs: a 2028 general election skeleton and a single-contest city template
+(example-city-mayor). The real 2027 Chicago pack is hand-filled and is never touched by this script.
 
     python tools/make_starter_packs.py
 
@@ -102,9 +103,9 @@ def general_2028() -> dict:
 
 def city_mayor() -> dict:
     return {
-        "schema": 1, "id": "2027-chicago-mayor", "name": "Chicago mayoral election, 2027", "draft": True, "example": True,
-        "summary": "A single contest, as a template: one nonpartisan race with several candidates. The names are "
-                   "placeholders. Replace them, and check the date and poll hours, before anyone plays.",
+        "schema": 1, "id": "example-city-mayor", "name": "Chicago mayoral election (example)", "draft": True, "example": True,
+        "summary": "A single contest, as a template: one nonpartisan race with several placeholder candidates, drawn on "
+                   "Chicago's wards. Copy it to start a real city race. The tests use it as their fixture.",
         "election_day": "2027-02-23", "timezone": "America/Chicago",
         "predictions_deadline": "2027-02-23T18:00:00-06:00",
         "jurisdictions": {"CHI": "Chicago"},

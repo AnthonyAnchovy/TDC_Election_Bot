@@ -9,9 +9,10 @@ A pack is a folder in `decision-desk/packs/` holding a `pack.json`. The folder's
 |---|---|
 | `2026-general` | The 2026 midterms as they were run: 35 Senate seats, 36 governors, 435 House seats, both chambers. |
 | `2028-general` | A skeleton for 2028: president by state with electoral votes, Senate, House, governors. Nominees, holders and ratings still to fill in. |
-| `2027-chicago-mayor` | A single-contest template: one nonpartisan race with several candidates, plus a side bet. Placeholder names. |
+| `2027-chicago-mayor` | The 2027 Chicago mayoral race: 14 candidates plus a runoff side bet. Written by `python -m portfolio.fill_pack` from `portfolio/chicago/field.json`; a draft until the ballot is certified. |
+| `example-city-mayor` | A single-contest template: one nonpartisan race with placeholder candidates, plus a side bet. The tests use it. |
 
-`python tools/make_starter_packs.py` rewrites the last two from scratch.
+`python tools/make_starter_packs.py` rewrites `2028-general` and `example-city-mayor` from scratch.
 
 ## Choosing a pack
 

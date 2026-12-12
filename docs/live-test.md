@@ -26,7 +26,7 @@ DISCORD_TOKEN=<the test bot's token>
 GUILD_ID=<the test server's ID>
 DESK_DATA=data-test
 DESK_AUTOCALLS=off
-DESK_PACK=2027-chicago-mayor
+DESK_PACK=example-city-mayor
 ```
 
 - `DESK_DATA=data-test` keeps the test's records in their own folder (ignored by git). Delete the folder to start
@@ -49,7 +49,7 @@ different server than `GUILD_ID` names, in which case Discord refuses to add its
 
 ## 3. Round one: the small pack (10 minutes)
 
-`DESK_PACK=2027-chicago-mayor` is two races and no feeds, so nothing happens unless you do it. Start the bot
+`DESK_PACK=example-city-mayor` is two races and no feeds, so nothing happens unless you do it. Start the bot
 (`start_bot.bat`, or `python bot.py`). The window should say it synced the commands and that the server is ready;
 if a channel or the role is missing, it says which.
 

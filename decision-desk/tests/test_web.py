@@ -260,9 +260,9 @@ def choose(client, **what):
 def test_switching_data_packs_switches_the_whole_game(desks):
     sign_in(desks)
     assert desks.put("/api/picks", json={"picks": {"GA-SEN": "D"}}, headers=JSON).status_code == 200
-    choose(desks, pack="2027-chicago-mayor")
+    choose(desks, pack="example-city-mayor")
     s = desks.get("/api/state").json()
-    assert s["pack"] == "2027-chicago-mayor" and s["entry"]["picks"] == {}           # its own records
+    assert s["pack"] == "example-city-mayor" and s["entry"]["picks"] == {}           # its own records
     assert [x["key"] for x in s["races"]["sections"]] == ["city", "bets"] and s["races"]["bodies"] == {}
     mayor = s["races"]["sections"][0]["races"][0]
     assert mayor["id"] == "CHI-MAYOR" and [o["party"] for o in mayor["options"]] == ["A", "B", "C", "D"]

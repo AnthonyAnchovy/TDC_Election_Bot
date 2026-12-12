@@ -76,7 +76,7 @@ def test_records_kept_elsewhere_take_the_nights_files_with_them(tmp_path, monkey
 # ------------------------------------------------------------------ a pack that names no sources
 def test_a_pack_with_no_feeds_fetches_nothing(on, tmp_path, monkeypatch):
     monkeypatch.setenv("DESK_DATA", str(tmp_path))
-    on("2027-chicago-mayor")
+    on("example-city-mayor")
     assert FEEDS.declared() == [] and packs.active().summary()["feeds"] == []
     assert LIVE.supported() == [] and LIVE.sources() == {"states": {}} and LIVE.page_link("IL") is None
     assert NYT.urls() == {} and BSKY.SOURCES == {}
@@ -178,7 +178,7 @@ def test_every_pack_in_the_repo_has_sound_feeds():
 
 # ------------------------------------------------------------------ the bot under each pack
 def test_the_bot_starts_with_no_feeds_and_says_so(tmp_path):
-    got = json.loads(boot("2027-chicago-mayor", """
+    got = json.loads(boot("example-city-mayor", """
 import asyncio
 from types import SimpleNamespace
 said = []
@@ -192,7 +192,7 @@ print(json.dumps({"ok": ok, "said": said, "states": len(bot.CW_STATE_CHOICES), "
 """, DESK_DATA=str(tmp_path)))
     assert got["ok"] == [False, True, False] and got["states"] == 0 and got["known"] == []
     assert got["said"][0].startswith("**Chicago mayoral election") and "has no County Watch, so `/counties`" in got["said"][0]
-    assert not (tmp_path / "2027-chicago-mayor" / "countywatch").exists()      # and nothing was made for it
+    assert not (tmp_path / "example-city-mayor" / "countywatch").exists()      # and nothing was made for it
 
 
 def test_the_bot_reads_shared_feeds_once_for_every_server(tmp_path):

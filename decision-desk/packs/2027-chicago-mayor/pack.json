@@ -3,8 +3,7 @@
  "id": "2027-chicago-mayor",
  "name": "Chicago mayoral election, 2027",
  "draft": true,
- "example": true,
- "summary": "A single contest, as a template: one nonpartisan race with several candidates. The names are placeholders. Replace them, and check the date and poll hours, before anyone plays.",
+ "summary": "14 candidates for mayor, nonpartisan, Feb 23, 2027; a runoff on Apr 6 if nobody passes 50%. Field as of 2026-12-12: everyone still on track for the ballot. The Board certifies it on 2026-12-17, and objections are pending against several candidates.",
  "election_day": "2027-02-23",
  "timezone": "America/Chicago",
  "predictions_deadline": "2027-02-23T18:00:00-06:00",
@@ -21,20 +20,74 @@
    "label": "Mayor of Chicago",
    "options": [
     {
-     "key": "A",
-     "name": "Candidate A"
+     "key": "BREWER",
+     "name": "Matt Brewer",
+     "color": "#0f766e"
     },
     {
-     "key": "B",
-     "name": "Candidate B"
+     "key": "CARDENAS",
+     "name": "George Cardenas",
+     "color": "#b45309"
     },
     {
-     "key": "C",
-     "name": "Candidate C"
+     "key": "CARTER-WALTERS",
+     "name": "Danielle Carter-Walters",
+     "color": "#7c3aed"
     },
     {
-     "key": "D",
-     "name": "Candidate D"
+     "key": "GIANNOULIAS",
+     "name": "Alexi Giannoulias",
+     "color": "#1d4ed8"
+    },
+    {
+     "key": "HOLBERG",
+     "name": "Joe Holberg",
+     "color": "#4d7c0f"
+    },
+    {
+     "key": "JOHNSON",
+     "name": "Brandon Johnson",
+     "color": "#be185d"
+    },
+    {
+     "key": "KELLY",
+     "name": "John Kelly",
+     "color": "#475569"
+    },
+    {
+     "key": "MA",
+     "name": "Zoe X. Ma",
+     "color": "#0891b2"
+    },
+    {
+     "key": "MENDOZA",
+     "name": "Susana Mendoza",
+     "color": "#c2410c"
+    },
+    {
+     "key": "NEE",
+     "name": "Lisa Nee",
+     "color": "#65a30d"
+    },
+    {
+     "key": "PAPPAS",
+     "name": "Maria Pappas",
+     "color": "#a21caf"
+    },
+    {
+     "key": "QUIGLEY",
+     "name": "Mike Quigley",
+     "color": "#15803d"
+    },
+    {
+     "key": "QUINLAN",
+     "name": "William J. Quinlan",
+     "color": "#78716c"
+    },
+    {
+     "key": "WILSON",
+     "name": "Willie Wilson",
+     "color": "#b91c1c"
     }
    ]
   },
@@ -86,7 +139,7 @@
   ],
   "flip_bonus": 0,
   "tiebreaker": {
-   "label": "What share of the vote does the first-place candidate get?",
+   "label": "What share of the first-round vote does the first-place candidate get?",
    "name": "the leader's share",
    "short": "tiebreaker",
    "min": 0,

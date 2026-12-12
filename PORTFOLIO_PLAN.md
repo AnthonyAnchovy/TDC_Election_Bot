@@ -38,7 +38,7 @@ before every push.
 
 ## STATUS
 
-- [ ] 1 Chicago field researched and pack filled
+- [x] 1 Chicago field researched and pack filled (2026-12-12: 14 candidates on track; ballot certified Dec 17, so re-run `python -m portfolio.fill_pack` after that. See portfolio/DECISIONS.md)
 - [ ] 1 Chicago model + outputs
 - [ ] 2 Midterm retrospective
 - [ ] 3 World Cup piece

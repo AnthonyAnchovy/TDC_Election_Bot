@@ -30,7 +30,7 @@ def boot(code: str, **env) -> dict:
 
 def test_a_test_setup_passes(tmp_path):
     bad, note, ok = preflight.check({"DISCORD_TOKEN": TOKEN, "GUILD_ID": "123456789012345678", "DESK_DATA": str(tmp_path),
-                                     "DESK_AUTOCALLS": "off", "DESK_PACK": "2027-chicago-mayor"})
+                                     "DESK_AUTOCALLS": "off", "DESK_PACK": "example-city-mayor"})
     assert bad == [] and note == ["This pack is marked as a draft: candidates and ratings aren't filled in."]
     text = " ".join(ok)
     assert "Chicago" in text and str(tmp_path) in text and "names no outlets" in text and "#decision-desk-board" in text

@@ -59,7 +59,7 @@ def test_a_winner_can_be_typed_as_a_letter_a_party_or_a_name(race, typed, want):
 
 
 def test_a_nonpartisan_race_is_called_by_candidate():
-    packs.activate("2027-chicago-mayor")
+    packs.activate("example-city-mayor")
     try:
         assert P.options_for("CHI-MAYOR") == ["A", "B", "C", "D"]
         assert P.resolve_option("CHI-MAYOR", "b") == "B" and P.resolve_option("CHI-MAYOR", "Candidate C") == "C"
@@ -123,9 +123,9 @@ def test_picker_buttons_say_what_they_are(bot):
 
 
 def test_the_picker_lays_out_any_pack():
-    city = json.loads(boot("2027-chicago-mayor", "print(json.dumps([[p['title'], p['kind'], p['races']] for p in bot.PAGES]))"))
+    city = json.loads(boot("example-city-mayor", "print(json.dumps([[p['title'], p['kind'], p['races']] for p in bot.PAGES]))"))
     assert city == [["The race", "mayor", ["CHI-MAYOR"]], ["Side bets (bonus)", "question", ["CHI-RUNOFF"]]]
-    label = boot("2027-chicago-mayor", "print(bot.PickButton('CHI-MAYOR', 'B', 0, 'mayor').label, '|', bot.PickButton('CHI-MAYOR', None, 0, 'mayor').label)")
+    label = boot("example-city-mayor", "print(bot.PickButton('CHI-MAYOR', 'B', 0, 'mayor').label, '|', bot.PickButton('CHI-MAYOR', None, 0, 'mayor').label)")
     assert label == "Mayor of Chicago: Candidate B | Mayor of Chicago"
     pres = json.loads(boot("2028-general", "print(json.dumps([p['title'] for p in bot.PAGES]))"))
     assert pres[:3] == ["President 1/3", "President 2/3", "President 3/3"] and "House majority" in pres
@@ -136,7 +136,7 @@ def test_the_picker_lays_out_any_pack():
 # ------------------------------------------------------------------ call cards
 @pytest.mark.parametrize("theme", sorted(G.CARD_THEMES))
 def test_a_card_is_drawn_for_a_candidate_who_is_not_a_party(theme):
-    packs.activate("2027-chicago-mayor")
+    packs.activate("example-city-mayor")
     try:
         buf = G.call_card("CHI-MAYOR", "B", candidate="Candidate B", tally="Called by 3 of 5", theme=theme, use_custom=False)
         img = Image.open(io.BytesIO(buf.getvalue()))
@@ -172,7 +172,7 @@ def _dominant(buf) -> tuple:
 def test_a_candidate_is_drawn_in_their_own_colour():
     import cards as C
     import colors as COL
-    packs.activate("2027-chicago-mayor")
+    packs.activate("example-city-mayor")
     try:
         own = {o["key"]: o["color"] for o in __import__("races").RACES["CHI-MAYOR"]["options"]}
         assert len(set(own.values())) == 4 and COL.style("CHI-MAYOR", "B") == own["B"]
@@ -232,7 +232,7 @@ def test_the_presidential_page_has_a_map():
 def test_the_tiebreaker_asks_the_packs_question(bot):
     tb = bot.tiebreak()
     assert (tb["label"], tb["min"], tb["max"], tb["name"]) == ("How many seats do Democrats win?", 0, 435, "Democratic House seats")
-    city = json.loads(boot("2027-chicago-mayor", "print(json.dumps(bot.tiebreak()))"))
+    city = json.loads(boot("example-city-mayor", "print(json.dumps(bot.tiebreak()))"))
     assert city["label"] == "Guess the leader's share" and (city["min"], city["max"]) == (0, 100)      # the question is too long for the box
     pres = json.loads(boot("2028-general", "print(json.dumps(bot.tiebreak()))"))
     assert pres["label"] == "How many electoral votes does the winner get?" and (pres["min"], pres["max"]) == (270, 538)
@@ -275,7 +275,7 @@ def test_a_safe_seat_roll_up_is_posted_once_when_two_passes_overlap(tmp_path):
 
 # ------------------------------------------------------------------ a city drawn by ward
 def test_chicago_has_its_wards_and_its_outline():
-    packs.activate("2027-chicago-mayor")
+    packs.activate("example-city-mayor")
     try:
         chi = G.place("CHI")
         assert chi["state"] == "IL" and len(chi["parts"]) == 50 and sorted(map(int, chi["parts"])) == list(range(1, 51))
