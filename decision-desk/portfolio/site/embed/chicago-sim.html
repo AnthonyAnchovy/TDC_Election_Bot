@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chicago mayor 2027 simulator (embed)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/sim.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<!-- Embed: no masthead. The page posts its height to the parent ({type: "chicago-sim-height", height}) so an
+     iframe can resize to fit. Full page: ../simulator.html -->
+</head>
+<body class="embed">
+<main class="wrap">
+  <div id="sim-app">
+    <section class="sim-block" aria-labelledby="one-h">
+      <h2 id="one-h" style="margin-top:0;border-top:0;padding-top:0">Chicago mayor, 2027: one simulated election</h2>
+      <p class="chart-dek">Each press draws one election from the model: the undecided voters break, the blocs move together, candidates facing ballot challenges may be gone, and if nobody passes 50% the top two meet on April 6.</p>
+      <div class="sim-actions">
+        <button type="button" class="btn primary" id="pull">Run an election</button>
+        <span class="seg" role="group" aria-label="Which model to draw from" id="draw-from">
+          <button type="button" aria-pressed="true" data-v="forecast">From the forecast</button>
+          <button type="button" aria-pressed="false" data-v="scenario" disabled title="Set a scenario below first">From your scenario</button>
+        </span>
+        <span class="meta" id="sim-id"></span>
+      </div>
+      <div class="sim-result" id="result" aria-live="polite">
+        <p class="sim-empty">Press <b>Run an election</b> to draw one.</p>
+      </div>
+    </section>
+
+    <section class="sim-block" aria-labelledby="scn-h">
+      <h2 id="scn-h">What if a new poll came out today?</h2>
+      <p class="chart-dek">Set what a hypothetical poll released today shows. The model treats it the way it treats any poll: a fresh one is trusted more than the September poll it replaces, it is still blended with the fundamentals, and the undecided voters are split in every simulation. Candidates not listed stay at their September numbers.</p>
+      <div class="presets" id="presets" role="group" aria-label="Example scenarios"></div>
+      <div class="sliders" id="sliders"></div>
+      <div class="scn-foot">
+        <div>
+          <div class="meta" style="margin-bottom:6px">Mayor Johnson's place on the ballot</div>
+          <span class="seg" role="group" aria-label="Johnson on the ballot" id="johnson"></span>
+        </div>
+        <div class="total meta" id="total"></div>
+      </div>
+      <div class="sim-actions">
+        <button type="button" class="btn primary" id="run">Run 10,000 elections</button>
+        <span class="progress" id="progress" hidden><i></i></span>
+        <span class="meta" id="run-note"></span>
+      </div>
+      <div id="scn-out" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <p class="note">From <a href="../simulator.html" target="_blank" rel="noopener">Anthony Oliveira's Chicago forecast</a>. Simulated elections are draws from a model, not predictions; the example scenarios are hypothetical.</p>
+</main>
+<script src="../assets/sim.js"></script>
+<script src="../assets/simulator.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+/* Chicago simulator: page-specific pieces on top of site.css */
+.sim-block { margin-bottom: 8px; }
+.sim-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 14px 0; }
+.btn { font: 600 15px/1 var(--sans); min-height: 44px; padding: 0 20px; border: 1px solid var(--ink); background: var(--page);
+  color: var(--ink); cursor: pointer; }
+.btn:hover { background: var(--tint); }
+.btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
+.btn.primary:hover { filter: brightness(0.92); background: var(--red); }
+.btn:disabled { opacity: 0.5; cursor: progress; }
+.seg button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.sim-result { border-top: 1px solid var(--rule); padding-top: 14px; min-height: 120px; }
+.sim-empty { color: var(--ink-2); font: 400 15px var(--sans); }
+.sim-head { font: 700 clamp(22px, 3vw, 30px)/1.15 var(--serif); margin: 0 0 6px; max-width: 30em; }
+.sim-sub { font: 400 15px/1.5 var(--sans); color: var(--ink-2); margin: 0 0 14px; max-width: 46em; }
+.sim-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 8px 36px; align-items: start; }
+.sim-grid h3 { font: 700 14px var(--sans); margin: 0 0 8px; }
+.shares { font: 500 14px/1.2 var(--sans); }
+.shares .row { display: grid; grid-template-columns: 8.5em minmax(0, 1fr) 3.4em; gap: 10px; align-items: center; padding: 5px 0;
+  border-bottom: 1px solid var(--grid); }
+.shares .row.out { color: var(--ink-2); }
+.shares .bar { height: 14px; background: var(--mid); position: relative; }
+.shares .bar i { position: absolute; inset: 0 auto 0 0; }
+.shares .bar b { position: absolute; top: -3px; bottom: -3px; left: 50%; border-left: 1px dashed var(--ink-2); }
+.shares .n { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.runoff { margin-top: 18px; }
+.runoff .duel { display: flex; height: 26px; font: 700 13px/26px var(--sans); color: #fff; }
+.runoff .duel span { padding: 0 8px; white-space: nowrap; overflow: hidden; }
+.runoff .duel span:last-child { text-align: right; }
+.sim-map svg { display: block; width: 100%; height: auto; max-height: 520px; }
+.sim-map path { stroke: var(--page); stroke-width: 0.6; }
+.sim-map path:hover, .sim-map path:focus { stroke: var(--ink); stroke-width: 1.5; outline: none; }
+.map-key { display: flex; flex-wrap: wrap; gap: 4px 14px; font: 400 12px var(--sans); color: var(--ink-2); margin-top: 6px; }
+.map-key i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; vertical-align: -1px; }
+
+.presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 14px; }
+.presets button { font: 500 13px var(--sans); min-height: 36px; padding: 0 12px; background: var(--page); color: var(--ink);
+  border: 1px solid var(--grid); cursor: pointer; }
+.presets button:hover { border-color: var(--ink); }
+.presets button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--page); }
+.sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 4px 36px; border-top: 1px solid var(--rule); padding-top: 8px; }
+.sl { display: grid; grid-template-columns: 7.5em minmax(0, 1fr) 3.4em; gap: 10px; align-items: center; padding: 6px 0;
+  border-bottom: 1px solid var(--grid); font: 500 14px var(--sans); }
+.sl label { display: flex; align-items: center; gap: 7px; }
+.sl label i { width: 10px; height: 10px; flex: none; }
+.sl output { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sl input[type=range] { width: 100%; accent-color: var(--red); height: 28px; }
+.scn-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px; margin-top: 16px; }
+.total.warn { color: var(--red); }
+.progress { width: 160px; height: 6px; background: var(--mid); position: relative; }
+.progress i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--red); }
+.cmp td.up { color: var(--good); font-weight: 600; }
+.cmp td.down { color: var(--red); font-weight: 600; }
+.scn-head { font: 700 22px/1.2 var(--serif); margin: 18px 0 8px; }
+
+@media (max-width: 760px) {
+  .sim-grid { grid-template-columns: minmax(0, 1fr); }
+  .shares .row { grid-template-columns: 7em minmax(0, 1fr) 3.2em; }
+  .sl { grid-template-columns: 6.5em minmax(0, 1fr) 3em; }
+}
+/* embed: no masthead, tighter */
+body.embed main, body.embed main.wrap { padding: 12px 16px 16px; }
+body.embed h2 { margin-top: 28px; }

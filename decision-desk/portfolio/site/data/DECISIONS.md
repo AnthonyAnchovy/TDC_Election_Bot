@@ -293,3 +293,53 @@ and nothing leaked. It did find: the poll's "others" belonged mostly to two peop
 section 2); a false calibration sentence in this log (fixed, section 3); tables whose key columns sat off-screen on a
 phone (fixed); internal notes showing on the public methods page (now hidden); and several model results worth
 defending, now listed in section 2.
+
+## 7. Newsroom redesign (2026-12-12, round 2)
+
+- **Why.** Anthony's read: the first version looked like a generic generated page (system font, bordered cards on a
+  grey page). A portfolio for a publication should look like a publication.
+- **What.** A masthead (serif wordmark, a one-line description, the date) over a section bar with a heavy top rule;
+  Newsreader for headlines and prose, Libre Franklin for data, labels and controls; a white page, near-black ink and
+  one red used for kickers, the active section and notes. Boxes became rules: stat rows divided by hairlines, the
+  home page laid out as a front page (lead story with the live odds, two side stories), a three-column footer.
+  Bylines on the articles. Chart colours moved to a slightly deeper, print-like palette; every candidate keeps the
+  same slot. Light and dark both kept.
+- **Rejected.** A full rewrite of the page scripts (the charts already read their colours and fonts from CSS
+  variables, so restyling through the stylesheet changed every chart without touching the model code); a webfont
+  self-hosted in the repo (Google Fonts is fine on GitHub Pages and keeps the repo small).
+- **Wording fix found while restyling.** The Chicago dek said "one poll, five months out", which read as if the
+  election were five months away. It now says the only public poll was taken five months before the vote.
+
+## 8. Chicago simulator (2026-12-12, round 2)
+
+Page: `site/simulator.html` (embed: `site/embed/chicago-sim.html`). Engine: `site/assets/sim.js`. Inputs:
+`portfolio/chicago_sim.py` -> `site/data/chicago_sim.json`, rebuilt with the forecast.
+
+- **Why this tool.** The listing's own examples are reader tools on top of a model (pull a random simulation; turn a
+  spreadsheet into a tool). The forecast already *is* 10,000 simulations; letting a reader see one, ward by ward, is
+  the most direct way to show what a 68% means, and a "what if a new poll came out" panel answers the question
+  readers actually ask between polls.
+- **One model, two languages, one set of inputs.** The browser reruns steps 3-8 of the Python model. Nothing is
+  refitted in JavaScript: the calibration, prior, loadings, ward leans and transfer table are exported as numbers
+  by calling the same Python functions the forecast uses. *Rejected:* precomputing a few thousand simulations and
+  sampling them (can't answer "what if a new poll"); a simplified browser model (would disagree with the forecast
+  page, and a reader would notice).
+- **Tested against the Python model.** `tests/test_portfolio_sim.py` runs the JavaScript engine under Node: the
+  poll-plus-prior blend matches Python's to 1e-5, and 10,000 JavaScript simulations match 10,000 Python ones on
+  every candidate's win and top-two odds within 4.5 standard errors. At build time the two agreed to within half a
+  point for every candidate (Giannoulias 67.4 vs 68.0; runoff 79.5 vs 79.6).
+- **A hypothetical poll counts as fielded today.** It gets the calibrated error for a poll 73 days out, so it carries
+  74% of the weight in a named candidate's starting point (the September poll carries 59%). Candidates the sliders
+  don't cover keep their September numbers; anything that doesn't add to 100 is rescaled. The scenario presets are
+  labelled hypothetical on the page.
+- **Seeded, shareable draws.** Each pulled election has a number and the page address carries it (`#sim-4242`), so
+  a reader can send a specific simulated night to someone. The engine's generator is a seeded mulberry32 with
+  Marsaglia-Tsang gamma draws for the Dirichlet.
+- **Runs off the main thread.** 10,000 simulations take about 2.5 seconds; they run in a Web Worker with a progress
+  bar, and fall back to the main thread where workers aren't available.
+- **A result worth being able to explain.** In the "Johnson's 2023 voters come home" scenario, Giannoulias's odds go
+  *up* (68% to 72%): a stronger Johnson takes the second runoff slot from Mendoza, and Johnson loses a runoff with
+  Giannoulias far more often than Mendoza does, because most other candidates' voters sit closer to Giannoulias.
+  That is the runoff-transfer assumption doing visible work, and it is the first thing to defend or question.
+- **Map projection.** The ward outlines are drawn on a flat projection (longitude scaled by cos 41.84°), as on the
+  forecast page; a spherical projection read the rings' winding as "everything except the ward".
