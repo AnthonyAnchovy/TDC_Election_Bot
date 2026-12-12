@@ -82,7 +82,7 @@ Pull and rebase before every push. pytest in decision-desk/ must pass before eve
       Python test or a node script that checks this. Must work on a phone. Also make an embeddable version
       (`embed/chicago-sim.html`: no site chrome, resizes to its content), since Silver Bulletin publishes on
       Substack and embeds interactives.
-- [~] 11 (claimed 2026-12-12 13:00 CT by the live chat session) AI data center power tool (`site/datacenter.html`, `site/assets/datacenter.js`, `site/data/datacenter.json`
+- [~] 11 (claimed 2026-12-12 11:56 CT by the live chat session) AI data center power tool (`site/datacenter.html`, `site/assets/datacenter.js`, `site/data/datacenter.json`
       built by a new `portfolio/datacenter.py`). Reader picks a campus size (MW of IT load) or a named real project,
       a PUE, a load factor and a grid region/utility; tool shows annual energy, equivalent households, share of that
       utility's or state's annual sales, and how much solar, wind, storage or gas capacity it takes to supply it
