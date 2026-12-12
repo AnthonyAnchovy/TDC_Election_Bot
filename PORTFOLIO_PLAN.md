@@ -169,10 +169,10 @@ round 3 still stand, and step 20 (verification) runs last, after this round.
       community-area-to-ward lookup once from the City of Chicago data portal (community areas, dataset igwz-8jzy,
       area-weighted overlap with the ward shapes in the pack) into `portfolio/chicago/data/`, and export it with the
       build. Lives on the Chicago forecast page and in the simulator.
-- [ ] 24 Election-night replay on the scorecard: a time slider and play button that replays the desk's 2026 calls in
+- [~] 24 (claimed 2026-12-12 13:50 CT by the live chat session) Election-night replay on the scorecard: a time slider and play button that replays the desk's 2026 calls in
       order (from `midterm_scorecard.json` calls rows), filling a state map and a running count, with the misses
       flagged when they happened and when they were retracted. Plain-language captions.
-- [ ] 25 A Senate seat chart (hemicycle) on the scorecard: 100 seats, held seats and the 35 contested ones, coloured
+- [~] 25 (claimed 2026-12-12 13:50 CT by the live chat session) A Senate seat chart (hemicycle) on the scorecard: 100 seats, held seats and the 35 contested ones, coloured
       by result, hover for each seat; and a forecast seat-distribution chart beside it.
 - [x] 26 (done 2026-12-12 by the live chat session, generic version approved by Anthony; DECISIONS.md section 18) About page (`site/about.html`) from Anthony's
       resume: a career timeline (Zephyr, Acciona development, Acciona M&A, Invenergy), what he works on, projects,
