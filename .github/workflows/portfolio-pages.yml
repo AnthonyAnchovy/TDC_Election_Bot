@@ -2,13 +2,9 @@
 # One-time setup: Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
 name: portfolio pages
 
+# Only runs by hand. GitHub Pages was never turned on for this repo, so every automatic run failed. The live copy is
+# https://anthonyanchovy.github.io/, published by portfolio-pages-repo.yml.
 on:
-  push:
-    branches: [main]
-    paths: ["decision-desk/portfolio/site/**"]
-  workflow_run:
-    workflows: ["portfolio build"]
-    types: [completed]
   workflow_dispatch:
 
 permissions:
